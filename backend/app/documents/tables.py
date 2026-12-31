@@ -38,8 +38,12 @@ evidence_unit = Table(
     Column("position", SmallInteger, nullable=False),  # by ID, table_10 would precede table_2
     Column("kind", Text, nullable=False),
     Column("text", Text, nullable=False),
+    # Only for finding the unit. Empty in rows from before Phase 7, until they are loaded again.
+    Column("search_text", Text),
+    Column("content_hash", ID),
     UniqueConstraint("document_id", "position"),
     CheckConstraint("kind IN ('text', 'table_row')", name="known_kind"),
+    Index("ix_evidence_unit_content_hash", "content_hash"),
 )
 
 table_cell = Table(

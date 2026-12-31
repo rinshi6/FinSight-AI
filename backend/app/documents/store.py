@@ -18,6 +18,7 @@ from app.documents.tables import document, evidence_unit, table_cell
 from app.ingestion.finqa import DatasetError
 from app.normalization.numbers import NoValue, Number, find_numbers
 from app.normalization.pages import CELL_SEPARATOR, EvidenceUnit, Page, TableCell
+from app.retrieval.search_text import content_hash, search_text
 
 FINQA = "finqa"
 FINQA_ID = re.compile(r"(?P<ticker>[^/]+)/(?P<year>\d{4})/page_(?P<page>\d+)\.pdf")
@@ -56,7 +57,9 @@ def save_documents(connection: Connection, pages: Iterable[Page]) -> None:
         found = _describe(page.raw.document_id)
         documents.append((found.id, found.source, found.ticker, found.fiscal_year, found.page))
         for position, unit in enumerate(page.evidence):
-            units.append((unit.id, found.id, position, unit.kind, unit.text))
+            words = search_text(unit)
+            place = (unit.id, found.id, position, unit.kind, unit.text)
+            units.append((*place, words, content_hash(words)))
             cells += [_cell_row(unit.id, i, cell) for i, cell in enumerate(unit.cells)]
 
     connection.execute(delete(document).where(document.c.source == FINQA))  # and its evidence
@@ -79,6 +82,11 @@ def list_documents(
     total = connection.scalar(select(func.count()).select_from(query.subquery())) or 0
     rows = connection.execute(query.order_by(document.c.id).limit(limit).offset(offset))
     return DocumentPage(tuple(Document(**row._mapping) for row in rows), total)
+
+
+def document_exists(connection: Connection, document_id: str) -> bool:
+    query = select(document.c.id).where(document.c.id == document_id)
+    return connection.execute(query).first() is not None
 
 
 def get_document(connection: Connection, document_id: str) -> StoredDocument | None:

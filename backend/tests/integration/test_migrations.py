@@ -5,6 +5,7 @@ from alembic import command
 from alembic.util import CommandError
 from app.documents.tables import metadata as documents
 from app.evaluation.tables import metadata as evaluation
+from app.retrieval.tables import metadata as retrieval
 from app.workflow.tables import metadata as workflow
 from database import migrate, rollback, upgrade
 from sqlalchemy import Engine, text
@@ -19,6 +20,7 @@ TABLES = {
     "public.run",
     "public.query",
     "public.llm_call",
+    "public.embedding",
     "eval.question",
     "eval.label",
     "eval.result",
@@ -107,6 +109,8 @@ def test_code_and_database_have_the_same_rules(empty_database: Engine) -> None:
     run(empty_database, "CREATE SCHEMA eval")
     documents.create_all(empty_database)
     workflow.create_all(empty_database)
+    run(empty_database, "CREATE EXTENSION vector")
+    retrieval.create_all(empty_database)
     evaluation.create_all(empty_database)
 
     assert len(from_migration) > 4

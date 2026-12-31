@@ -29,6 +29,11 @@ PRICES = {
     "gpt-6-luna": Price(Decimal("0.10"), Decimal("0.01"), Decimal("0.125"), Decimal("0.50")),
     "gpt-6.2-sol": Price(Decimal("2.00"), Decimal("0.10"), Decimal("2.50"), Decimal("10.00")),
 }
+# For the text that goes in. The vector that comes out costs nothing.
+EMBEDDING_PRICES = {
+    "text-embedding-3-small": Decimal("0.02"),
+    "text-embedding-3-large": Decimal("0.13"),
+}
 
 
 @dataclass(frozen=True)
@@ -41,9 +46,17 @@ class Usage:
 
 
 def price_of(model: str) -> Price:
-    if model not in PRICES:
-        raise UnknownModel(f"{model} has no price in llm/prices.py. Known: {', '.join(PRICES)}")
-    return PRICES[model]
+    return _known(PRICES, model)
+
+
+def embedding_price_of(model: str) -> Decimal:
+    return _known(EMBEDDING_PRICES, model)
+
+
+def _known[T](prices: dict[str, T], model: str) -> T:
+    if model not in prices:
+        raise UnknownModel(f"{model} has no price in llm/prices.py. Known: {', '.join(prices)}")
+    return prices[model]
 
 
 def cost(price: Price, usage: Usage, tier: str = "default") -> Decimal:

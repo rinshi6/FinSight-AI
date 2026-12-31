@@ -10,7 +10,8 @@ import random
 import threading
 import time
 import uuid
-from collections.abc import Callable
+from base64 import b64decode
+from collections.abc import Callable, Sequence
 from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -20,17 +21,20 @@ from typing import Any
 from weakref import WeakValueDictionary
 
 import httpx2
+import numpy as np
 import openai
 import structlog
 from pydantic import BaseModel, ValidationError
 
 from app.core.settings import Settings
-from app.llm.prices import Usage, cost, price_of
+from app.llm.prices import MILLION, Usage, cost, embedding_price_of, price_of
 from app.llm.prompts import Prompt
 
 OPENAI_URL = "https://api.openai.com/v1"
 MAX_ATTEMPTS = 3
 LONGEST_PAUSE = 30.0  # seconds
+DIMENSIONS = 1536  # of every embedding, so that models can be exchanged
+EMBEDDING = "embedding"  # stands in a record where a question has its prompt version
 BYTES_PER_TOKEN = 4  # for estimates; 4.4 measured on 100 pages. The budget counts every byte
 # These arrive as 429 like a rate limit, but waiting does not help.
 NO_MONEY = {
@@ -110,9 +114,23 @@ class CallRecord:
     response: dict[str, Any] | None = field(default=None, repr=False)
 
 
+class ModelUnavailable(Exception):
+    """There was no reply, so nothing can be said about the question."""
+
+    def __init__(self, call: CallRecord) -> None:
+        super().__init__(call.error)
+        self.call = call
+
+
 @dataclass(frozen=True)
 class Reply[T: BaseModel]:
     value: T | None
+    record: CallRecord
+
+
+@dataclass(frozen=True)
+class Embedded:
+    vectors: list[list[float]] | None  # in the order of the texts
     record: CallRecord
 
 
@@ -129,6 +147,7 @@ class Gateway:
             raise ValueError("OPENAI_API_KEY is not set")
         self._settings = settings
         self._price = price_of(settings.llm_model)
+        self._embedding_price = embedding_price_of(settings.embedding_model)
         self._cache = cache
         self._sleep = sleep
         self._guard = threading.Lock()
@@ -169,7 +188,7 @@ class Gateway:
         stored = _read(file)
         attempts, error, paid = 0, None, Decimal(0)
         if stored is None:
-            response, attempts, error, paid = self._call(request, budget)
+            response, attempts, error, paid = self._create(request, budget)
         else:
             response = stored["response"]
         latency_ms = round((time.perf_counter() - started) * 1000)
@@ -195,10 +214,7 @@ class Gateway:
             error=error,
             response=response,
         )
-        shown = {k: v for k, v in vars(record).items() if k != "response"}
-        log.info(
-            "model_call", **{k: str(v) if isinstance(v, Decimal) else v for k, v in shown.items()}
-        )
+        _log(record)
         return Reply(value, record)
 
     def expected_cost(
@@ -234,14 +250,94 @@ class Gateway:
             },
         }
 
-    def _call(
+    @property
+    def embedding_model(self) -> str:
+        return self._settings.embedding_model
+
+    def embedding_price(self, texts: Sequence[str]) -> Decimal:
+        """A realistic guess, as in expected_cost."""
+        size = sum(len(text.encode()) for text in texts)
+        return self._embedding_price * size / BYTES_PER_TOKEN / MILLION
+
+    def embed(self, texts: Sequence[str], budget: Budget, *, keep: bool = True) -> Embedded:
+        """Turn texts into vectors. An index build does not keep them here, but in its table."""
+        request: dict[str, Any] = {
+            "model": self.embedding_model,
+            "input": list(texts),
+            "dimensions": DIMENSIONS,
+            "encoding_format": "base64",  # four times shorter than numbers as text
+        }
+        file = self._cache_file(request) if keep else None
+        with self._turn(file):
+            started = time.perf_counter()
+            stored = _read(file)
+            attempts, error, paid = 0, None, Decimal(0)
+            if stored is None:
+                # A token is at least one byte, so this can only be too high.
+                size = sum(len(text.encode()) for text in texts)
+                highest = self._embedding_price * size / MILLION
+                response, attempts, error, paid = self._call(
+                    # The SDK's type knows only lists of numbers and would warn about base64.
+                    lambda: self._client.embeddings.create(**request).to_dict(
+                        mode="json", warnings=False
+                    ),
+                    self._embedding_cost,
+                    highest,
+                    budget,
+                )
+            else:
+                response = stored["response"]
+            latency_ms = round((time.perf_counter() - started) * 1000)
+            vectors = _vectors(response, len(texts))
+            if vectors is not None and stored is None:
+                _write(file, {"request": request, "response": response, "latency_ms": latency_ms})
+        outcome = Outcome.ERROR if response is None else Outcome.INVALID
+        record = CallRecord(
+            model=self.embedding_model,
+            prompt_version=EMBEDDING,
+            outcome=outcome if vectors is None else Outcome.OK,
+            attempts=attempts,
+            from_cache=stored is not None,
+            input_tokens=_usage(response).input,
+            cached_tokens=0,
+            output_tokens=0,
+            reasoning_tokens=0,
+            cost_usd=paid,
+            original_cost_usd=self._embedding_cost(response) if stored else paid,
+            latency_ms=latency_ms,
+            original_latency_ms=stored["latency_ms"] if stored else latency_ms,
+            error=error,
+        )
+        _log(record)
+        return Embedded(vectors, record)
+
+    def _embedding_cost(self, response: dict[str, Any] | None) -> Decimal:
+        return self._embedding_price * _usage(response).input / MILLION
+
+    def _create(
         self, request: dict[str, Any], budget: Budget
     ) -> tuple[dict[str, Any] | None, int, str | None, Decimal]:
-        """The response, the number of attempts, an error code, and the money spent."""
         # A token is at least one byte, so this can only be too high.
         size = len(json.dumps(request, ensure_ascii=False).encode())
         most = Usage(input=size, output=request["max_output_tokens"])
-        highest = cost(self._price, most, self._settings.llm_service_tier)
+        tier = self._settings.llm_service_tier
+
+        def send() -> dict[str, Any]:
+            answer: dict[str, Any] = self._client.responses.create(
+                **request, service_tier=tier
+            ).to_dict(mode="json")
+            return answer
+
+        return self._call(send, self._cost, cost(self._price, most, tier), budget)
+
+    def _call(
+        self,
+        send: Callable[[], dict[str, Any]],
+        cost_of: Callable[[dict[str, Any] | None], Decimal],
+        highest: Decimal,
+        budget: Budget,
+    ) -> tuple[dict[str, Any] | None, int, str | None, Decimal]:
+        """The response, the number of attempts, an error code, and the money spent."""
         paid = Decimal(0)
         error = "unknown"
         for attempt in range(1, MAX_ATTEMPTS + 1):
@@ -252,9 +348,7 @@ class Gateway:
                     raise
                 return None, attempt - 1, error, paid
             try:
-                answer = self._client.responses.create(
-                    **request, service_tier=self._settings.llm_service_tier
-                )
+                response = send()
             except openai.OpenAIError as problem:
                 error, may_be_billed, pause = _judge(problem, attempt)
                 booked = highest if may_be_billed else Decimal(0)
@@ -264,8 +358,7 @@ class Gateway:
                     return None, attempt, error, paid
                 self._sleep(pause)
                 continue
-            response = answer.to_dict(mode="json")
-            spent = self._cost(response)
+            spent = cost_of(response)
             budget.settle(highest, spent)
             return response, attempt, None, paid + spent
         raise AssertionError("the loop always returns")
@@ -332,11 +425,25 @@ def _parse[T: BaseModel](
         return None, Outcome.INVALID
 
 
+def _vectors(response: dict[str, Any] | None, count: int) -> list[list[float]] | None:
+    """The vectors in the order of the texts, or nothing if any is missing or malformed."""
+    data = sorted((response or {}).get("data", []), key=lambda item: item["index"])
+    if [item["index"] for item in data] != list(range(count)):
+        return None
+    vectors = [np.frombuffer(b64decode(item["embedding"]), dtype="<f4").tolist() for item in data]
+    return vectors if all(len(vector) == DIMENSIONS for vector in vectors) else None
+
+
+def _log(record: CallRecord) -> None:
+    shown = {name: value for name, value in vars(record).items() if name != "response"}
+    log.info("model_call", **{k: str(v) if isinstance(v, Decimal) else v for k, v in shown.items()})
+
+
 def _usage(response: dict[str, Any] | None) -> Usage:
     usage = (response or {}).get("usage") or {}
     details = usage.get("input_tokens_details") or {}
     return Usage(
-        input=usage.get("input_tokens", 0),
+        input=usage.get("input_tokens", usage.get("prompt_tokens", 0)),
         cached=details.get("cached_tokens", 0),
         cache_write=details.get("cache_write_tokens", 0),
         output=usage.get("output_tokens", 0),

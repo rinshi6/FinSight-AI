@@ -57,7 +57,7 @@ llm_call = Table(
     "llm_call",
     metadata,
     Column("id", Uuid, primary_key=True),
-    Column("query_id", Uuid, ForeignKey("query.id", ondelete="CASCADE"), nullable=False),
+    Column("query_id", Uuid, ForeignKey("query.id", ondelete="CASCADE")),  # empty for a search
     Column("model", Text, nullable=False),
     Column("prompt_version", Text, nullable=False),
     Column("outcome", Text, nullable=False),

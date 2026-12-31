@@ -56,6 +56,9 @@ The engine refuses to add, subtract or compare a value "in millions" and one who
 ## 18. Flex processing for experiments
 Single-call experiments use the Flex tier. **Instead of:** the Batch API, as decision 13 said. **Because:** both cost half, and Flex answers directly, so there is no upload, no polling and no wait of up to 24 hours. **Cost:** OpenAI is winding Flex down. The tier is a setting, so the Batch API can replace it when that happens.
 
+## 19. Exact vector search, and embeddings stored by text
+Every meaning search compares the question with all units in scope, and an embedding belongs to a text and not to an evidence unit. **Instead of:** an HNSW index, and an `evidence_unit_id` in the table, as first drawn. **Because:** an exact search over the whole corpus takes under 0.2 seconds, and an approximate one can miss the best unit without anyone noticing. Storing by text means that a reload of the dataset does not pay for embeddings again. **Cost:** the time grows with the corpus, so the choice must be measured again when SEC filings arrive.
+
 ## Technology choices
 
 Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.

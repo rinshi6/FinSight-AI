@@ -11,11 +11,20 @@ pytestmark = pytest.mark.integration
 PERMISSION_DENIED = "42501"  # PostgreSQL's own code, so a missing table cannot pass as refused
 
 # Every column outside eval. A new one must be added here on purpose.
-READABLE = ("document", "evidence_unit", "table_cell")
+READABLE = ("document", "evidence_unit", "table_cell", "embedding")
 INSERTABLE = ("query", "llm_call")
 PUBLIC_COLUMNS = {
     "document": {"id", "source", "ticker", "fiscal_year", "page"},
-    "evidence_unit": {"id", "document_id", "position", "kind", "text"},
+    "evidence_unit": {
+        "id",
+        "document_id",
+        "position",
+        "kind",
+        "text",
+        "search_text",
+        "content_hash",
+    },
+    "embedding": {"content_hash", "model", "vector"},
     "table_cell": {
         "id",
         "evidence_unit_id",
@@ -152,7 +161,7 @@ def test_api_can_read_documents(app_engine: Engine) -> None:
         "SELECT lo_create(0)",
         "SELECT lo_from_bytea(0, 'x')",
         "CREATE ROLE mine",
-        "CREATE EXTENSION vector",
+        "CREATE EXTENSION hstore",
         "GRANT USAGE ON SCHEMA eval TO finsight_app",
         "ALTER ROLE finsight_app SUPERUSER",
     ],

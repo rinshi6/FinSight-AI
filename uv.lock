@@ -137,6 +137,18 @@ wheels = [
 ]
 
 [[package]]
+name = "bm25s"
+version = "0.3.18"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a6/37/5b0b08cdaac7b9da41dc14c491600d141ee1030ad7b4b1ed27589310a05f/bm25s-0.3.18.tar.gz", hash = "sha256:90854da34dd98c65410fc7589328465dcc77cc9c20e61f5af37f48e028268b82", size = 84939, upload-time = "2026-12-28T18:39:45.291Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/aa/c3/b8d2cbc062bd14b725c01cd3463e2b511e20237cdbbc3a35ed425af01ad1/bm25s-0.3.18-py3-none-any.whl", hash = "sha256:a1add8554e44ff9b7a4696d8917da5c3a3c7026e0618e15a45793d28b3cbb25a", size = 78022, upload-time = "2026-12-28T18:39:44.084Z" },
+]
+
+[[package]]
 name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
@@ -305,8 +317,11 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "alembic" },
+    { name = "bm25s" },
     { name = "fastapi" },
+    { name = "numpy" },
     { name = "openai" },
+    { name = "pgvector" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic-settings" },
     { name = "sqlalchemy" },
@@ -319,7 +334,6 @@ dev = [
     { name = "httpx2" },
     { name = "hypothesis" },
     { name = "mypy" },
-    { name = "numpy" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-socket" },
@@ -337,8 +351,11 @@ notebook = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1.20.1" },
+    { name = "bm25s", specifier = ">=0.3.18" },
     { name = "fastapi", specifier = ">=0.170.8" },
+    { name = "numpy", specifier = ">=2.6.0" },
     { name = "openai", specifier = ">=3.77.0" },
+    { name = "pgvector", specifier = ">=0.5.1" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.11" },
     { name = "pydantic-settings", specifier = ">=2.16.4" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
@@ -351,7 +368,6 @@ dev = [
     { name = "httpx2", specifier = ">=2.18.4" },
     { name = "hypothesis", specifier = ">=6.179.0" },
     { name = "mypy", specifier = ">=2.5.0" },
-    { name = "numpy", specifier = ">=2.6.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-socket", specifier = ">=0.8.1" },
@@ -1031,6 +1047,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl", hash = "sha256:7236d1e080e4936be2dc3e326cec0af72acf9212a7e1d060210e70a47e253523", size = 63772, upload-time = "2023-11-25T06:56:14.81Z" },
+]
+
+[[package]]
+name = "pgvector"
+version = "0.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f8/23/96aa38899fbf8e103766db608d6e42acac269a96e08f3003fe9da3396fed/pgvector-0.5.1.tar.gz", hash = "sha256:94998a54b801b1075d623b8fa677fcb8210a7977b88f8e2203ab115c155af2e4", size = 35714, upload-time = "2026-10-09T01:50:22.779Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a2/8d/a9c2a531da0ebb54b4a7174450e8534a39db112a141ae3a437de28420111/pgvector-0.5.1-py3-none-any.whl", hash = "sha256:ec5bcd5ffaefe6ecb2dcc9564ca921d284564b969183bc837a144604773af8ea", size = 31056, upload-time = "2026-10-09T01:50:21.614Z" },
 ]
 
 [[package]]

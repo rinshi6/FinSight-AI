@@ -4,8 +4,10 @@ It uses the real OpenAI client against a server on this machine that plays OpenA
 """
 
 import json
+import struct
 import threading
 import time
+from base64 import b64encode
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
@@ -436,3 +438,76 @@ def test_identical_requests_at_the_same_time_are_paid_once(
 
     assert len(openai.requests) == 2
     assert sorted(record.from_cache for record in records) == [False, False, True, True]
+
+
+def vectors(*first: float, size: int = 1536) -> dict[str, Any]:
+    """An answer of the embeddings API, with the positions out of order."""
+    data = [
+        {
+            "object": "embedding",
+            "index": i,
+            "embedding": b64encode(struct.pack(f"<{size}f", value, *[0.5] * (size - 1))).decode(),
+        }
+        for i, value in enumerate(first)
+    ]
+    usage = {"prompt_tokens": 40, "total_tokens": 40}
+    return {"object": "list", "model": "m", "data": data[::-1], "usage": usage}
+
+
+def test_texts_become_vectors_in_their_order(openai: FakeOpenAI, build: Build) -> None:
+    openai.replies = [(200, vectors(1.0, 2.0), {})]
+    spent = budget()
+    found = build(llm_service_tier="flex").embed(["one", "two"], spent)
+
+    assert found.vectors is not None
+    assert [vector[0] for vector in found.vectors] == [1.0, 2.0]
+    assert {len(vector) for vector in found.vectors} == {1536}
+    record = found.record
+    assert (record.model, record.prompt_version) == ("text-embedding-3-small", "embedding")
+    assert (record.outcome, record.input_tokens) == (Outcome.OK, 40)
+    # 40 tokens at $0.02 per million. There is no cheaper tier.
+    assert record.cost_usd == spent.spent == Decimal("0.0000008")
+    assert record.response is None
+    [request] = openai.requests
+    assert (request["input"], request["dimensions"]) == (["one", "two"], 1536)
+
+
+def test_the_same_question_is_embedded_once(openai: FakeOpenAI, build: Build) -> None:
+    openai.replies = [(200, vectors(1.0), {}), (200, vectors(2.0), {}), (200, vectors(3.0), {})]
+    first = build(cache=True).embed(["one"], budget())
+    again = build(cache=True).embed(["one"], budget("0"))
+    not_kept = build(cache=True).embed(["two"], budget(), keep=False)
+    build(cache=True).embed(["two"], budget(), keep=False)
+
+    assert again.vectors == first.vectors
+    assert (again.record.from_cache, again.record.cost_usd) == (True, Decimal(0))
+    assert not_kept.record.outcome is Outcome.OK
+    assert len(openai.requests) == 3
+
+
+@pytest.mark.parametrize("reply", [vectors(1.0), vectors(1.0, 2.0, size=3)])
+def test_vectors_that_do_not_fit_are_refused(
+    openai: FakeOpenAI, build: Build, reply: dict[str, Any]
+) -> None:
+    openai.replies = [(200, reply, {})]
+    found = build(cache=True).embed(["one", "two"], budget())
+
+    assert (found.vectors, found.record.outcome) == (None, Outcome.INVALID)
+    assert found.record.cost_usd > 0
+
+
+def test_a_failed_embedding_is_tried_again_and_recorded(openai: FakeOpenAI, build: Build) -> None:
+    openai.replies = [(500, failure("x"), {})] * 3
+    found = build().embed(["one"], budget())
+
+    assert (found.vectors, found.record.outcome, found.record.attempts) == (None, Outcome.ERROR, 3)
+
+
+def test_embedding_never_exceeds_the_budget(openai: FakeOpenAI, build: Build) -> None:
+    with pytest.raises(BudgetExceeded):
+        build().embed(["x" * 1000], budget("0.00001"))
+    assert openai.requests == []
+
+
+def test_the_expected_price_of_embeddings(build: Build) -> None:
+    assert build().embedding_price(["x" * 4_000_000]) == Decimal("0.02")

@@ -7,10 +7,10 @@ from typing import Any
 
 import pytest
 from app.ingestion.finqa import RawPage, load_finqa
-from app.llm.gateway import Budget, CallRecord, Outcome, Reply
+from app.llm.gateway import Budget, CallRecord, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
-from app.workflow.answer import ModelUnavailable, PlanReply, answer_question
+from app.workflow.answer import PlanReply, answer_question
 from app.workflow.evidence_text import page_text
 from pydantic import BaseModel
 

@@ -7,8 +7,11 @@ license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.1",
+    "bm25s>=0.3.18",
     "fastapi>=0.170.8",
+    "numpy>=2.6.0",
     "openai>=3.77.0",
+    "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
     "sqlalchemy>=2.1.10",
@@ -21,7 +24,6 @@ dev = [
     "httpx2>=2.18.4",
     "hypothesis>=6.179.0",
     "mypy>=2.5.0",
-    "numpy>=2.6.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "pytest-socket>=0.8.1",
@@ -79,7 +81,11 @@ ban-relative-imports = "all" # a relative import would go around the ban below
 
 [tool.mypy]
 strict = true
-files = ["backend", "scripts/check.py", "scripts/database.py", "scripts/dataset.py"]
+files = ["backend", "scripts/check.py", "scripts/database.py", "scripts/dataset.py", "scripts/embed.py", "scripts/evaluate.py", "scripts/evaluate_retrieval.py"]
 mypy_path = ["backend", "backend/tests", "scripts"]
 explicit_package_bases = true
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["bm25s.*"]
+ignore_missing_imports = true # the package has no type information

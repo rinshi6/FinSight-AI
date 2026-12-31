@@ -41,9 +41,14 @@ def save_query(
         )
     )
     for call in calls:
-        values = {name: value for name, value in vars(call).items() if name not in NOT_STORED}
-        connection.execute(insert(llm_call).values(id=uuid.uuid4(), query_id=query_id, **values))
+        save_call(connection, call, query_id)
     return query_id
+
+
+def save_call(connection: Connection, call: CallRecord, query_id: uuid.UUID | None = None) -> None:
+    """A search or an index build calls a model without a question."""
+    values = {name: value for name, value in vars(call).items() if name not in NOT_STORED}
+    connection.execute(insert(llm_call).values(id=uuid.uuid4(), query_id=query_id, **values))
 
 
 def total_cost(calls: Sequence[CallRecord]) -> Decimal:

@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict
 
 from app.calculation.engine import Calculation, calculate, look_up
 from app.calculation.program import CalculationError, Operand, Program, ResultKind, Step
-from app.llm.gateway import Budget, CallRecord, Outcome, Reply
+from app.llm.gateway import Budget, CallRecord, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt, load_prompt
 from app.normalization.pages import EvidenceUnit
 from app.workflow.evidence_text import page_text, user_message
@@ -69,14 +69,6 @@ class PlanReply(BaseModel):
     value: PlanOperand | None
     result_kind: ResultKind
     missing: str | None
-
-
-class ModelUnavailable(Exception):
-    """There was no reply, so nothing can be said about the question."""
-
-    def __init__(self, call: CallRecord) -> None:
-        super().__init__(call.error)
-        self.call = call
 
 
 @dataclass(frozen=True)

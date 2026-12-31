@@ -43,6 +43,7 @@ class Settings(DatabaseSettings):
     llm_service_tier: Literal["default", "flex"] = "default"
     llm_max_output_tokens: int = Field(default=4000, ge=16, le=128_000)  # reasoning included
     llm_timeout_seconds: int = Field(default=60, ge=1, le=900)
+    embedding_model: str = "text-embedding-3-small"  # another model needs its own index
     question_budget_usd: Decimal = Field(default=Decimal("0.005"), ge=0, le=1)
     log_level: str = "INFO"
 
