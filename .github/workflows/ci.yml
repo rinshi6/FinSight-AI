@@ -1,0 +1,63 @@
+# The same checks as scripts/check.py, on a clean machine, plus two that need more:
+# data survives a new container, and no secret is in the pushed commits.
+name: CI
+
+on: [push]
+
+permissions:
+  contents: read
+
+concurrency: # a newer push to the same branch replaces an older run
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to a commit, because a tag can be moved to different code.
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Create settings with a random password
+        run: sed "s/^DB_PASSWORD=.*/DB_PASSWORD=$(openssl rand -hex 16)/" .env.example > .env
+
+      - name: Start the database
+        run: docker compose up -d --wait
+
+      - name: Lint, format, types and tests
+        run: uv run python scripts/check.py
+
+      - name: Data survives a new container
+        run: |
+          sql() { docker compose exec -T db psql -U finsight -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          sql "CREATE TABLE ci_probe (note text); INSERT INTO ci_probe VALUES ('survived')"
+          before=$(docker compose ps -q db)
+          docker compose down
+          docker compose up -d --wait
+          test "$(docker compose ps -q db)" != "$before"
+          test "$(sql 'SELECT note FROM ci_probe')" = "survived"
+
+      - name: Show database logs
+        if: failure()
+        run: docker compose logs db
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the scan reads commits, not only the latest files
+          persist-credentials: false
+
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
