@@ -10,11 +10,11 @@
   - Files: `calculation/program.py`, `quantity.py`, `engine.py`, `display.py`
   - Test written first: `test_engine.py`, `test_calculation_properties.py`, `test_no_code_execution.py`
   - Done when: every error code has a passing test, and random programs never crash
-- [ ] **T3: Engine against benchmark** (AC-5)
+- [x] **T3: Engine against benchmark** (AC-5)
   - Files: `evaluation/engine_report.py`, `scripts/dataset.py`, `docs/engine-report.md`
   - Test written first: `test_engine_on_real_files.py`
   - Done when: accepted programs agree, and the refusals are listed by reason
-- [ ] **T4: Named formulas** (AC-6)
+- [x] **T4: Named formulas** (AC-6)
   - Files: `calculation/formulas.py`
   - Test written first: `test_formulas.py`
   - Done when: nine formulas match values worked out by hand
