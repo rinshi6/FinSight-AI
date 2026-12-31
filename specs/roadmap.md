@@ -39,9 +39,9 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] A fixed 100-question dev tuning sample, stratified by steps and evidence source, is stored by ID
 
 ### Phase 4: Database and backend
-- [ ] Migrations apply to an empty database and roll back
-- [ ] The application's database role cannot read the `eval` schema, and a test proves it
-- [ ] List endpoints paginate, and errors share one format with a request ID
+- [x] Migrations apply to an empty database and roll back
+- [x] The application's database role cannot read the `eval` schema, and a test proves it
+- [x] List endpoints paginate, and errors share one format with a request ID
 
 ### Phase 5: Calculation engine
 - [ ] All 8,281 gold programs match `exe_ans` under official semantics

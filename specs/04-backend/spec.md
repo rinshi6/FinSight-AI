@@ -1,6 +1,6 @@
 # Phase 4: Database and backend
 
-**Status:** Approved, 31 December 2026 · **Requirements covered:** NFR-01, and the document endpoints of FR-11
+**Status:** Done, 31 December 2026 · **Requirements covered:** NFR-01, and the document endpoints of FR-11
 
 ## Goal
 
