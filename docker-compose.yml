@@ -1,0 +1,26 @@
+# The project's own database. Settings come from .env.
+# Start: docker compose up -d --wait    Stop: docker compose down (the data is kept)
+
+name: finsight
+
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      POSTGRES_DB: ${DB_NAME:-finsight}
+      POSTGRES_USER: ${DB_USER:-finsight}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432" # this machine only, not the network
+    volumes:
+      # PostgreSQL 18 images keep data here, not in /var/lib/postgresql/data.
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the temporary server used for first-time setup has no TCP port.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres_data:

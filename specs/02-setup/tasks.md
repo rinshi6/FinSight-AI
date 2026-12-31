@@ -16,7 +16,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/core/logging.py`, `backend/app/core/middleware.py`, `backend/app/main.py`
   - Test written first: a crashing route still returns a request ID, and its log line carries the same one
   - Done when: normal, 404 and 500 responses all have an ID
-- [ ] **T4: Database container** (AC-3, start of AC-4)
+- [x] **T4: Database container** (AC-3, start of AC-4)
   - Files: `docker-compose.yml`, `backend/app/core/database.py`, `backend/tests/integration/`
   - Test written first: pgvector can be created
   - Done when: the container runs on 5434 beside your existing databases
