@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 5 is done, 6 is next · **Updated:** 31 December 2026
+**Current phase:** 6, tasks written · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | 3. Dataset | Done | [verification](specs/03-dataset/verification.md) |
 | 4. Database and backend | Done | [verification](specs/04-backend/verification.md) |
 | 5. Calculation engine | Done, owner's review open | [verification](specs/05-calculation/verification.md) |
-| 6. OpenAI integration and baseline | Not started | |
+| 6. OpenAI integration and baseline | In progress | [spec](specs/06-model/spec.md) and plan approved in advance, awaiting the owner's review |
 | 7. Embeddings and vector retrieval | Not started | |
 | 8. Hybrid retrieval and reranking | Not started | |
 | 9. LangGraph workflow | Not started | |

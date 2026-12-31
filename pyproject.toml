@@ -8,6 +8,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.170.8",
+    "openai>=3.77.0",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
     "sqlalchemy>=2.1.10",
@@ -20,10 +21,13 @@ dev = [
     "httpx2>=2.18.4",
     "hypothesis>=6.179.0",
     "mypy>=2.5.0",
+    "numpy>=2.6.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "pytest-socket>=0.8.1",
     "ruff>=0.17.8",
+    "sympy>=1.14.0",
+    "tqdm>=4.70.2",
 ]
 notebook = [
     "ipykernel>=7.4.0",

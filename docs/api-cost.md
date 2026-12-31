@@ -14,7 +14,9 @@ US dollars per million tokens, standard tier, requests up to 272,000 input token
 | `gpt-6.3-astra` | 8.00 | 0.40 | 40.00 | 4.00 | 20.00 |
 | `text-embedding-3-small` | 0.02 | | | | |
 
-The Batch API halves the price and returns results within 24 hours. It suits single-call experiments but not multi-step ones.
+The Batch API halves the price and returns results within 24 hours. Flex processing costs the same and answers directly, so experiments use it ([decision 18](decisions.md)).
+
+Writing to the prompt cache costs 1.25 times the input price, and caching is on by default from 1,024 tokens. Our fixed instructions are shorter than that, so it would never pay off. We switch it off.
 
 ## Assumptions
 

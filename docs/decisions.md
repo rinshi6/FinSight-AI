@@ -53,6 +53,9 @@ SQLAlchemy describes the tables and builds the queries, and our own evidence typ
 ## 17. An unknown scale never mixes with a known one
 The engine refuses to add, subtract or compare a value "in millions" and one whose scale the page does not state. **Instead of:** treating them as equal, with a warning. **Because:** the guess can be wrong by 1,000 times, and the result would look normal. **Cost:** all unit and scale rules together refuse 5.4% of FinQA's gold programs. Phase 8 measures what that means for answers.
 
+## 18. Flex processing for experiments
+Single-call experiments use the Flex tier. **Instead of:** the Batch API, as decision 13 said. **Because:** both cost half, and Flex answers directly, so there is no upload, no polling and no wait of up to 24 hours. **Cost:** OpenAI is winding Flex down. The tier is a setting, so the Batch API can replace it when that happens.
+
 ## Technology choices
 
 Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.
