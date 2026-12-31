@@ -184,6 +184,7 @@ def test_unknown_documents(client: TestClient, document_id: str, status: int, co
     assert (response.status_code, response.json()["error"]["code"]) == (status, code)
 
 
+@pytest.mark.timing
 @pytest.mark.parametrize("path", [URL, f"{URL}/{ID}"])
 @pytest.mark.parametrize("port_fixture", ["silent_port", "closed_port"])
 def test_unreachable_database_gives_503_within_3_seconds(
@@ -193,6 +194,7 @@ def test_unreachable_database_gives_503_within_3_seconds(
     assert_unavailable(TestClient(create_app(settings.model_copy(update={"db_port": port}))), path)
 
 
+@pytest.mark.timing
 def test_database_that_stops_later_gives_503_within_3_seconds(
     settings: Settings, proxy: Any
 ) -> None:

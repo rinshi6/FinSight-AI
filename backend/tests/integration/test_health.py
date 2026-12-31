@@ -37,6 +37,7 @@ def timed_get(client: TestClient) -> tuple[httpx2.Response, float]:
     return response, time.perf_counter() - start
 
 
+@pytest.mark.timing
 @pytest.mark.parametrize("port_fixture", ["silent_port", "closed_port"])
 def test_unreachable_database_gives_503_within_3_seconds(
     request: pytest.FixtureRequest, capsys: pytest.CaptureFixture[str], port_fixture: str
@@ -62,6 +63,7 @@ def test_healthy_database_gives_200(app_login: None) -> None:
 
 
 @pytest.mark.integration
+@pytest.mark.timing
 def test_database_that_freezes_later_gives_503_within_3_seconds(
     app_login: None, proxy: Any
 ) -> None:

@@ -1,7 +1,8 @@
 """Run every code check at once: uv run python scripts/check.py
 
-The checks only read the code, so they run side by side. Each one's output is printed
-in full when it finishes. The exit code is 1 if any check fails.
+The checks only read the code, so they run side by side. Tests that measure seconds come
+afterwards, because a busy computer would make them fail. Each output is printed in full. The
+exit code is 1 if any check fails.
 
 The dataset tests need the files from scripts/dataset.py. CI leaves them out with
 --skip-dataset, because it does not download the dataset.
@@ -34,12 +35,13 @@ CHECKS = {
     "lint": ["ruff", "check", "--no-cache", "."],
     "format": ["ruff", "format", "--check", "--no-cache", "."],
     "types": ["mypy"],
-    "unit tests": [*PYTEST, "not dataset and not integration", *COVERAGE],
-    "database tests": [*PYTEST, "integration and not dataset"],
+    "unit tests": [*PYTEST, "not dataset and not integration and not timing", *COVERAGE],
+    "database tests": [*PYTEST, "integration and not dataset and not timing"],
     "dataset tests": [*PYTEST, "dataset and not integration and not official"],
     "official evaluator": [*PYTEST, "official"],
     "database tests on the dataset": [*PYTEST, "dataset and integration"],
 }
+ALONE = {"timing tests": [*PYTEST, "timing"]}
 
 
 def run(command: list[str]) -> tuple[bool, str, float]:
@@ -63,14 +65,16 @@ def main() -> int:
     checks = {name: c for name, c in CHECKS.items() if not (skip_dataset and name in DATASET)}
 
     failed = []
-    with ThreadPoolExecutor() as pool:
-        running = {pool.submit(run, command): name for name, command in checks.items()}
-        for done in as_completed(running):
-            name = running[done]
-            passed, output, seconds = done.result()
-            print(f"\n=== {name}: {'passed' if passed else 'FAILED'} ({seconds:.1f}s)\n{output}")
-            if not passed:
-                failed.append(name)
+    for group in (checks, ALONE):
+        with ThreadPoolExecutor() as pool:
+            running = {pool.submit(run, command): name for name, command in group.items()}
+            for done in as_completed(running):
+                name = running[done]
+                passed, output, seconds = done.result()
+                state = "passed" if passed else "FAILED"
+                print(f"\n=== {name}: {state} ({seconds:.1f}s)\n{output}")
+                if not passed:
+                    failed.append(name)
     if skip_dataset:
         for name in sorted(DATASET):
             print(f"\n=== {name}: SKIPPED, because of --skip-dataset")

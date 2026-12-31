@@ -53,6 +53,7 @@ markers = [
     "dataset: needs the FinQA files in data/raw",
     "official: runs FinQA's own evaluation script, which is slow",
     "integration: needs the project's PostgreSQL container",
+    "timing: measures seconds, so check.py runs it while nothing else runs",
 ]
 
 [tool.ruff]
