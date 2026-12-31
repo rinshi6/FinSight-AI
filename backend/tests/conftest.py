@@ -5,7 +5,7 @@ import secrets
 import socket
 import threading
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 
 import pytest
 import structlog
@@ -49,6 +49,10 @@ class FreezableProxy:
 
     def close(self) -> None:
         for each in self.sockets:
+            # On Linux, close() alone leaves a waiting recv() or accept() in another thread
+            # running, so the connection would live on.
+            with suppress(OSError):
+                each.shutdown(socket.SHUT_RDWR)
             each.close()
 
 
