@@ -74,3 +74,14 @@ I compared it with every number the gold programs use. On the test split it miss
 
 **How did you use your test set?**
 Once, after the rules were final. The command refuses a second run and stores totals only, so I can't tune to individual test questions.
+
+## Phase 4 interview questions
+
+**How do you stop test answers from leaking into your system?**
+In layers. Application code can't import the labels, or the build fails. The API's database login has no rights on their schema, so even a wrong SQL query is refused. And the test labels aren't in the database at all. I found that our first login was a superuser, which skips every permission check, so rules alone would have protected nothing.
+
+**How do you know your data survived the move into the database?**
+I read all 2,789 pages back and compared them with the originals, down to the last decimal place. I compared them as text, because in Python 650.10 equals 650.1, and a lost digit would have passed.
+
+**Tell me about a bug that your tests missed.**
+A test simulated a stopped database and passed on Windows. On Linux, the connection stayed open, so the "stopped" database kept answering. CI and a fresh Linux setup both caught it. The API was right and my test was wrong. Now I check on the system where the code will run.
