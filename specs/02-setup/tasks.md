@@ -24,7 +24,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/api/health.py`
   - Test written first: a silent server gives 503 within 3 seconds
   - Done when: both failure cases and the healthy case pass
-- [ ] **T6: README setup and fresh-clone check** (AC-1, AC-2, AC-10)
+- [x] **T6: README setup and fresh-clone check** (AC-1, AC-2, AC-10)
   - Files: `README.md`
   - Test written first: none; the proof is following the README exactly
   - Done when: a new folder reaches passing tests in PowerShell and in WSL2

@@ -4,7 +4,107 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** design phase. There is no application code yet, and no accuracy results to report.
+> **Status:** early development. The service, its database and a health check work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
+
+## Set up
+
+You need Git, [uv](https://docs.astral.sh/uv/) and Docker. You do not need Python, because uv installs the right version, or an OpenAI key. Nothing here costs money.
+
+Docker can be [Docker Desktop](https://docs.docker.com/desktop/) or [Docker Engine](https://docs.docker.com/engine/install/ubuntu/) inside WSL2. Use one, not both, because they would compete for the same port.
+
+### Windows (PowerShell)
+
+1. Install uv, then open a new terminal:
+
+   ```powershell
+   winget install --id astral-sh.uv -e
+   ```
+
+2. Get the code and install the locked dependencies:
+
+   ```powershell
+   git clone https://github.com/rinshi6/FinSight-AI.git
+   cd FinSight-AI
+   uv sync --locked
+   ```
+
+3. Create your settings file. In Notepad, set `DB_PASSWORD` to any letters and digits, then save:
+
+   ```powershell
+   Copy-Item .env.example .env
+   notepad .env
+   ```
+
+4. Start the database and run every check:
+
+   ```powershell
+   docker compose up -d --wait
+   uv run python scripts/check.py
+   ```
+
+   If Docker runs inside WSL2, put `wsl` in front of each `docker` command: `wsl docker compose up -d --wait`.
+
+### WSL2 or Linux
+
+Clone into the Linux file system, such as your home folder, and not under `/mnt/c`. A Windows copy of the project cannot be shared, because its `.venv` holds Windows programs.
+
+1. Install uv:
+
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   source ~/.local/bin/env
+   ```
+
+2. Get the code and install the locked dependencies:
+
+   ```bash
+   cd ~
+   git clone https://github.com/rinshi6/FinSight-AI.git
+   cd FinSight-AI
+   uv sync --locked
+   ```
+
+3. Create your settings file, and set `DB_PASSWORD` to any letters and digits:
+
+   ```bash
+   cp .env.example .env
+   nano .env
+   ```
+
+4. Start the database and run every check:
+
+   ```bash
+   docker compose up -d --wait
+   uv run python scripts/check.py
+   ```
+
+Setup worked if the last line is `All checks passed.`
+
+### Run the service
+
+```
+uv run --directory backend python -m app.main
+```
+
+Open <http://127.0.0.1:8000/api/v1/health>. You should see:
+
+```json
+{"status":"ok","checks":{"database":"ok","pgvector":"ok"}}
+```
+
+Press Ctrl+C to stop the service. `docker compose down` stops the database and keeps its data.
+
+### If something goes wrong
+
+| Message | Fix |
+| --- | --- |
+| `Set DB_PASSWORD in .env` or `DB_PASSWORD: Field required` | Step 3 was skipped, or the file was not saved |
+| `password authentication failed` | PostgreSQL keeps the password from its first start. Put the old one back in `.env` |
+| `No usable database at 127.0.0.1:5434` | If it does not mention the password, start the database with step 4 |
+| `port is already allocated` or `address already in use` | Another program uses port 5434. Set a free one as `DB_PORT` in `.env` |
+| `failed to connect to the docker API` | Docker is not running. Start Docker Desktop, or use the `wsl` prefix |
+
+To run only the tests that need no database, use `uv run pytest backend/tests/unit`.
 
 ## Where to look
 
