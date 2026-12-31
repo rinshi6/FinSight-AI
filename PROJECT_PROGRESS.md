@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 2, task 1 of 7 done · **Updated:** 31 December 2026
+**Current phase:** 2, task 2 of 7 done · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |

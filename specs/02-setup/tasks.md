@@ -8,7 +8,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `pyproject.toml`, `uv.lock`, `.python-version`, `.gitignore`, `.gitattributes`, `LICENSE`, `scripts/check.py`, `backend/tests/unit/test_network_guard.py`
   - Test written first: a request to `api.openai.com` is blocked
   - Done when: `uv run python scripts/check.py` passes on Python 3.12
-- [ ] **T2: Settings** (AC-6, AC-7)
+- [x] **T2: Settings** (AC-6, AC-7)
   - Files: `backend/app/core/settings.py`, `.env.example`
   - Test written first: a missing password is named, and a bad value is never printed
   - Done when: `.env.example` and the settings class are proven to match
