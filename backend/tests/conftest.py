@@ -2,6 +2,8 @@
 
 import logging
 import secrets
+import socket
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 
@@ -12,6 +14,42 @@ from app.core.settings import OwnerSettings, load_owner_settings, load_settings
 from database import create_app_login, upgrade
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
+
+
+class FreezableProxy:
+    """Passes traffic to the database until frozen. Then it stays connected but silent."""
+
+    def __init__(self, target: tuple[str, int]) -> None:
+        self.target = target
+        self.frozen = threading.Event()
+        self.listener = socket.create_server(("127.0.0.1", 0))
+        self.port: int = self.listener.getsockname()[1]
+        self.sockets = [self.listener]
+        threading.Thread(target=self.accept, daemon=True).start()
+
+    def accept(self) -> None:
+        while True:
+            try:
+                client, _ = self.listener.accept()
+            except OSError:  # closed at the end of the test
+                return
+            server = socket.create_connection(self.target)
+            self.sockets += [client, server]
+            for pair in ((client, server), (server, client)):
+                threading.Thread(target=self.forward, args=pair, daemon=True).start()
+
+    def forward(self, source: socket.socket, destination: socket.socket) -> None:
+        try:
+            while data := source.recv(65536):
+                if not self.frozen.is_set():
+                    destination.sendall(data)
+            destination.shutdown(socket.SHUT_WR)
+        except OSError:
+            pass
+
+    def close(self) -> None:
+        for each in self.sockets:
+            each.close()
 
 
 @pytest.fixture(autouse=True)
@@ -96,3 +134,25 @@ def app_engine(database: Engine) -> Iterator[Engine]:
     engine = create_db_engine(settings)
     yield engine
     engine.dispose()
+
+
+@pytest.fixture
+def silent_port() -> Iterator[int]:
+    """A server that accepts connections and never answers."""
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        yield server.getsockname()[1]
+
+
+@pytest.fixture
+def closed_port() -> int:
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        port: int = server.getsockname()[1]
+    return port
+
+
+@pytest.fixture
+def proxy(owner_settings: OwnerSettings) -> Iterator[FreezableProxy]:
+    """Stands between the application and the database, and can freeze or stop."""
+    proxy = FreezableProxy((owner_settings.db_host, owner_settings.db_port))
+    yield proxy
+    proxy.close()

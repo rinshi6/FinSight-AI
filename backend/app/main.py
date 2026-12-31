@@ -5,7 +5,7 @@ import sys
 import uvicorn
 from fastapi import FastAPI
 
-from app.api import health
+from app.api import documents, health
 from app.core.database import create_db_engine
 from app.core.errors import add_error_handlers
 from app.core.logging import configure_logging
@@ -18,10 +18,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     configure_logging(settings.log_level)
 
     app = FastAPI(title="FinSight AI")
+    app.state.engine = create_db_engine(settings)
     app.state.health_engine = create_db_engine(settings, pooled=False)
     app.add_middleware(RequestIdMiddleware)
     add_error_handlers(app)
     app.include_router(health.router, prefix="/api/v1")
+    app.include_router(documents.router, prefix="/api/v1")
     return app
 
 

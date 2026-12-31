@@ -11,7 +11,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
 
-from sqlalchemy import Connection, RowMapping, delete, select, text
+from sqlalchemy import Connection, RowMapping, delete, func, select, text
 
 from app.core.database import copy_rows
 from app.documents.tables import document, evidence_unit, table_cell
@@ -30,6 +30,12 @@ class Document:
     ticker: str
     fiscal_year: int  # the year in FinQA's ID
     page: int
+
+
+@dataclass(frozen=True)
+class DocumentPage:
+    items: tuple[Document, ...]
+    total: int  # of all matching documents, not only of these items
 
 
 @dataclass(frozen=True)
@@ -59,6 +65,20 @@ def save_documents(connection: Connection, pages: Iterable[Page]) -> None:
     copy_rows(connection, table_cell, cells)
     # Without fresh statistics, PostgreSQL reads all cells to find those of one page.
     connection.execute(text("ANALYZE document, evidence_unit, table_cell"))
+
+
+def list_documents(
+    connection: Connection, *, ticker: str | None, fiscal_year: int | None, limit: int, offset: int
+) -> DocumentPage:
+    """One part of the list, in the order of the IDs, and how many documents match in all."""
+    query = select(document)
+    if ticker is not None:
+        query = query.where(document.c.ticker == ticker)
+    if fiscal_year is not None:
+        query = query.where(document.c.fiscal_year == fiscal_year)
+    total = connection.scalar(select(func.count()).select_from(query.subquery())) or 0
+    rows = connection.execute(query.order_by(document.c.id).limit(limit).offset(offset))
+    return DocumentPage(tuple(Document(**row._mapping) for row in rows), total)
 
 
 def get_document(connection: Connection, document_id: str) -> StoredDocument | None:

@@ -29,7 +29,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/core/errors.py`, `backend/app/core/middleware.py`, `backend/app/main.py`, `backend/tests/unit/test_errors.py`
   - Test written first: an unknown address answers 404 in the shared format, with the request ID from the header
   - Done when: 404, 405, 422, 500 and 503 share the format, 422 names the parameter without repeating its value, and the health check keeps its own form
-- [ ] **T7: Document endpoints** (AC-3, AC-9, rest of AC-4 and AC-8)
+- [x] **T7: Document endpoints** (AC-3, AC-9, rest of AC-4 and AC-8)
   - Files: `backend/app/api/documents.py`, `backend/app/documents/store.py`, `backend/app/main.py`, `backend/tests/integration/test_documents_api.py`
   - Test written first: walking through the list gives every document exactly once
   - Done when: filters and limits behave as specified, odd requests give 422 and not 500, values travel as text, no unexpected field is returned, and an unreachable database gives 503 within 3 seconds

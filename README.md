@@ -4,7 +4,7 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. The service, its database, a health check and the dataset pipeline work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. The dataset pipeline, the database, and an API that lists and reads documents work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 
@@ -98,6 +98,12 @@ Open <http://127.0.0.1:8000/api/v1/health>. You should see:
 {"status":"ok","checks":{"database":"ok","pgvector":"ok"}}
 ```
 
+Then try the documents. Each value comes with the cell it was read from:
+
+- <http://127.0.0.1:8000/api/v1/documents?ticker=ADI> lists the pages of one company.
+- <http://127.0.0.1:8000/api/v1/documents/ADI/2009/page_49.pdf> shows one page.
+- <http://127.0.0.1:8000/docs> describes every endpoint and lets you try it.
+
 Press Ctrl+C to stop the service. `docker compose down` stops the database and keeps its data.
 
 ### If something goes wrong
@@ -110,6 +116,8 @@ Press Ctrl+C to stop the service. `docker compose down` stops the database and k
 | `password authentication failed for user "finsight_app"` | Run `uv run python scripts/database.py upgrade`. It creates the login, or gives it the password from `.env` |
 | `No usable database at 127.0.0.1:5434` | If it does not mention the password, start the database with step 4 |
 | `FinQA is not in data/raw`, or `pages.jsonl is missing` | Download it with `uv run python scripts/dataset.py` |
+| An empty list of documents | Load them with `uv run python scripts/database.py load` |
+| `The database is not available` | Start the database with step 4. If it is running, run `uv run python scripts/database.py upgrade` |
 | `port is already allocated` or `address already in use` | Another program uses port 5434. Set a free one as `DB_PORT` in `.env` |
 | `failed to connect to the docker API` | Docker is not running. Start Docker Desktop, or use the `wsl` prefix |
 
