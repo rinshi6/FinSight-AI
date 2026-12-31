@@ -12,6 +12,12 @@ revision = "0001"
 down_revision = None
 
 ID = sa.Text(collation="C")
+CREATE_LARGE_OBJECT = "lo_creat(integer), lo_create(oid), lo_from_bytea(oid, bytea)"
+
+
+def for_this_database(statement: str) -> str:
+    """Fill in the database's name, which differs between tests and real use."""
+    return f"DO $$ BEGIN EXECUTE format('{statement}', current_database()); END $$"
 
 
 def upgrade() -> None:
@@ -109,8 +115,16 @@ def upgrade() -> None:
         schema="eval",
     )
 
+    # A login has no rights until someone grants them, so eval needs no line here.
+    op.execute("GRANT SELECT ON document, evidence_unit, table_cell TO finsight_app")
+    # The exceptions: PostgreSQL lets every login create temporary tables and large objects.
+    op.execute(for_this_database("REVOKE TEMPORARY ON DATABASE %I FROM PUBLIC"))
+    op.execute(f"REVOKE EXECUTE ON FUNCTION {CREATE_LARGE_OBJECT} FROM PUBLIC")
+
 
 def downgrade() -> None:
+    op.execute(for_this_database("GRANT TEMPORARY ON DATABASE %I TO PUBLIC"))
+    op.execute(f"GRANT EXECUTE ON FUNCTION {CREATE_LARGE_OBJECT} TO PUBLIC")
     op.drop_table("label", schema="eval")
     op.drop_table("question", schema="eval")
     op.execute("DROP SCHEMA eval")  # fails if it holds anything that we did not create

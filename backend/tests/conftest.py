@@ -2,11 +2,12 @@
 
 import secrets
 from collections.abc import Iterator
+from contextlib import contextmanager
 
 import pytest
-from app.core.database import create_owner_engine
-from app.core.settings import OwnerSettings, load_owner_settings
-from database import create_app_login
+from app.core.database import create_db_engine, create_owner_engine
+from app.core.settings import OwnerSettings, load_owner_settings, load_settings
+from database import create_app_login, upgrade
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
 
@@ -43,18 +44,41 @@ def app_login(engine: Engine, owner_settings: OwnerSettings) -> None:
     create_app_login(owner_settings)
 
 
-@pytest.fixture
-def empty_database(
-    engine: Engine, owner_settings: OwnerSettings, app_login: None
-) -> Iterator[Engine]:
+@contextmanager
+def temporary_database(server_engine: Engine, settings: OwnerSettings) -> Iterator[Engine]:
     """A new database on the same server, so no test touches the loaded data."""
     name = f"finsight_test_{secrets.token_hex(4)}"
     # A database cannot be created or dropped inside a transaction.
-    with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as server:
+    with server_engine.connect().execution_options(isolation_level="AUTOCOMMIT") as server:
         server.execute(text(f"CREATE DATABASE {name}"))
-        temporary = create_owner_engine(owner_settings, database=name)
+        temporary = create_owner_engine(settings, database=name)
         try:
             yield temporary
         finally:
             temporary.dispose()
             server.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))
+
+
+@pytest.fixture
+def empty_database(
+    engine: Engine, owner_settings: OwnerSettings, app_login: None
+) -> Iterator[Engine]:
+    with temporary_database(engine, owner_settings) as temporary:
+        yield temporary
+
+
+@pytest.fixture(scope="module")
+def database(engine: Engine, owner_settings: OwnerSettings, app_login: None) -> Iterator[Engine]:
+    """The owner's connection to a database with tables, shared by the tests of one file."""
+    with temporary_database(engine, owner_settings) as temporary:
+        upgrade(temporary)
+        yield temporary
+
+
+@pytest.fixture(scope="module")
+def app_engine(database: Engine) -> Iterator[Engine]:
+    """The API's connection to that same database."""
+    settings = load_settings().model_copy(update={"db_name": database.url.database})
+    engine = create_db_engine(settings)
+    yield engine
+    engine.dispose()

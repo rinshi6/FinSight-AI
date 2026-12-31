@@ -13,7 +13,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `pyproject.toml`, `uv.lock`, `backend/app/documents/tables.py`, `backend/app/evaluation/tables.py`, `backend/migrations/`, `scripts/database.py`, `backend/tests/conftest.py`, `backend/tests/integration/test_migrations.py`
   - Test written first: a temporary database goes up, down to empty, and up again
   - Done when: Alembic finds no difference between code and database, the test shows that it would notice one in either schema, and `rollback` refuses to run without `--delete-all-data`. The project's own database is **not** changed yet
-- [ ] **T3: Permissions** (rest of AC-2, start of AC-8)
+- [x] **T3: Permissions** (rest of AC-2, start of AC-8)
   - Files: `backend/migrations/versions/`, `backend/tests/integration/test_permissions.py`
   - Test written first: the owner reads a row from every table in `eval`, and `finsight_app` is refused each one
   - Done when: writing and creating anything is refused, temporary tables included; `public` holds only the columns on the allowlist; and the project's own database has the new structure

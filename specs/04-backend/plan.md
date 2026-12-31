@@ -63,7 +63,7 @@ A throwaway prototype ran on the real files against a temporary container, which
 
 | Trap | What the plan does |
 | --- | --- |
-| PostgreSQL lets every login create temporary tables | The migration takes that right away, because the spec says the login cannot create anything |
+| PostgreSQL lets every login create temporary tables and large objects, its built-in file storage | The migration takes both rights away, because the spec says the login cannot create anything |
 | A character with code zero in an ID, a year such as `1000000000000`, or a huge `offset` makes the database refuse the query, which would become a 500 | Limits on every parameter, so the answer is 422 |
 | Text order depends on the server's language settings | IDs sort by character code, so the order is the same everywhere |
 | `table_1_c10` sorts before `table_1_c2` | Units and cells store their position |
