@@ -28,7 +28,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `scripts/dataset.py`, `backend/tests/dataset/`
   - Test written first: two builds into different folders have the same checksums
   - Done when: one command writes pages, questions and labels, and no other field name appears in the pages or questions
-- [ ] **T7: Operand report** (AC-4)
+- [x] **T7: Operand report** (AC-4)
   - Files: `backend/app/evaluation/operand_report.py`, `scripts/dataset.py`, `docs/operand-exceptions.md`, `backend/tests/unit/test_operand_report.py`, `backend/tests/dataset/`
   - Test written first: a sign difference, a dropped `%` and a number not on the page each get the right reason
   - Done when: on train and dev nothing on a page is missed, at least 95% match exactly, and every exception is listed. Test totals are **not** run yet

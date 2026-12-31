@@ -3,6 +3,8 @@
 1. Downloads FinQA into data/raw/ (109 MB) and checks every file. Correct files are kept.
 2. Writes data/processed/: pages and questions, which the model may see, and labels, which
    it may not. Each file has one JSON record per line.
+3. Writes docs/operand-exceptions.md, which checks our numbers against the gold programs of
+   train and dev.
 """
 
 import json
@@ -15,11 +17,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 from app.evaluation.labels import LABELLED_SPLITS, Label, load_labels
+from app.evaluation.operand_report import compare, to_markdown
 from app.ingestion.download import COMMIT, FINQA_FILES, DownloadError, fetch
 from app.ingestion.finqa import Question, load_finqa
 from app.normalization.pages import Page, build_page
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+REPORT = ROOT / "docs" / "operand-exceptions.md"
 
 
 def download(raw: Path) -> None:
@@ -31,13 +36,29 @@ def download(raw: Path) -> None:
         print(f"  {file.name:<20}{megabytes:>6.1f} MB  {state}", flush=True)
 
 
-def build(raw: Path, processed: Path) -> None:
+def build(raw: Path, processed: Path) -> dict[str, Page]:
+    """Write the processed files and return the page of each question."""
     print(f"Processed files, into {processed}")
     finqa = load_finqa(raw)
-    _write(processed / "pages.jsonl", map(build_page, finqa.pages.values()))
+    pages = {document_id: build_page(page) for document_id, page in finqa.pages.items()}
+    _write(processed / "pages.jsonl", pages.values())
     _write(processed / "questions.jsonl", finqa.questions.values())
     for split in LABELLED_SPLITS:
         _write(processed / "labels" / f"{split}.jsonl", load_labels(raw, split).values())
+    return {key: pages[question.document_id] for key, question in finqa.questions.items()}
+
+
+def report(raw: Path, pages: dict[str, Page]) -> None:
+    results = {
+        split: [
+            o
+            for label in load_labels(raw, split).values()
+            for o in compare(label, pages[label.key])
+        ]
+        for split in ("train", "dev")  # never test, so its labels cannot shape the parser
+    }
+    REPORT.write_text(to_markdown(results), encoding="utf-8", newline="\n")
+    print(f"Operand report, in {REPORT}")
 
 
 def _write(path: Path, records: Iterable[Page | Question | Label]) -> None:
@@ -68,7 +89,7 @@ def main() -> int:
     except DownloadError as error:
         print(error, file=sys.stderr)
         return 1
-    build(DATA / "raw", DATA / "processed")
+    report(DATA / "raw", build(DATA / "raw", DATA / "processed"))
     return 0
 
 
