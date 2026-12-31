@@ -28,11 +28,11 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `README.md`
   - Test written first: none; the proof is following the README exactly
   - Done when: a new folder reaches passing tests in PowerShell and in WSL2
-- [ ] **T7: CI** (AC-4, AC-9)
+- [x] **T7: CI** (AC-4, AC-9)
   - Files: `.github/workflows/ci.yml`
   - Test written first: none; the proof is a green run
   - Done when: checks, integration tests, the persistence step and the secret scan pass on GitHub
-  - Needs: the owner's go-ahead to push
+  - Evidence: [green run](https://github.com/rinshi6/FinSight-AI/actions/runs/52923532434) on commit `716c4c6`
 
 ## Your assignment
 
