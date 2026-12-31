@@ -1,0 +1,122 @@
+{
+  "git_commit": "50c638accc0e9a2f7e3329b6d48e2b71a1791324",
+  "dataset_checksum": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "embedding_model": "text-embedding-3-small",
+  "keyword": "BM25, corpus-wide word statistics, no stemming",
+  "methods": {
+    "keyword": {
+      "questions": 883,
+      "recall": {
+        "1": 0.4519,
+        "3": 0.6945,
+        "5": 0.8039
+      },
+      "all_found_at_5": 0.6908,
+      "mrr": 0.7409,
+      "by_evidence": {
+        "both": {
+          "questions": 143,
+          "recall_3": 0.5255,
+          "recall_5": 0.6503
+        },
+        "table": {
+          "questions": 542,
+          "recall_3": 0.6868,
+          "recall_5": 0.8101
+        },
+        "text": {
+          "questions": 198,
+          "recall_3": 0.8375,
+          "recall_5": 0.8977
+        }
+      }
+    },
+    "semantic": {
+      "questions": 883,
+      "recall": {
+        "1": 0.4716,
+        "3": 0.7184,
+        "5": 0.8109
+      },
+      "all_found_at_5": 0.6908,
+      "mrr": 0.7652,
+      "by_evidence": {
+        "both": {
+          "questions": 143,
+          "recall_3": 0.5527,
+          "recall_5": 0.6793
+        },
+        "table": {
+          "questions": 542,
+          "recall_3": 0.7097,
+          "recall_5": 0.807
+        },
+        "text": {
+          "questions": 198,
+          "recall_3": 0.862,
+          "recall_5": 0.9167
+        }
+      }
+    }
+  },
+  "semantic_minus_keyword": {
+    "recall_1": {
+      "mean": 0.0196,
+      "interval_95": [
+        -0.002,
+        0.0409
+      ],
+      "clear": false
+    },
+    "recall_3": {
+      "mean": 0.0239,
+      "interval_95": [
+        0.0042,
+        0.0431
+      ],
+      "clear": true
+    },
+    "recall_5": {
+      "mean": 0.007,
+      "interval_95": [
+        -0.0107,
+        0.0247
+      ],
+      "clear": false
+    }
+  },
+  "best_possible_recall": {
+    "1": 0.7108,
+    "3": 0.9885,
+    "5": 0.998
+  },
+  "latency_ms": {
+    "keyword, page": {
+      "median": 8,
+      "p95": 12
+    },
+    "keyword, all_pages": {
+      "median": 7,
+      "p95": 8
+    },
+    "semantic, page": {
+      "median": 60,
+      "p95": 65
+    },
+    "semantic, all_pages": {
+      "median": 248,
+      "p95": 343
+    },
+    "embedding call": {
+      "median": 424,
+      "p95": 537
+    }
+  },
+  "calls": {
+    "made": 874,
+    "from_cache": 9,
+    "failed": 0,
+    "cost_usd": "0.00036330"
+  },
+  "caveat": "These are our own metrics, on dev, within the page of each question."
+}
