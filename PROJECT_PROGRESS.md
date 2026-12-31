@@ -1,13 +1,13 @@
 # Progress
 
-**Current phase:** 4, plan approved, tasks next · **Updated:** 31 December 2026
+**Current phase:** 4, 0 of 8 tasks done · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 1. Problem and system design | Done | [verification](specs/00-platform/verification.md) |
 | 2. Environment and repository | Done | [verification](specs/02-setup/verification.md) |
 | 3. Dataset | Done | [verification](specs/03-dataset/verification.md) |
-| 4. Database and backend | Plan approved | [spec](specs/04-backend/spec.md), [plan](specs/04-backend/plan.md) |
+| 4. Database and backend | In progress | [spec](specs/04-backend/spec.md), [plan](specs/04-backend/plan.md), [tasks](specs/04-backend/tasks.md) |
 | 5. Calculation engine | Not started | |
 | 6. OpenAI integration and baseline | Not started | |
 | 7. Embeddings and vector retrieval | Not started | |
