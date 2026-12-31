@@ -1,12 +1,23 @@
 """Database engines and the question the health check asks."""
 
 from pydantic import SecretStr
-from sqlalchemy import URL, Engine, NullPool, create_engine, text
+from sqlalchemy import URL, Engine, NullPool, Text, create_engine, text
 
 from app.core.settings import DatabaseSettings, OwnerSettings, Settings
 
 CONNECT_TIMEOUT_SECONDS = 2
 APP_LOGIN = "finsight_app"
+
+# IDs sort by character code, so their order is the same on every server.
+ID = Text(collation="C")
+
+# Predictable names, so that a migration can refer to each constraint.
+CONSTRAINT_NAMES = {
+    "pk": "pk_%(table_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s",
+    "uq": "uq_%(table_name)s_%(column_0_N_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+}
 
 
 def create_db_engine(settings: Settings, *, pooled: bool = True) -> Engine:

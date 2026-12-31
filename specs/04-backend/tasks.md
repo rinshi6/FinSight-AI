@@ -9,7 +9,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Test written first: the API's settings do not contain the owner's password, and a misspelled name in `.env` is still reported
   - Done when: `upgrade` creates `finsight_app`, running it again or six times at once does no harm, the API and its health check use that login, and the password appears in no server log
   - Needs from the owner: the new line in `.env`
-- [ ] **T2: Tables and the first migration** (AC-1)
+- [x] **T2: Tables and the first migration** (AC-1)
   - Files: `pyproject.toml`, `uv.lock`, `backend/app/documents/tables.py`, `backend/app/evaluation/tables.py`, `backend/migrations/`, `scripts/database.py`, `backend/tests/conftest.py`, `backend/tests/integration/test_migrations.py`
   - Test written first: a temporary database goes up, down to empty, and up again
   - Done when: Alembic finds no difference between code and database, the test shows that it would notice one in either schema, and `rollback` refuses to run without `--delete-all-data`. The project's own database is **not** changed yet

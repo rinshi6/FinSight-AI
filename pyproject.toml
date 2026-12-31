@@ -6,6 +6,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.170.8",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
@@ -64,6 +65,7 @@ ban-relative-imports = "all" # a relative import would go around the ban below
 
 [tool.ruff.lint.per-file-ignores]
 "backend/app/evaluation/**" = ["TID251"]
+"backend/migrations/**" = ["TID251"] # describes both schemas, and never runs in the API
 "backend/tests/**" = ["S101", "TID251"] # assert is how pytest works
 "notebooks/**" = ["TID251"]
 "scripts/**" = ["TID251"]

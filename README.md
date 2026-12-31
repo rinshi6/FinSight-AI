@@ -35,7 +35,7 @@ Docker can be [Docker Desktop](https://docs.docker.com/desktop/) or [Docker Engi
    notepad .env
    ```
 
-4. Start the database, create the API's login, download the dataset (109 MB) and run every check:
+4. Start the database, create its tables, download the dataset (109 MB) and run every check:
 
    ```powershell
    docker compose up -d --wait
@@ -73,7 +73,7 @@ Clone into the Linux file system, such as your home folder, and not under `/mnt/
    nano .env
    ```
 
-4. Start the database, create the API's login, download the dataset (109 MB) and run every check:
+4. Start the database, create its tables, download the dataset (109 MB) and run every check:
 
    ```bash
    docker compose up -d --wait
