@@ -84,33 +84,36 @@ Changed: `pyproject.toml` (import ban, test marker, notebook group), `scripts/ch
 ## Interfaces
 
 ```python
-class Number:            # one number found in a piece of text
-    raw: str             # "-23158 ( 23158 )"
-    start: int           # position in the text
-    value: Decimal       # percentages as fractions
+class Number:  # one number found in a piece of text
+    raw: str  # "-23158 ( 23158 )"
+    start: int  # position in the text
+    value: Decimal  # percentages as fractions
     is_percent: bool
-    currency: str | None          # the symbol, such as "$"
+    currency: str | None  # the symbol, such as "$"
     unit_multiplier: Decimal | None
-    unit_source: str | None       # evidence ID of "in millions"
+    unit_source: str | None  # evidence ID of "in millions"
     may_be_dash: bool
 
+
 class TableCell:
-    id: str              # "ADI/2009/page_49.pdf#table_1_c2"
+    id: str  # "ADI/2009/page_49.pdf#table_1_c2"
     row_label: str
     column_label: str
     raw: str
     value: Number | None
-    no_value_reason: str | None   # "dash", "empty", "text", "several numbers", "unclear"
+    no_value_reason: str | None  # "dash", "empty", "text", "several numbers", "unclear"
+
 
 class EvidenceUnit:
-    id: str              # "ADI/2009/page_49.pdf#text_1"
+    id: str  # "ADI/2009/page_49.pdf#text_1"
     kind: "text" or "table_row"
-    text: str            # never changed
+    text: str  # never changed
     numbers: list[Number]
     cells: list[TableCell]
 
-class Question:          # everything inference may know
-    key: str             # "dev:ADI/2009/page_49.pdf-1"
+
+class Question:  # everything inference may know
+    key: str  # "dev:ADI/2009/page_49.pdf-1"
     split: str
     document_id: str
     question: str
