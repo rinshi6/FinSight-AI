@@ -8,7 +8,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/ingestion/download.py`, `scripts/dataset.py`, `backend/tests/unit/test_download.py`
   - Test written first: a file with one changed byte fails, is named, and leaves nothing behind
   - Done when: the five cases in the plan pass against a local server, the real download succeeds, and a second run downloads nothing
-- [ ] **T2: Number scanner** (AC-10)
+- [x] **T2: Number scanner** (AC-10)
   - Files: `backend/app/normalization/numbers.py`, `backend/tests/unit/test_numbers.py`
   - Test written first: `23.6% ( 23.6 % )` is one number, `0.236`
   - Done when: every number shape in the spec has a test, and an unreadable cell gives a reason instead of a value
