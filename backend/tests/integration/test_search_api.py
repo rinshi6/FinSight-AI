@@ -12,7 +12,10 @@ from app.llm.gateway import Budget, BudgetExceeded, CallRecord, Embedded, Outcom
 from app.main import create_app
 from app.normalization.pages import Page, build_page
 from app.retrieval.index import build
+from app.retrieval.keyword import Scope
+from app.retrieval.rerank import RerankerNotReady
 from app.retrieval.search import Searcher
+from app.retrieval.semantic import nearest_query
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
@@ -67,6 +70,20 @@ class PlannedEmbedder:
         return vector
 
 
+class PlannedReranker:
+    """Likes long texts, or cannot be used."""
+
+    def __init__(self) -> None:
+        self.ready = True
+        self.read: list[str] = []
+
+    def scores(self, question: str, texts: Sequence[str]) -> list[float]:
+        if not self.ready:
+            raise RerankerNotReady("model.onnx is missing")
+        self.read += texts
+        return [float(len(each)) for each in texts]
+
+
 @pytest.fixture(scope="module", autouse=True)
 def saved(database: Engine) -> None:
     with database.begin() as connection:
@@ -85,9 +102,15 @@ def embedder() -> PlannedEmbedder:
 
 
 @pytest.fixture
-def app(settings: Settings, embedder: PlannedEmbedder) -> FastAPI:
+def reranker() -> PlannedReranker:
+    return PlannedReranker()
+
+
+@pytest.fixture
+def app(settings: Settings, embedder: PlannedEmbedder, reranker: PlannedReranker) -> FastAPI:
     app = create_app(settings)
-    app.state.searcher = Searcher(app.state.engine, embedder, settings.question_budget_usd)
+    limit = settings.question_budget_usd
+    app.state.searcher = Searcher(app.state.engine, embedder, limit, reranker)
     return app
 
 
@@ -127,7 +150,7 @@ def test_semantic_search_finds_other_words_with_the_same_meaning(app: FastAPI) -
     assert ids(search(app, "turnover", document_id=ONE)) == []
 
 
-@pytest.mark.parametrize("method", ["keyword", "semantic"])
+@pytest.mark.parametrize("method", ["keyword", "semantic", "hybrid", "reranked"])
 @pytest.mark.parametrize(
     ("scope", "documents"),
     [
@@ -163,6 +186,56 @@ def test_equal_scores_are_ordered_by_document_and_position(app: FastAPI, method:
             f"{THREE}#text_0",
             f"{THREE}#table_1",
         ]
+
+
+def test_hybrid_adds_the_votes_of_both_rankings(app: FastAPI, embedder: PlannedEmbedder) -> None:
+    items = search(app, "sales staff", method="hybrid", document_id=ONE).json()["items"]
+    words = ids(search(app, "sales staff", document_id=ONE))
+    meaning = ids(search(app, "sales staff", method="semantic", document_id=ONE))
+
+    expected = {
+        unit: sum(1 / (61 + found.index(unit)) for found in (words, meaning) if unit in found)
+        for unit in meaning
+    }
+    assert {item["id"]: item["score"] for item in items} == pytest.approx(expected)
+    assert [item["score"] for item in items] == sorted(expected.values(), reverse=True)
+    assert len(embedder.asked) == 2  # one call for each of the two searches with meaning
+
+
+def test_the_reranker_is_a_third_vote(app: FastAPI, reranker: PlannedReranker) -> None:
+    hybrid = search(app, "sales", method="hybrid", document_id=TWO).json()["items"]
+    items = search(app, "sales", method="reranked", document_id=TWO).json()["items"]
+
+    before = {item["id"]: item["score"] for item in hybrid}
+    longest = f"{TWO}#text_1"  # "the weather was fine ."
+    gained = {item["id"]: item["score"] - before[item["id"]] for item in items}
+    by_length = sorted(reranker.read, key=len, reverse=True)
+    assert len(by_length) == len(items) == 4
+    assert sorted(gained.values(), reverse=True) == pytest.approx([1 / (61 + n) for n in range(4)])
+    assert max(gained, key=lambda unit: gained[unit]) in (longest, f"{TWO}#table_1")
+    assert "in millions | revenue | 2020: $ 650" in reranker.read  # with its headers
+
+
+def test_a_missing_reranker_is_said_and_not_replaced(
+    app: FastAPI, reranker: PlannedReranker
+) -> None:
+    reranker.ready = False
+    response = search(app, "sales", method="reranked")
+
+    assert (response.status_code, response.json()["error"]["code"]) == (503, "reranker_not_ready")
+    assert search(app, "sales", method="hybrid").status_code == 200
+
+
+def test_a_search_of_all_pages_joins_after_the_distance(database: Engine) -> None:
+    """Otherwise every vector goes through shared memory, and searches at the same time fail."""
+    everywhere, one_page = (
+        str(nearest_query([0.0] * 1536, "planned", scope, 5).compile(database))
+        for scope in (Scope(), Scope(document_id=ONE))
+    )
+
+    assert everywhere.startswith("WITH")
+    assert "AS MATERIALIZED" in everywhere
+    assert "WITH" not in one_page
 
 
 def test_nothing_fits(app: FastAPI) -> None:

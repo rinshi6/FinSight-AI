@@ -14,6 +14,7 @@ from app.core.middleware import RequestIdMiddleware
 from app.core.settings import ENV_FILE, Settings, SettingsError, load_settings
 from app.llm.gateway import Gateway
 from app.llm.prices import UnknownModel
+from app.retrieval.rerank import Reranker
 from app.retrieval.search import Searcher
 
 CACHE = ENV_FILE.parent / "data" / "cache"
@@ -28,7 +29,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.health_engine = create_db_engine(settings, pooled=False)
     app.state.model = Gateway(settings, cache=CACHE) if settings.openai_api_key else None
     app.state.question_budget = settings.question_budget_usd
-    app.state.searcher = Searcher(app.state.engine, app.state.model, settings.question_budget_usd)
+    app.state.searcher = Searcher(
+        app.state.engine, app.state.model, settings.question_budget_usd, Reranker()
+    )
     app.add_middleware(RequestIdMiddleware)
     add_error_handlers(app)
     app.include_router(health.router, prefix="/api/v1")

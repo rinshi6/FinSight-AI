@@ -17,8 +17,8 @@ def forbidden_names(code: str) -> list[str]:
         match node:
             case ast.Name(id=name):
                 found.append(name)
-            case ast.Attribute(value=ast.Name(id="re"), attr="compile"):
-                pass  # a text pattern, not code
+            case ast.Attribute(value=ast.Name(id="re" | "tokenizer"), attr="compile"):
+                pass  # prepares a text pattern or a tokenizer, not code
             case ast.Attribute(attr=name):
                 found.append(name)
             case ast.alias(name=name):

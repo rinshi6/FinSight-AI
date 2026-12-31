@@ -48,5 +48,5 @@ def configure_logging(level: str) -> None:
     # These log full URLs, and query strings can hold tokens. The middleware writes a
     # safer line for each request.
     logging.getLogger("uvicorn.access").disabled = True
-    for name in ("httpx", "httpx2"):
+    for name in ("httpx", "httpx2", "bm25s"):  # bm25s logs every step of building its index
         logging.getLogger(name).setLevel(logging.WARNING)

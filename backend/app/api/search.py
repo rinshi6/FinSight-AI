@@ -13,6 +13,7 @@ from app.core.errors import ApiError, ErrorResponse
 from app.documents.store import document_exists
 from app.llm.gateway import BudgetExceeded, ModelUnavailable
 from app.retrieval.keyword import IndexNotReady, Scope
+from app.retrieval.rerank import RerankerNotReady
 from app.retrieval.search import Method, ModelNotConfigured
 from app.workflow.store import save_call, total_cost
 
@@ -24,7 +25,8 @@ class SearchIn(BaseModel):
 
     question: QuestionText
     method: Method = Field(
-        description="keyword: shared words, free. semantic: similar meaning, needs an API key"
+        description="keyword: shared words, free. semantic: similar meaning, needs an API key. "
+        "hybrid: both combined. reranked: hybrid, then a local model reads the best 30"
     )
     limit: int = Field(default=5, ge=1, le=20)
     document_id: Annotated[str | None, Field(max_length=200, pattern=WITHOUT_NUL)] = None
@@ -49,7 +51,7 @@ class SearchOut(BaseModel):
 
 @router.post("/search")
 def search(request: Request, body: SearchIn) -> SearchOut:
-    """Rank evidence by shared words or by meaning, within an optional scope."""
+    """Rank evidence by shared words, by meaning, or by both, within an optional scope."""
     state = request.app.state
     if body.document_id is not None:
         with state.engine.connect() as connection:
@@ -63,6 +65,9 @@ def search(request: Request, body: SearchIn) -> SearchOut:
     except IndexNotReady as error:
         message = "The search index is not complete. Run scripts/database.py load and embed.py."
         raise ApiError(503, "index_not_ready", message) from error
+    except RerankerNotReady as error:
+        message = "The reranking model is not usable. Run scripts/download_reranker.py."
+        raise ApiError(503, "reranker_not_ready", message) from error
     except (BudgetExceeded, ModelUnavailable) as error:
         if isinstance(error, ModelUnavailable):
             with state.engine.begin() as connection:

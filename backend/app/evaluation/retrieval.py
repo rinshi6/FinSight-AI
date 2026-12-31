@@ -1,6 +1,7 @@
-"""How well a search finds the evidence that FinQA labels. These are our own metrics.
+"""How well a search finds what FinQA labels. These are our own metrics.
 
-Only the page of the question is searched, because FinQA labels no other page.
+Evidence is only measured within the page of the question, because FinQA labels no other page.
+Across all pages, we measure how early the question's own page appears.
 """
 
 from collections.abc import Mapping, Sequence
@@ -10,7 +11,11 @@ from typing import Any
 import numpy as np
 
 CUTOFFS = (1, 3, 5)
+PAGE_CUTOFFS = (1, 3, 5, 10)
 RESAMPLES = 10_000
+
+# (method, compared with) -> the result of difference() at 5
+type Comparisons = Mapping[tuple[str, str], Mapping[str, Any]]
 
 
 @dataclass(frozen=True)
@@ -60,7 +65,32 @@ def _mean(rankings: Sequence[Ranking], cutoff: int) -> float:
     return round(sum(each.recall(cutoff) for each in rankings) / len(rankings), 4)
 
 
-def difference(first: Sequence[Ranking], second: Sequence[Ranking], cutoff: int) -> dict[str, Any]:
+@dataclass(frozen=True)
+class PageRank:
+    key: str
+    rank: int | None  # of the question's own page, None if the search did not reach it
+
+    def recall(self, cutoff: int) -> float:
+        return float(self.rank is not None and self.rank <= cutoff)
+
+
+def rank_page(key: str, document_id: str, returned: Sequence[str]) -> PageRank:
+    """The place of the page among the different pages of the returned units."""
+    pages = list(dict.fromkeys(unit.partition("#")[0] for unit in returned))
+    return PageRank(key, pages.index(document_id) + 1 if document_id in pages else None)
+
+
+def summarise_pages(ranks: Sequence[PageRank]) -> dict[str, Any]:
+    found = {
+        str(cutoff): round(sum(each.recall(cutoff) for each in ranks) / len(ranks), 4)
+        for cutoff in PAGE_CUTOFFS
+    }
+    return {"questions": len(ranks), "own_page_in_first": found}
+
+
+def difference(
+    first: Sequence[Ranking | PageRank], second: Sequence[Ranking | PageRank], cutoff: int
+) -> dict[str, Any]:
     """The first method's recall minus the second's, question by question.
 
     A paired bootstrap: draw the questions again 10,000 times and see how much the mean moves.
@@ -80,3 +110,20 @@ def difference(first: Sequence[Ranking], second: Sequence[Ranking], cutoff: int)
         "interval_95": [low, high],
         "clear": low > 0 or high < 0,
     }
+
+
+def choose_default(page: Comparisons, all_pages: Comparisons) -> str:
+    """The rule from the Phase 8 spec, which was fixed before the first dev result.
+
+    From simple to complex, a method replaces the current choice if it is clearly better in one
+    of the two comparisons and not clearly worse in the other.
+    """
+    order = ("keyword", "semantic", "hybrid", "reranked")
+    choice = order[0]
+    for method in order[1:]:
+        intervals = [group[method, choice]["interval_95"] for group in (page, all_pages)]
+        better = any(low > 0 for low, _ in intervals)
+        worse = any(high < 0 for _, high in intervals)
+        if better and not worse:
+            choice = method
+    return choice
