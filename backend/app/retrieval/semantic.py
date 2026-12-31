@@ -15,7 +15,7 @@ def nearest(
     """The IDs with their similarity, from 1 for the same direction down to -1.
 
     This compares with every unit in scope. An approximate index could miss the best one, and
-    all 81,000 take less than 0.2 seconds.
+    all 81,000 take 0.25 seconds at the median (evaluation/results/retrieval/).
     """
     distance = embedding.c.vector.cosine_distance(list(vector))
     query = (

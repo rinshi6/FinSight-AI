@@ -28,3 +28,12 @@ def test_every_stored_category_is_right() -> None:
     for row in rows:
         expected = labels[row["key"]].exe_ans
         assert judge(value(row["prediction"]), expected) == row["category"], row["key"]
+
+
+@pytest.mark.parametrize(
+    "path", sorted((ROOT / "evaluation/results/retrieval").glob("page-*.jsonl"))
+)
+def test_stored_searches_were_judged_by_the_real_evidence(path: Path) -> None:
+    labels = load_labels(ROOT / "data" / "raw", "dev")
+    for row in map(json.loads, path.read_text(encoding="utf-8").splitlines()):
+        assert row["gold"].keys() == labels[row["key"]].gold_inds.keys(), row["key"]
