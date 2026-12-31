@@ -4,7 +4,7 @@
 2. Writes data/processed/: pages and questions, which the model may see, and labels, which
    it may not. Each file has one JSON record per line.
 3. Writes docs/operand-exceptions.md, which checks our numbers against the gold programs of
-   train and dev.
+   train and dev, and docs/engine-report.md, which checks our calculator against them.
 4. Picks the 100 dev questions for tuning, if evaluation/dev_sample_100.json does not exist.
 
 With --final-test-totals it also counts the operands of the test split, once ever.
@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
+from app.evaluation import engine_report
 from app.evaluation.labels import LABELLED_SPLITS, Label, load_labels
 from app.evaluation.operand_report import Operand, compare, to_markdown, totals
 from app.evaluation.tuning_sample import pick_sample
@@ -30,6 +31,7 @@ from app.normalization.pages import Page, build_page
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 REPORT = ROOT / "docs" / "operand-exceptions.md"
+ENGINE_REPORT = ROOT / "docs" / "engine-report.md"
 SAMPLE = ROOT / "evaluation" / "dev_sample_100.json"
 TEST_TOTALS = ROOT / "evaluation" / "test_operand_totals.json"
 
@@ -61,6 +63,18 @@ def report(raw: Path, pages: dict[str, Page], path: Path, test_totals: Path) -> 
     test = json.loads(test_totals.read_text(encoding="utf-8")) if test_totals.exists() else None
     path.write_text(to_markdown(results, test), encoding="utf-8", newline="\n")
     print(f"Operand report, in {path}")
+
+
+def report_engine(raw: Path, pages: dict[str, Page], path: Path) -> None:
+    results = {
+        split: [
+            engine_report.compare(label, pages[label.key])
+            for label in load_labels(raw, split).values()
+        ]
+        for split in ("train", "dev")
+    }
+    path.write_text(engine_report.to_markdown(results), encoding="utf-8", newline="\n")
+    print(f"Engine report, in {path}")
 
 
 def count_test_once(raw: Path, pages: dict[str, Page], path: Path) -> None:
@@ -124,6 +138,7 @@ def main() -> int:
         print(error, file=sys.stderr)
         return 1
     report(raw, pages, REPORT, TEST_TOTALS)
+    report_engine(raw, pages, ENGINE_REPORT)
     sample(raw)
     return 0
 

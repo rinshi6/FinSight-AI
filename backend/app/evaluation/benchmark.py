@@ -43,14 +43,16 @@ def format_program(steps: Iterable[BenchmarkStep]) -> str:
     return ", ".join(f"{step.op}({step.first}, {step.second})" for step in steps)
 
 
-def execute(steps: Iterable[BenchmarkStep], table: Sequence[Sequence[str]]) -> float | str:
+def execute(
+    steps: Iterable[BenchmarkStep], table: Sequence[Sequence[str]], *, places: int = 5
+) -> float | str:
     """The result as FinQA stores it: rounded to five places, or "yes" or "no"."""
     results: list[float | str] = []
     try:
         for step in steps:
             results.append(_run(step, results, table))
         last = results[-1]
-        return last if isinstance(last, str) else round(last, 5)
+        return last if isinstance(last, str) else round(last, places)
     except (ArithmeticError, LookupError, TypeError, ValueError) as error:
         raise InvalidProgram(str(error)) from error
 

@@ -87,7 +87,7 @@ AC-1 to AC-4 come from the roadmap.
 | AC-2 | Invalid programs return a typed error for division by zero, bad references, unknown operations, and unit or currency mismatch. Every code in the table has a test | Unit tests |
 | AC-3 | Property-based tests cover the parser and the executor | `hypothesis` tests |
 | AC-4 | A code scan finds no `eval` or `exec`, and also no `compile`, `sympify` or `parse_expr`, in the application and the scripts | Unit test over the syntax tree |
-| AC-5 | On train and dev, the engine and the benchmark executor agree within 0.00001 whenever the engine accepts a gold program whose operands are found exactly. The share it refuses is recorded by reason | Dataset test and a generated report |
+| AC-5 | On train and dev, the engine and the benchmark executor agree within 0.00001 whenever the engine accepts a gold program whose operands are found exactly. Where the engine converted units, the two agree once every number is written out in full. The share it refuses is recorded by reason | Dataset test and a generated report |
 | AC-6 | All nine formulas give hand-checked results, and mixed periods are refused | Unit tests |
 | AC-7 | `POST /calculate` runs a program and a formula on stored evidence, returns decimals as text, and maps every error code to 422 | Integration test |
 | AC-8 | Line coverage of `app/calculation` and of the benchmark executor is at least 90% | Coverage limit in `check.py` |
@@ -105,7 +105,7 @@ AC-1 reads the test labels. It checks the calculator against stored results, pri
 ## Choices made
 
 - **A dropped minus sign is an error.** Gold programs drop signs 415 times, but silently changing a sign is exactly the mistake this project exists to prevent. The message shows the value from the source, and a program can multiply by -1 on purpose. **Cost:** some extra retries.
-- **A known and an unknown scale do not mix.** Treating the unknown one as equal would be a guess that can be wrong by 1,000 times. **Cost:** 1.6% of the gold programs measured above.
+- **A known and an unknown scale do not mix.** Treating the unknown one as equal would be a guess that can be wrong by 1,000 times. **Cost:** all unit and scale rules together refuse 5.4% of the gold programs, as the [engine report](../../docs/engine-report.md) shows. Some of those are mistakes in the programs, and some are conversions by hand that the engine does itself.
 - **No numbers typed in by the caller.** `POST /calculate` accepts only evidence and constants, because rule 3 of the constitution has no exception for people.
 
 ## Open questions
