@@ -44,6 +44,14 @@ FINQA_FILES = (
         "94dfd3f82aeeb91835da7a161c5d64b9223ed3c630a27457cf5695da2ee24756",
     ),
     SourceFile(
+        "code/evaluate/evaluate.py",
+        "845cd131cab843eceff256cf6d392978cc470a7da4a80107beb56027fdca5c13",
+    ),
+    SourceFile(
+        "code/evaluate/example_predictions.json",
+        "cdd96086e5086cd5544f4e92885fc71635fe812b628a455fdc882adaaa9b4e9e",
+    ),
+    SourceFile(
         "LICENSE",
         "92c0e67bd762c15c07ba60de09558338315a8ebf99aac4f51f487179809ac087",
     ),

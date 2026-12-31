@@ -3,7 +3,8 @@
 from pathlib import Path
 
 import pytest
-from app.ingestion.finqa import SPLITS, FinQA, load_finqa
+from app.ingestion.download import FINQA_FILES
+from app.ingestion.finqa import FinQA, load_finqa
 from app.normalization.pages import Page, build_page
 
 RAW = Path(__file__).resolve().parents[3] / "data" / "raw"
@@ -11,7 +12,7 @@ RAW = Path(__file__).resolve().parents[3] / "data" / "raw"
 
 @pytest.fixture(scope="session")
 def raw_folder() -> Path:
-    missing = [f"{split}.json" for split in SPLITS if not (RAW / f"{split}.json").exists()]
+    missing = [file.name for file in FINQA_FILES if not (RAW / file.name).exists()]
     if missing:
         # Fail, not skip: a skipped test looks like a passing one.
         pytest.fail(

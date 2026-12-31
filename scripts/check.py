@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-DATASET = {"dataset tests", "database tests on the dataset"}
+DATASET = {"dataset tests", "database tests on the dataset", "official evaluator"}
 
 # Without the cache, because several pytest processes would write to the same one.
 PYTEST = ["pytest", "-q", "-p", "no:cacheprovider", "-m"]
@@ -36,7 +36,8 @@ CHECKS = {
     "types": ["mypy"],
     "unit tests": [*PYTEST, "not dataset and not integration", *COVERAGE],
     "database tests": [*PYTEST, "integration and not dataset"],
-    "dataset tests": [*PYTEST, "dataset and not integration"],
+    "dataset tests": [*PYTEST, "dataset and not integration and not official"],
+    "official evaluator": [*PYTEST, "official"],
     "database tests on the dataset": [*PYTEST, "dataset and integration"],
 }
 

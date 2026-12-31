@@ -51,6 +51,7 @@ addopts = [
 ]
 markers = [
     "dataset: needs the FinQA files in data/raw",
+    "official: runs FinQA's own evaluation script, which is slow",
     "integration: needs the project's PostgreSQL container",
 ]
 

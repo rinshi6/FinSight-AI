@@ -142,5 +142,7 @@ def test_finqa_is_pinned_to_one_commit() -> None:
         "dev.json",
         "test.json",
         "private_test.json",
+        "evaluate.py",
+        "example_predictions.json",
         "LICENSE",
     ]
