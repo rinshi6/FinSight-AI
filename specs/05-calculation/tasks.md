@@ -6,7 +6,7 @@
   - Files: `evaluation/benchmark.py`, `pyproject.toml`, `uv.lock`
   - Test written first: `test_benchmark.py`, `test_benchmark_on_real_files.py`
   - Done when: all 8,281 gold programs match `exe_ans`
-- [ ] **T2: Programs, quantities and the engine** (AC-2, AC-3, AC-4)
+- [x] **T2: Programs, quantities and the engine** (AC-2, AC-3, AC-4)
   - Files: `calculation/program.py`, `quantity.py`, `engine.py`, `display.py`
   - Test written first: `test_engine.py`, `test_calculation_properties.py`, `test_no_code_execution.py`
   - Done when: every error code has a passing test, and random programs never crash

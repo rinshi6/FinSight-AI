@@ -26,7 +26,8 @@ CHECKS = {
     "lint": ["ruff", "check", "--no-cache", "."],
     "format": ["ruff", "format", "--check", "--no-cache", "."],
     "types": ["mypy"],
-    "tests": ["pytest", "-q", "-m", "not dataset"],
+    "unit tests": [*PYTEST, "not dataset and not integration"],
+    "database tests": [*PYTEST, "integration and not dataset"],
     "dataset tests": [*PYTEST, "dataset and not integration"],
     "database tests on the dataset": [*PYTEST, "dataset and integration"],
 }
