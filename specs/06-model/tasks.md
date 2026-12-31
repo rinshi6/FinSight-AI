@@ -18,7 +18,7 @@
   - Files: migration `0002`, `workflow/tables.py`, `workflow/store.py`, `api/chat.py`
   - Test written first: `test_chat_api.py`, `test_permissions.py`
   - Done when: a question through the API leaves its calls and cost in the database
-- [ ] **T5: Experiment 1** (AC-2, AC-6, AC-11)
+- [x] **T5: Experiment 1** (AC-2, AC-6, AC-11)
   - Files: `evaluation/baseline.py`, `evaluation/experiment.py`, `scripts/evaluate.py`
   - Test written first: `test_experiment.py`
   - Done when: 10, 100 and 883 questions have run, and the summary is in the repository

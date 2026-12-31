@@ -11,11 +11,13 @@ import threading
 import time
 import uuid
 from collections.abc import Callable
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field
 from decimal import Decimal
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
+from weakref import WeakValueDictionary
 
 import httpx2
 import openai
@@ -129,6 +131,9 @@ class Gateway:
         self._price = price_of(settings.llm_model)
         self._cache = cache
         self._sleep = sleep
+        self._guard = threading.Lock()
+        # Weak, so that the lock of a finished request disappears.
+        self._turns: WeakValueDictionary[Path, threading.Lock] = WeakValueDictionary()
         self._client = openai.OpenAI(
             api_key=settings.openai_api_key.get_secret_value(),
             base_url=base_url,
@@ -141,8 +146,26 @@ class Gateway:
     ) -> Reply[T]:
         """Send one request, or take its reply from the cache."""
         request = self._request(prompt, user_text, reply)
-        started = time.perf_counter()
         file = self._cache_file(request)
+        with self._turn(file):
+            return self._ask(prompt, request, file, reply, budget)
+
+    def _turn(self, file: Path | None) -> AbstractContextManager[object]:
+        """Identical requests take turns, so the second one finds the reply of the first."""
+        if file is None:
+            return nullcontext()
+        with self._guard:
+            return self._turns.setdefault(file, threading.Lock())
+
+    def _ask[T: BaseModel](
+        self,
+        prompt: Prompt,
+        request: dict[str, Any],
+        file: Path | None,
+        reply: type[T],
+        budget: Budget,
+    ) -> Reply[T]:
+        started = time.perf_counter()
         stored = _read(file)
         attempts, error, paid = 0, None, Decimal(0)
         if stored is None:

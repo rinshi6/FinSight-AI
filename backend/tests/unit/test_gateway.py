@@ -7,6 +7,7 @@ import json
 import threading
 import time
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -420,3 +421,18 @@ def test_the_expected_price_is_below_the_limit_and_nothing_for_a_known_reply(
     assert Decimal("0.00025") < before < Decimal("0.0005")  # 500 output tokens and a short text
     assert gateway.expected_cost(PROMPT, "x", Word, output_tokens=500) == 0
     assert gateway.expected_cost(PROMPT, "y", Word, output_tokens=500) == before
+
+
+def test_identical_requests_at_the_same_time_are_paid_once(
+    openai: FakeOpenAI, build: Build
+) -> None:
+    openai.delay = 0.2
+    gateway = build(cache=True)
+    with ThreadPoolExecutor(4) as pool:
+        texts = ["same", "same", "same", "other"]
+        records = [
+            r.record for r in pool.map(lambda t: gateway.ask(PROMPT, t, Word, budget()), texts)
+        ]
+
+    assert len(openai.requests) == 2
+    assert sorted(record.from_cache for record in records) == [False, False, True, True]
