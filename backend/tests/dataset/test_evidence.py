@@ -5,20 +5,20 @@ from collections import Counter
 from decimal import Decimal
 
 import pytest
-from app.ingestion.finqa import FinQA
 from app.normalization.numbers import NoValue
-from app.normalization.pages import build_page
+from app.normalization.pages import Page
 
 pytestmark = pytest.mark.dataset
 
 
-def test_false_years_have_no_value_and_real_numbers_survive(finqa: FinQA) -> None:
+def test_false_years_have_no_value_and_real_numbers_survive(pages: list[Page]) -> None:
     results: Counter[str] = Counter()
     survivors = []
-    for raw in finqa.pages.values():
+    for page in pages:
+        raw = page.raw
         if [len(row) for row in raw.table] != [len(row) for row in raw.table_ori]:
             continue  # no cell-by-cell reference
-        cells = {cell.id: cell for unit in build_page(raw).evidence for cell in unit.cells}
+        cells = {cell.id: cell for unit in page.evidence for cell in unit.cells}
         for i, row in enumerate(raw.table):
             for j, text in enumerate(row):
                 if i == 0 or j == 0 or not re.fullmatch(r"(\$ )?(2013|2014)", text):
@@ -37,9 +37,9 @@ def test_false_years_have_no_value_and_real_numbers_survive(finqa: FinQA) -> Non
     assert {"$2,013", "$2,014"} <= {text.replace(" ", "") for text in survivors}
 
 
-def test_evidence_ids_are_unique_and_text_is_unchanged(finqa: FinQA) -> None:
-    for raw in finqa.pages.values():
-        evidence = build_page(raw).evidence
+def test_evidence_ids_are_unique_and_text_is_unchanged(pages: list[Page]) -> None:
+    for page in pages:
+        raw, evidence = page.raw, page.evidence
         sentences = [*raw.pre_text, *raw.post_text]
         assert len({unit.id for unit in evidence}) == len(evidence)
         for unit in evidence:

@@ -24,7 +24,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/evaluation/labels.py`, `pyproject.toml`, `backend/tests/unit/test_label_ban.py`, `backend/tests/unit/test_labels.py`
   - Test written first: `ruff` rejects a label import from code outside `evaluation`
   - Done when: the ban is shown to fail on a violation, and asking for `private_test` labels is an error
-- [ ] **T6: Build command** (AC-11, rest of AC-3)
+- [x] **T6: Build command** (AC-11, rest of AC-3)
   - Files: `scripts/dataset.py`, `backend/tests/dataset/`
   - Test written first: two builds into different folders have the same checksums
   - Done when: one command writes pages, questions and labels, and no other field name appears in the pages or questions

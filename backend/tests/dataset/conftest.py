@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 from app.ingestion.finqa import SPLITS, FinQA, load_finqa
+from app.normalization.pages import Page, build_page
 
 RAW = Path(__file__).resolve().parents[3] / "data" / "raw"
 
@@ -24,3 +25,8 @@ def raw_folder() -> Path:
 @pytest.fixture(scope="session")
 def finqa(raw_folder: Path) -> FinQA:
     return load_finqa(raw_folder)
+
+
+@pytest.fixture(scope="session")
+def pages(finqa: FinQA) -> list[Page]:
+    return [build_page(raw) for raw in finqa.pages.values()]
