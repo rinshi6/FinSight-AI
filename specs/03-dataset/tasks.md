@@ -4,7 +4,7 @@
 
 Each task is small enough to review in one sitting and leaves the project working. T1 comes first because the real files are needed to test anything else. The riskiest part, reading numbers, follows straight after.
 
-- [ ] **T1: Pinned download** (AC-1)
+- [x] **T1: Pinned download** (AC-1)
   - Files: `backend/app/ingestion/download.py`, `scripts/dataset.py`, `backend/tests/unit/test_download.py`
   - Test written first: a file with one changed byte fails, is named, and leaves nothing behind
   - Done when: the five cases in the plan pass against a local server, the real download succeeds, and a second run downloads nothing

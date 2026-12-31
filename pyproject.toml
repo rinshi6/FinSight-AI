@@ -50,7 +50,7 @@ select = ["E", "F", "I", "UP", "B", "S", "RUF"]
 
 [tool.mypy]
 strict = true
-files = ["backend", "scripts/check.py"]
+files = ["backend", "scripts/check.py", "scripts/dataset.py"]
 mypy_path = "backend"
 explicit_package_bases = true
 plugins = ["pydantic.mypy"]
