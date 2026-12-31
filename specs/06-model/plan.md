@@ -34,7 +34,7 @@ flowchart LR
 
 **Budget.** The highest possible price is known before a call: at most one input token per byte of the request, plus the full output limit. A timeout is booked at this price.
 
-**Cache.** The key is a hash of the whole request. Any change to the model, prompt, schema or evidence gives a new key. Only complete replies are stored. The files lie in `data/cache/`, which Git ignores.
+**Cache.** The key is a hash of the whole request. Any change to the model, prompt, schema or evidence gives a new key. Every reply is stored, also a refused or cut-off one, so that a repeated run gives the same metrics. Errors are not. The service tier is not part of the key, because it changes the price and not the answer. The files lie in `data/cache/`, which Git ignores.
 
 **Prompts.** Each version is a file such as `plan_program.v1.md`. A test compares the files with stored checksums, so a prompt cannot change without a new version.
 

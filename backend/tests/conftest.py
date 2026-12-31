@@ -12,6 +12,7 @@ import structlog
 from app.core.database import create_db_engine, create_owner_engine
 from app.core.settings import OwnerSettings, load_owner_settings, load_settings
 from database import create_app_login, upgrade
+from outside_guard import outside_lookups as outside_lookups  # for every test
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
 

@@ -4,7 +4,9 @@ The API and the setup commands read the same file but not the same settings. The
 holds the owner's password, because that login can read the labels.
 """
 
+from decimal import Decimal
 from pathlib import Path
+from typing import Literal
 
 from dotenv import dotenv_values
 from pydantic import Field, SecretStr, ValidationError
@@ -36,6 +38,12 @@ class Settings(DatabaseSettings):
     """What the API needs."""
 
     openai_api_key: SecretStr | None = None
+    llm_model: str = "gpt-6-luna"
+    llm_effort: Literal["none", "low", "medium", "high", "xhigh", "max"] = "low"
+    llm_service_tier: Literal["default", "flex"] = "default"
+    llm_max_output_tokens: int = Field(default=4000, ge=16, le=128_000)  # reasoning included
+    llm_timeout_seconds: int = Field(default=60, ge=1, le=900)
+    question_budget_usd: Decimal = Field(default=Decimal("0.005"), ge=0, le=1)
     log_level: str = "INFO"
 
 

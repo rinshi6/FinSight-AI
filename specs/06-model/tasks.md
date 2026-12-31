@@ -2,7 +2,7 @@
 
 **Plan:** [plan.md](plan.md)
 
-- [ ] **T1: Gateway** (AC-1, AC-4, AC-5, AC-6, AC-7, AC-9)
+- [x] **T1: Gateway** (AC-1, AC-4, AC-5, AC-6, AC-7, AC-9)
   - Files: `llm/prices.py`, `llm/gateway.py`, `llm/prompts.py`, `core/settings.py`, `.env.example`, `tests/conftest.py`
   - Test written first: `test_gateway.py`, `test_network_guard.py`
   - Done when: each outcome is recorded with its price, and a call over budget is never made
