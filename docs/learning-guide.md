@@ -52,3 +52,14 @@ When the context is already small. FinQA pages average 875 tokens, so the full p
 
 **What does your system still get wrong?**
 Verification covers sourcing and arithmetic, not whether the right row was chosen. That is why the evaluation classifies wrong-evidence failures separately.
+
+## Phase 2 interview questions
+
+**How do you know your setup works on another machine?**
+I tested it as a stranger would: a fresh clone, on Windows and Linux, using only the README. CI repeats the checks on a clean machine at every push. The evidence is in the [Phase 2 verification](../specs/02-setup/verification.md).
+
+**Tell me about a bug you found.**
+My health check had a two-second timeout but could still hang. The timeout only covered connecting, and the connection pool was reusing an open connection. I reproduced it with a proxy that goes silent, then made the check open a new connection each time.
+
+**How do you keep secrets out of logs?**
+In layers. Secrets have a type that prints as asterisks, validation errors hide the input, and tracebacks leave out local variables. Tests use fake secrets to prove it, and CI scans each push.
