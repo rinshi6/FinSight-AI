@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Newest last. Superseded entries stay, with a link to the entry that replaced them. Entries 1 to 13 were accepted on 31 December 2026.
+Newest last. Superseded entries stay, with a link to the entry that replaced them. Entries 1 to 13 were accepted on 31 December 2026. Entries 15 and 16 were accepted with the Phase 4 plan, the same day.
 
 ## 1. Modular monolith
 One backend with separate modules. **Instead of:** 16 services. **Because:** one developer, one database, and no measured scaling need. **Cost:** module boundaries depend on discipline, so an import check in CI enforces them.
@@ -43,6 +43,12 @@ Automated tests never call the API. Tuning uses 100 dev questions, not 200, and 
 
 ## 14. Processed data is JSON Lines, not Parquet
 Each line is one page, question or label. **Instead of:** Parquet, as first drawn in the architecture. **Because:** the records are nested and hold exact decimals, both simple in JSON, and all pages parse in seconds. It also avoids a dependency. **Cost:** larger files, and slower analysis than a columnar format. Phase 14 can convert them for Spark.
+
+## 15. Two database logins
+The API logs in as `finsight_app`, which can only read the tables it needs. The owner's login is used by the setup and loading commands. **Instead of:** one login for everything. **Because:** the container's default login is a superuser, and superusers skip every permission check, so the labels would be readable. **Cost:** a second password in `.env`, and an explicit permission for every new table.
+
+## 16. Table descriptions instead of ORM classes
+SQLAlchemy describes the tables and builds the queries, and our own evidence types carry the data. **Instead of:** SQLAlchemy's ORM. **Because:** the types exist since Phase 3 and never change after loading, so tracking changes to them has no use. **Cost:** a few lines that turn rows into objects. Reconsider when a phase edits records often, which is likely in Phase 12.
 
 ## Technology choices
 

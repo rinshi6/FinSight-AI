@@ -34,6 +34,7 @@ Only the evaluation module can reach the labels. It calls the workflow like any 
 | --- | --- | --- |
 | `ingestion` | Document ingestion, PDF parsing, table extraction, chunking | 3, 7, 11 |
 | `normalization` | Data normalisation | 3 |
+| `documents` | Stored documents and evidence | 4 |
 | `retrieval` | Embeddings, hybrid retrieval | 7, 8 |
 | `llm` | OpenAI client, prompts, cost tracking | 6 |
 | `workflow` | Agent orchestration | 6, 9 |
@@ -119,7 +120,7 @@ backend/
   app/
     api/                 Routers, request and response models
     core/                Settings, logging, errors, database session
-    ingestion/  normalization/  retrieval/  llm/
+    ingestion/  normalization/  documents/  retrieval/  llm/
     calculation/  verification/  workflow/  evaluation/
     prompts/             Versioned prompt files
   migrations/
@@ -286,19 +287,20 @@ erDiagram
 
 | Table | Main columns | Indexes |
 | --- | --- | --- |
-| `document` | id, source, ticker, fiscal_year, page, content_hash | unique (source, id); (ticker, fiscal_year) |
-| `evidence_unit` | id, document_id, kind, position, text, content_hash | (document_id, position) |
-| `table_cell` | id, evidence_unit_id, row_label, column_label, raw, value, is_percent, currency, unit_multiplier | (evidence_unit_id) |
+| `document` | id, source, ticker, fiscal_year, page | (ticker, fiscal_year) |
+| `evidence_unit` | id, document_id, position, kind, text; content_hash from Phase 7 | unique (document_id, position) |
+| `table_cell` | id, evidence_unit_id, position, row_label, column_label, raw, value, is_percent, currency, unit_multiplier, unit_source, no_value_reason | unique (evidence_unit_id, position) |
 | `embedding` | evidence_unit_id, model, dimensions, vector | unique (evidence_unit_id, model); HNSW on vector |
 | `run` | id, config, git_commit, dataset_checksum, started_at | (started_at) |
 | `query` | id, run_id, question, scope, status, latency_ms, cost_usd | (run_id, status) |
 | `llm_call` | id, query_id, node, model, prompt_version_id, token counts, cost_usd, latency_ms | (query_id), (model) |
 | `answer` | id, query_id, value, display, status, limitations | unique (query_id) |
 | `calculation_step` | answer_id, position, op, args, result | (answer_id, position) |
-| `eval.label` | question_id, program, exe_ans, gold_inds | separate schema |
+| `eval.question` | key, split, document_id, question | separate schema |
+| `eval.label` | question_key, program, exe_ans, gold_inds, answer; no test labels before the final run | separate schema |
 | `eval.result` | query_id, question_id, metrics, failure_category | (failure_category) |
 
-The application connects with a role that has no rights on the `eval` schema. An accidental join to the labels fails with a permission error.
+Each table is created in the phase that first fills it. The application connects with a role that has no rights on the `eval` schema. An accidental join to the labels fails with a permission error.
 
 **Later tables:** company, page and section (Phase 11); user, organisation, project, conversation, message, report, feedback and audit log (Phase 12). They are left out now because unused tables still have to be migrated and maintained.
 
