@@ -11,7 +11,6 @@ from app.core.settings import Settings, load_settings
 from app.main import create_app
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
-from sqlalchemy import Engine
 
 URL = "/api/v1/health"
 FAKE_SECRET = "fake-secret-for-tests"  # noqa: S105 - not a real secret
@@ -78,8 +77,7 @@ def client_for_port(port: int) -> TestClient:
         db_host="127.0.0.1",
         db_port=port,
         db_name="private-name",
-        db_user="private-user",
-        db_password=SecretStr(FAKE_SECRET),
+        db_app_password=SecretStr(FAKE_SECRET),
     )
     return TestClient(create_app(settings))
 
@@ -107,7 +105,7 @@ def test_unreachable_database_gives_503_within_3_seconds(
 
 
 @pytest.mark.integration
-def test_healthy_database_gives_200(engine: Engine) -> None:
+def test_healthy_database_gives_200(app_login: None) -> None:
     response = TestClient(create_app(load_settings())).get(URL)
 
     assert response.status_code == 200
@@ -115,7 +113,7 @@ def test_healthy_database_gives_200(engine: Engine) -> None:
 
 
 @pytest.mark.integration
-def test_database_that_freezes_later_gives_503_within_3_seconds(engine: Engine) -> None:
+def test_database_that_freezes_later_gives_503_within_3_seconds(app_login: None) -> None:
     """The connect timeout does not protect a connection that is already open."""
     settings = load_settings()
     proxy = FreezableProxy((settings.db_host, settings.db_port))

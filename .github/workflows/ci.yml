@@ -27,8 +27,10 @@ jobs:
       - name: Install locked dependencies
         run: uv sync --locked
 
-      - name: Create settings with a random password
-        run: sed "s/^DB_PASSWORD=.*/DB_PASSWORD=$(openssl rand -hex 16)/" .env.example > .env
+      - name: Create settings with random passwords
+        run: |
+          sed -e "s/^DB_PASSWORD=.*/&$(openssl rand -hex 16)/" \
+              -e "s/^DB_APP_PASSWORD=.*/&$(openssl rand -hex 16)/" .env.example > .env
 
       - name: Start the database
         run: docker compose up -d --wait

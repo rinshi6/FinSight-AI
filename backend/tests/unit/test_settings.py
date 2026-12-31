@@ -4,32 +4,60 @@ import traceback
 from pathlib import Path
 
 import pytest
-from app.core.settings import Settings, SettingsError, load_settings
+from app.core.settings import (
+    OwnerSettings,
+    Settings,
+    SettingsError,
+    load_owner_settings,
+    load_settings,
+)
 from dotenv import dotenv_values
 
 ENV_EXAMPLE = Path(__file__).resolve().parents[3] / ".env.example"
 FAKE_SECRET = "fake-secret-for-tests"  # noqa: S105 - not a real secret
+NAMES = {name.upper() for name in Settings.model_fields | OwnerSettings.model_fields}
 
 
 @pytest.fixture(autouse=True)
 def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep the developer's real settings out of the tests."""
-    for name in Settings.model_fields:
-        monkeypatch.delenv(name.upper(), raising=False)
+    for name in NAMES:
+        monkeypatch.delenv(name, raising=False)
 
 
 def test_defaults_need_only_a_password(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("DB_PASSWORD", FAKE_SECRET)
+    monkeypatch.setenv("DB_APP_PASSWORD", FAKE_SECRET)
 
     settings = load_settings(env_file=None)
 
     assert (settings.db_host, settings.db_port) == ("127.0.0.1", 5434)
-    assert settings.db_password.get_secret_value() == FAKE_SECRET
+    assert settings.db_app_password.get_secret_value() == FAKE_SECRET
     assert settings.openai_api_key is None
 
 
-def test_missing_password_is_named() -> None:
+def test_api_settings_leave_out_the_owners_password(tmp_path: Path) -> None:
+    """Both programs read one file, but the API must not hold a password that sees labels."""
+    env_file = tmp_path / ".env"
+    env_file.write_text(f"DB_PASSWORD={FAKE_SECRET}\nDB_APP_PASSWORD=app\n", encoding="utf-8")
+
+    api = load_settings(env_file)
+    owner = load_owner_settings(env_file)
+
+    assert "db_password" not in api.model_dump()
+    assert owner.db_password.get_secret_value() == FAKE_SECRET
+    assert owner.db_app_password.get_secret_value() == "app"
+
+
+def test_api_starts_without_the_owners_password(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DB_APP_PASSWORD", FAKE_SECRET)
+
+    load_settings(env_file=None)
     with pytest.raises(SettingsError, match="DB_PASSWORD"):
+        load_owner_settings(env_file=None)
+
+
+def test_missing_password_is_named() -> None:
+    with pytest.raises(SettingsError, match="DB_APP_PASSWORD"):
         load_settings(env_file=None)
 
 
@@ -38,7 +66,7 @@ def test_blank_password_counts_as_missing(tmp_path: Path) -> None:
     env_file = tmp_path / ".env"
     env_file.write_text(ENV_EXAMPLE.read_text(encoding="utf-8"), encoding="utf-8")
 
-    with pytest.raises(SettingsError, match="DB_PASSWORD"):
+    with pytest.raises(SettingsError, match="DB_APP_PASSWORD"):
         load_settings(env_file=env_file)
 
 
@@ -49,12 +77,12 @@ def test_every_problem_is_reported_at_once(monkeypatch: pytest.MonkeyPatch) -> N
         load_settings(env_file=None)
 
     assert "DB_PORT" in str(error.value)
-    assert "DB_PASSWORD" in str(error.value)
+    assert "DB_APP_PASSWORD" in str(error.value)
 
 
 @pytest.mark.parametrize("port", ["0", "70000"])
 def test_impossible_port_is_rejected(monkeypatch: pytest.MonkeyPatch, port: str) -> None:
-    monkeypatch.setenv("DB_PASSWORD", FAKE_SECRET)
+    monkeypatch.setenv("DB_APP_PASSWORD", FAKE_SECRET)
     monkeypatch.setenv("DB_PORT", port)
 
     with pytest.raises(SettingsError, match="DB_PORT"):
@@ -63,7 +91,7 @@ def test_impossible_port_is_rejected(monkeypatch: pytest.MonkeyPatch, port: str)
 
 def test_misspelled_name_in_env_file_is_reported(tmp_path: Path) -> None:
     env_file = tmp_path / ".env"
-    env_file.write_text(f"DB_PASSWORD=x\nDB_PROT={FAKE_SECRET}\n", encoding="utf-8")
+    env_file.write_text(f"DB_APP_PASSWORD=x\nDB_PROT={FAKE_SECRET}\n", encoding="utf-8")
 
     with pytest.raises(SettingsError, match="DB_PROT") as error:
         load_settings(env_file=env_file)
@@ -82,7 +110,7 @@ def test_error_never_shows_a_misplaced_secret(monkeypatch: pytest.MonkeyPatch) -
 
 
 def test_printed_settings_hide_secrets(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("DB_PASSWORD", FAKE_SECRET)
+    monkeypatch.setenv("DB_APP_PASSWORD", FAKE_SECRET)
     monkeypatch.setenv("OPENAI_API_KEY", FAKE_SECRET)
 
     settings = load_settings(env_file=None)
@@ -94,9 +122,12 @@ def test_printed_settings_hide_secrets(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_env_example_matches_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     documented = {name: value for name, value in dotenv_values(ENV_EXAMPLE).items() if value}
     names = set(dotenv_values(ENV_EXAMPLE))
-    assert names == {name.upper() for name in Settings.model_fields}
+    assert names == NAMES
 
+    monkeypatch.setenv("DB_APP_PASSWORD", FAKE_SECRET)
     monkeypatch.setenv("DB_PASSWORD", FAKE_SECRET)
-    defaults = load_settings(env_file=None)
+    defaults = (
+        load_owner_settings(env_file=None).model_dump() | load_settings(env_file=None).model_dump()
+    )
     for name, value in documented.items():
-        assert str(getattr(defaults, name.lower())) == value, name
+        assert str(defaults[name.lower()]) == value, name

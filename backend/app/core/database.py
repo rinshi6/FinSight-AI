@@ -1,25 +1,45 @@
-"""Database engine and the question the health check asks."""
+"""Database engines and the question the health check asks."""
 
+from pydantic import SecretStr
 from sqlalchemy import URL, Engine, NullPool, create_engine, text
 
-from app.core.settings import Settings
+from app.core.settings import DatabaseSettings, OwnerSettings, Settings
 
 CONNECT_TIMEOUT_SECONDS = 2
+APP_LOGIN = "finsight_app"
 
 
 def create_db_engine(settings: Settings, *, pooled: bool = True) -> Engine:
-    """Create the engine. It connects on first use, so this works while the database is down.
+    """Create the API's engine, which uses a login that cannot read the labels.
+
+    It connects on first use, so this works while the database is down.
 
     An unpooled engine opens a new connection each time. Only connecting has a time limit, so
     a reused connection would wait forever for a database that has frozen.
     """
+    return _create(settings, APP_LOGIN, settings.db_app_password, pooled=pooled)
+
+
+def create_owner_engine(settings: OwnerSettings, database: str | None = None) -> Engine:
+    """Create an engine for setup, loading and tests. The owner may do everything."""
+    return _create(settings, settings.db_user, settings.db_password, database, pooled=False)
+
+
+def _create(
+    settings: DatabaseSettings,
+    user: str,
+    password: SecretStr,
+    database: str | None = None,
+    *,
+    pooled: bool,
+) -> Engine:
     url = URL.create(  # escapes special characters in the password
         "postgresql+psycopg",
-        username=settings.db_user,
-        password=settings.db_password.get_secret_value(),
+        username=user,
+        password=password.get_secret_value(),
         host=settings.db_host,
         port=settings.db_port,
-        database=settings.db_name,
+        database=database or settings.db_name,
     )
     return create_engine(
         url,

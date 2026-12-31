@@ -4,7 +4,7 @@
 
 Each task is small enough to review in one sitting and leaves the project working. The logins and permissions come first, because the rest is only safe if they hold.
 
-- [ ] **T1: Two logins** (start of AC-2)
+- [x] **T1: Two logins** (start of AC-2)
   - Files: `backend/app/core/settings.py`, `backend/app/core/database.py`, `backend/app/main.py`, `scripts/database.py`, `.env.example`, `ci.yml`, `README.md`, `backend/tests/conftest.py`, `backend/tests/unit/test_settings.py`, `backend/tests/integration/`
   - Test written first: the API's settings do not contain the owner's password, and a misspelled name in `.env` is still reported
   - Done when: `upgrade` creates `finsight_app`, running it again or six times at once does no harm, the API and its health check use that login, and the password appears in no server log

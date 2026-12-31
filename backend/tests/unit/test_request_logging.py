@@ -33,7 +33,7 @@ def restore_logging() -> Iterator[None]:
 
 def build_app(log_level: str = "INFO") -> FastAPI:
     app = create_app(
-        Settings(_env_file=None, db_password=SecretStr(FAKE_SECRET), log_level=log_level)
+        Settings(_env_file=None, db_app_password=SecretStr(FAKE_SECRET), log_level=log_level)
     )
 
     @app.get("/ok")
@@ -120,12 +120,12 @@ def test_query_string_is_not_logged(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_logged_settings_hide_secrets(capsys: pytest.CaptureFixture[str]) -> None:
     build_app()
-    settings = Settings(_env_file=None, db_password=SecretStr(FAKE_SECRET))
+    settings = Settings(_env_file=None, db_app_password=SecretStr(FAKE_SECRET))
 
     structlog.get_logger().info("started", settings=settings)
 
     [line] = log_lines(capsys, event="started")
-    assert "db_password" in line["settings"]
+    assert "db_app_password" in line["settings"]
     assert FAKE_SECRET not in json.dumps(line)
 
 

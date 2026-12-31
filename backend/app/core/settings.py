@@ -1,7 +1,12 @@
-"""Settings, read once at startup from the environment or the project's .env file."""
+"""Settings, read once at startup from the environment or the project's .env file.
+
+The API and the setup commands read the same file but not the same settings. The API never
+holds the owner's password, because that login can read the labels.
+"""
 
 from pathlib import Path
 
+from dotenv import dotenv_values
 from pydantic import Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -12,26 +17,53 @@ class SettingsError(Exception):
     """Startup must stop. The message names each bad setting and never shows its value."""
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
+    """Where the database is, and the password of the API's own login."""
+
     model_config = SettingsConfigDict(
         env_ignore_empty=True,  # "DB_PASSWORD=" counts as missing
         hide_input_in_errors=True,
+        extra="ignore",  # each class skips the other's settings; _load reports unknown names
     )
 
     db_host: str = "127.0.0.1"  # not "localhost", which tries IPv6 first and doubles timeouts
     db_port: int = Field(default=5434, ge=1, le=65535)
     db_name: str = "finsight"
-    db_user: str = "finsight"
-    db_password: SecretStr
+    db_app_password: SecretStr
+
+
+class Settings(DatabaseSettings):
+    """What the API needs."""
+
     openai_api_key: SecretStr | None = None
     log_level: str = "INFO"
 
 
+class OwnerSettings(DatabaseSettings):
+    """What the commands need that create and fill the database."""
+
+    db_user: str = "finsight"
+    db_password: SecretStr
+
+
 def load_settings(env_file: Path | None = ENV_FILE) -> Settings:
+    return _load(Settings, env_file)
+
+
+def load_owner_settings(env_file: Path | None = ENV_FILE) -> OwnerSettings:
+    return _load(OwnerSettings, env_file)
+
+
+def _load[T: DatabaseSettings](kind: type[T], env_file: Path | None) -> T:
+    known = {name.upper() for name in Settings.model_fields | OwnerSettings.model_fields}
+    in_file = dotenv_values(env_file) if env_file else {}
+    problems = [f"  {name}: Unknown setting" for name in in_file if name.upper() not in known]
     try:
-        return Settings(_env_file=env_file)
+        settings = kind(_env_file=env_file)
+        if not problems:
+            return settings
     except ValidationError as error:
-        problems = [
+        problems += [
             f"  {'.'.join(map(str, problem['loc'])).upper()}: {problem['msg']}"
             for problem in error.errors(include_input=False)
         ]
