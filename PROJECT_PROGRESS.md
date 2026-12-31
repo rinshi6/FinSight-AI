@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 7, spec approved · **Updated:** 31 December 2026
+**Current phase:** 7, tasks written · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
