@@ -33,7 +33,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/api/documents.py`, `backend/app/documents/store.py`, `backend/app/main.py`, `backend/tests/integration/test_documents_api.py`
   - Test written first: walking through the list gives every document exactly once
   - Done when: filters and limits behave as specified, odd requests give 422 and not 500, values travel as text, no unexpected field is returned, and an unreachable database gives 503 within 3 seconds
-- [ ] **T8: Fresh setup and upgrade** (AC-10)
+- [x] **T8: Fresh setup and upgrade** (AC-10)
   - Files: `README.md`
   - Test written first: none; the proof is following the README
   - Done when: a new folder works in PowerShell and in WSL2, and a database volume created by Phase 2 gets the new structure and data without being recreated

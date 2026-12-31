@@ -106,12 +106,37 @@ Then try the documents. Each value comes with the cell it was read from:
 
 Press Ctrl+C to stop the service. `docker compose down` stops the database and keeps its data.
 
+### Update an older copy
+
+Your database and settings are kept. The commands work in PowerShell and WSL2.
+
+1. Get the new version:
+
+   ```
+   git pull
+   uv sync --locked
+   ```
+
+2. Only if your `.env` has no `DB_APP_PASSWORD`, add a random one:
+
+   ```
+   uv run python -c "import secrets; open('.env', 'a').write('\nDB_APP_PASSWORD=' + secrets.token_hex(16) + '\n')"
+   ```
+
+3. Start the database as in step 4 above, then update its tables and reload the data:
+
+   ```
+   uv run python scripts/database.py upgrade
+   uv run python scripts/dataset.py
+   uv run python scripts/database.py load
+   ```
+
 ### If something goes wrong
 
 | Message | Fix |
 | --- | --- |
 | `Set DB_PASSWORD in .env` or `DB_PASSWORD: Field required` | Step 3 was skipped, or the file was not saved |
-| `DB_APP_PASSWORD: Field required` | Your `.env` is older than this setting. Use the command below the table |
+| `DB_APP_PASSWORD: Field required` | Your `.env` is older than this setting. See [Update an older copy](#update-an-older-copy) |
 | `password authentication failed for user "finsight"` | PostgreSQL keeps the password from its first start. Put the old one back in `.env` |
 | `password authentication failed for user "finsight_app"` | Run `uv run python scripts/database.py upgrade`. It creates the login, or gives it the password from `.env` |
 | `No usable database at 127.0.0.1:5434` | If it does not mention the password, start the database with step 4 |
@@ -120,12 +145,6 @@ Press Ctrl+C to stop the service. `docker compose down` stops the database and k
 | `The database is not available` | Start the database with step 4. If it is running, run `uv run python scripts/database.py upgrade` |
 | `port is already allocated` or `address already in use` | Another program uses port 5434. Set a free one as `DB_PORT` in `.env` |
 | `failed to connect to the docker API` | Docker is not running. Start Docker Desktop, or use the `wsl` prefix |
-
-To add a random `DB_APP_PASSWORD` to an existing `.env`, in PowerShell or WSL2:
-
-```
-uv run python -c "import secrets; open('.env', 'a').write('\nDB_APP_PASSWORD=' + secrets.token_hex(16) + '\n')"
-```
 
 To run only the tests that need no database and no dataset, use `uv run pytest backend/tests/unit`.
 
