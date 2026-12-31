@@ -127,7 +127,8 @@ frontend/                Phase 12
 evaluation/              Experiment configs and committed result summaries
 data/                    Git-ignored: raw/ processed/ cache/
 data_engineering/        Phase 14
-infrastructure/          Docker now, Terraform in Phase 16
+docker-compose.yml       The local database
+infrastructure/          Terraform in Phase 16
 notebooks/  scripts/
 ```
 

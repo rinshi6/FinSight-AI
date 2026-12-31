@@ -25,10 +25,10 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] The open questions in the platform spec are answered
 
 ### Phase 2: Environment and repository
-- [ ] A fresh clone reaches passing tests using only the README, in PowerShell and in WSL2
-- [ ] Lint, type check and tests run in CI on each push
-- [ ] `docker compose up` starts PostgreSQL with pgvector, and the health endpoint reports it
-- [ ] `.env.example` is complete, and the app fails with a clear message when a setting is missing
+- [x] A fresh clone reaches passing tests using only the README, in PowerShell and in WSL2
+- [x] Lint, type check and tests run in CI on each push
+- [x] `docker compose up` starts PostgreSQL with pgvector, and the health endpoint reports it
+- [x] `.env.example` is complete, and the app fails with a clear message when a setting is missing
 
 ### Phase 3: Dataset
 - [ ] The download is pinned to a commit and fails on a checksum mismatch

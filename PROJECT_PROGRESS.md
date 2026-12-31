@@ -1,11 +1,11 @@
 # Progress
 
-**Current phase:** 2, all 7 tasks done, verification next · **Updated:** 31 December 2026
+**Current phase:** 3, not started · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 1. Problem and system design | Done | [verification](specs/00-platform/verification.md) |
-| 2. Environment and repository | In progress | [spec](specs/02-setup/spec.md), [plan](specs/02-setup/plan.md), [tasks](specs/02-setup/tasks.md) |
+| 2. Environment and repository | Done | [verification](specs/02-setup/verification.md) |
 | 3. Dataset | Not started | |
 | 4. Database and backend | Not started | |
 | 5. Calculation engine | Not started | |

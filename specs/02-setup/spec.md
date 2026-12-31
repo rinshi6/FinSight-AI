@@ -1,6 +1,6 @@
 # Phase 2: Environment and repository
 
-**Status:** Approved, 31 December 2026 · **Requirements covered:** NFR-07, NFR-08, NFR-10, and the health endpoint of FR-11
+**Status:** Done, 31 December 2026 · **Requirements covered:** NFR-07, NFR-08, NFR-10, and the health endpoint of FR-11
 
 ## Goal
 
