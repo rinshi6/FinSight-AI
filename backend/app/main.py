@@ -7,8 +7,9 @@ from fastapi import FastAPI
 
 from app.api import health
 from app.core.database import create_db_engine
+from app.core.errors import add_error_handlers
 from app.core.logging import configure_logging
-from app.core.middleware import RequestIdMiddleware, handle_crash
+from app.core.middleware import RequestIdMiddleware
 from app.core.settings import Settings, SettingsError, load_settings
 
 
@@ -19,7 +20,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="FinSight AI")
     app.state.health_engine = create_db_engine(settings, pooled=False)
     app.add_middleware(RequestIdMiddleware)
-    app.add_exception_handler(Exception, handle_crash)
+    add_error_handlers(app)
     app.include_router(health.router, prefix="/api/v1")
     return app
 

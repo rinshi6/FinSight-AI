@@ -1,15 +1,29 @@
-"""Fixtures for tests that use the project's own PostgreSQL container, chosen by .env."""
+"""Shared fixtures. The database is the project's own PostgreSQL container, chosen by .env."""
 
+import logging
 import secrets
 from collections.abc import Iterator
 from contextlib import contextmanager
 
 import pytest
+import structlog
 from app.core.database import create_db_engine, create_owner_engine
 from app.core.settings import OwnerSettings, load_owner_settings, load_settings
 from database import create_app_login, upgrade
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
+
+
+@pytest.fixture(autouse=True)
+def restore_logging() -> Iterator[None]:
+    """Building the application changes the logging of the whole process."""
+    root = logging.getLogger()
+    handlers, level = root.handlers[:], root.level
+    yield
+    root.handlers[:] = handlers
+    root.setLevel(level)
+    structlog.reset_defaults()
+    structlog.contextvars.clear_contextvars()
 
 
 @pytest.fixture(scope="session")

@@ -1,10 +1,8 @@
 """Every response has a request ID, and the logs carry the same one (behaviour 8, AC-7)."""
 
 import json
-import logging
 import threading
 import time
-from collections.abc import Iterator
 from typing import Any
 
 import httpx2
@@ -18,17 +16,6 @@ from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 FAKE_SECRET = "fake-secret-for-tests"  # noqa: S105 - not a real secret
-
-
-@pytest.fixture(autouse=True)
-def restore_logging() -> Iterator[None]:
-    root = logging.getLogger()
-    handlers, level = root.handlers[:], root.level
-    yield
-    root.handlers[:] = handlers
-    root.setLevel(level)
-    structlog.reset_defaults()
-    structlog.contextvars.clear_contextvars()
 
 
 def build_app(log_level: str = "INFO") -> FastAPI:

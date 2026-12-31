@@ -5,8 +5,6 @@ import uuid
 
 import structlog
 from starlette.datastructures import MutableHeaders
-from starlette.requests import Request
-from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 HEADER = "X-Request-ID"
@@ -54,19 +52,3 @@ class RequestIdMiddleware:
                 status=status,
                 duration_ms=round((time.perf_counter() - start) * 1000, 1),
             )
-
-
-async def handle_crash(request: Request, error: Exception) -> JSONResponse:
-    """Build the 500 response. It is sent outside the middleware, so it adds the ID itself."""
-    request_id: str = request.state.request_id
-    return JSONResponse(
-        {
-            "error": {
-                "code": "internal_error",
-                "message": "Something went wrong. Quote the request ID when reporting this.",
-                "request_id": request_id,
-            }
-        },
-        status_code=500,
-        headers={HEADER: request_id},
-    )

@@ -25,7 +25,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/evaluation/store.py`, `scripts/database.py`, `README.md`, `backend/tests/integration/test_load.py`, `backend/tests/dataset/test_loaded_data.py`
   - Test written first: a load whose last record is broken leaves the earlier rows untouched
   - Done when: the counts in the spec are met, a second load gives identical rows, a test label is refused, and missing files or tables are named together with the command that fixes them
-- [ ] **T6: One error format** (start of AC-4)
+- [x] **T6: One error format** (start of AC-4)
   - Files: `backend/app/core/errors.py`, `backend/app/core/middleware.py`, `backend/app/main.py`, `backend/tests/unit/test_errors.py`
   - Test written first: an unknown address answers 404 in the shared format, with the request ID from the header
   - Done when: 404, 405, 422, 500 and 503 share the format, 422 names the parameter without repeating its value, and the health check keeps its own form
