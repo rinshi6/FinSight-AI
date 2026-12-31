@@ -1,0 +1,61 @@
+# Architecture decisions
+
+Newest last. Superseded entries stay, with a link to the entry that replaced them. Entries 1 to 13 were accepted on 31 December 2026.
+
+## 1. Modular monolith
+One backend with separate modules. **Instead of:** 16 services. **Because:** one developer, one database, and no measured scaling need. **Cost:** module boundaries depend on discipline, so an import check in CI enforces them.
+
+## 2. Ratios are stored as fractions
+30% is stored as `0.30`, and ×100 happens only at display. **Instead of:** the brief's `multiply(#1, 100)` step. **Because:** FinQA stores 90.3% of percent answers as fractions. **Cost:** about 3.5% of percent questions use the other scale and may be scored wrong.
+
+## 3. Two executors for one program
+A strict `Decimal` engine for users and an adapter with the official script's float behaviour for the benchmark. **Instead of:** one engine for both. **Because:** the official script ignores units and requires exact float equality after rounding. **Cost:** a second small executor, tested on all 8,281 gold programs.
+
+## 4. Typed programs, not generated code
+The model fills in a schema of operations and operands. **Instead of:** letting it write Python in a sandbox. **Because:** each operand can be traced and checked, and nothing untrusted runs. **Cost:** a question that needs an unsupported operation is refused.
+
+## 5. Two retrieval tracks
+Within-page and corpus-wide results are reported separately. **Because:** `gold_inds` only labels one page, and other pages may also contain a valid answer. **Cost:** two reports.
+
+## 6. Deterministic steps by default
+One model call per standard question and at most one retry. **Instead of:** ten LLM agents. **Because:** parsing, search, arithmetic and checking have exact implementations. **Cost:** a less eye-catching diagram. The measured comparison is the better interview story.
+
+## 7. Model chosen by configuration
+Use `gpt-6-luna` everywhere, and test `gpt-6.2-sol` only on the 100-question sample. **Instead of:** starting with the flagship. **Because:** Luna's list price is one twentieth of Sol's, and the accuracy gap on this task is unknown until measured. **Cost:** prompts may need separate tuning for each model.
+
+## 8. PostgreSQL with pgvector, and BM25 in process
+Vectors live in PostgreSQL and keyword search uses `bm25s`. **Instead of:** a separate search engine, or PostgreSQL full-text search. **Because:** PostgreSQL's built-in ranking is not BM25, and 2,789 pages fit easily in memory. **Cost:** revisit when SEC filings enlarge the corpus.
+
+## 9. pdfplumber and Docling before PyMuPDF
+**Because:** PyMuPDF is offered under AGPL or a commercial licence, which conflicts with an MIT project offered as a network service. Docling is MIT. **Cost:** PyMuPDF is fast; Phase 11 will measure whether that matters.
+
+## 10. LangGraph from Phase 9
+Phases 6 to 8 use plain Python functions, which later become graph nodes. **Because:** a plain baseline shows whether the graph adds anything. LangChain is used only where LangGraph requires it. **Cost:** some rewiring in Phase 9.
+
+## 11. One test run per release candidate
+All tuning happens on dev. **Because:** repeated looks at test turn it into a second dev set. **Cost:** a surprise at the end stays in the report.
+
+## 12. `uv` with Python 3.12, and PostgreSQL on port 5434
+**Because:** the system Python is often a different version, and ports 5432 and 5433 are commonly taken by other PostgreSQL installations. `uv` pins the interpreter and dependencies on both Windows and WSL2. **Cost:** a non-default port to remember.
+
+## 13. Testing costs as little as possible
+Automated tests never call the API. Tuning uses 100 dev questions, not 200, and single-call experiments go through the half-price Batch API. **Instead of:** the first plan of about $25. **Because:** the owner asked for minimum cost. **Cost:** at around 70% accuracy, 100 questions give a margin of about ±9 points, so tuning runs catch large problems only. Decisions still use all 883 dev questions, at about ±3 points.
+
+## Technology choices
+
+Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.
+
+| Need | Choice | Version | Main alternative and why not |
+| --- | --- | --- | --- |
+| API | FastAPI, Pydantic | 0.170.8, 2.14.4 | Django: more than an API needs |
+| Database access | SQLAlchemy, Alembic, psycopg | 2.1.10, 1.20.1, 3.3.11 | Raw SQL: no migrations |
+| Vectors | pgvector | 0.5.1 | Qdrant: a second store to run |
+| Keyword search | bm25s | 0.3.18 | rank-bm25: simpler, slower |
+| Model access | openai | 3.77.0 | A wrapper library: hides cost and response detail |
+| Workflow | langgraph | 1.3.6 | Own state machine: rebuilds retries and state |
+| Reranking | sentence-transformers | 6.3.0 | Hosted reranker: another paid service |
+| Data | pandas, Parquet | 3.1.2 | Spark locally: heavy for 9,200 rows |
+| Tests | pytest, hypothesis | 9.2.0, 6.179.0 | |
+| Lint and types | ruff, mypy | 0.17.8, 2.5.0 | |
+| Tracing | langfuse | 5.4.0 | Phase 15; database rows are enough before that |
+| LLM evaluation | ragas, deepeval | 0.4.4, 4.3.7 | Phase 13, only for metrics that code cannot compute |

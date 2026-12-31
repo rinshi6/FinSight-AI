@@ -1,0 +1,73 @@
+# OpenAI API cost estimate
+
+This is an estimate, not a measurement. Phase 6 replaces the token assumptions with recorded usage.
+
+## Prices
+
+US dollars per million tokens, standard tier, requests up to 272,000 input tokens. Read from the [official pricing page](https://developers.openai.com/api/docs/pricing) on 31 December 2026.
+
+| Model | Input | Cached input | Output | Batch input | Batch output |
+| --- | --- | --- | --- | --- | --- |
+| `gpt-6-luna` | 0.10 | 0.01 | 0.50 | 0.05 | 0.25 |
+| `gpt-6.1-terra` | 1.00 | 0.05 | 5.00 | 0.50 | 2.50 |
+| `gpt-6.2-sol` | 2.00 | 0.10 | 10.00 | 1.00 | 5.00 |
+| `gpt-6.3-astra` | 8.00 | 0.40 | 40.00 | 4.00 | 20.00 |
+| `text-embedding-3-small` | 0.02 | | | | |
+
+The Batch API halves the price and returns results within 24 hours. It suits single-call experiments but not multi-step ones.
+
+## Assumptions
+
+- A full page is 870 tokens, which is measured on dev and test.
+- Instructions and schema take 700 tokens, and retrieved evidence takes 400.
+- Output is 500 to 600 tokens including reasoning tokens, which are billed as output. **This is the least certain number.** Higher reasoning effort could multiply it.
+- Verification triggers a second call for 30% of questions.
+- No cache discount is counted.
+
+| Experiment | Input tokens | Output tokens | Luna, per 1,000 questions | Sol, per 1,000 questions |
+| --- | --- | --- | --- | --- |
+| 1. Full page | 1,570 | 500 | $0.41 | $8.14 |
+| 2. Semantic RAG | 1,100 | 500 | $0.36 | $7.20 |
+| 3. Hybrid RAG | 1,100 | 500 | $0.36 | $7.20 |
+| 4. Hybrid with calculator | 1,300 | 600 | $0.43 | $8.60 |
+| 5. Agentic with verification | 1,690 | 780 | $0.56 | $11.18 |
+| 6. Agentic with local reranking | 1,690 | 780 | $0.56 | $11.18 |
+
+Formula: `(input × input price + output × output price) / 1,000,000`, multiplied by the number of questions.
+
+## MVP budget: lean plan
+
+The owner asked for the lowest reasonable testing cost, so everything runs on Luna.
+
+| Item | Cost |
+| --- | --- |
+| Automated tests, local and CI | $0.00 |
+| Embed all 2.44 million page tokens once | $0.05 |
+| 20 tuning runs on 100 dev questions, at $0.04 each | $0.86 |
+| Experiments 1 to 4 on all dev questions, Batch API | $0.69 |
+| Experiments 5 and 6 on all dev questions | $0.99 |
+| Experiments 1 and 4 on test, Batch API | $0.48 |
+| Experiment 6 on test | $0.64 |
+| Sol on the 100-question sample, Batch API | $0.43 |
+| **Total** | **about $4.14** |
+
+**Hard limit: $10**, set in the OpenAI dashboard and in the application. The margin covers a wrong output-token assumption.
+
+Nothing is spent before Phase 6. Phases 2 to 5 need no API key.
+
+### What the savings cost
+
+- **100 questions show only large differences.** At around 70% accuracy the margin is about ±9 points. Full dev runs, at about ±3 points, make the decisions.
+- **Luna may be less accurate than Sol.** The small Sol comparison shows whether the gap looks large enough to justify spending more. That would be a new decision for the owner.
+- **Batch results can take up to 24 hours.**
+
+## How cost is kept down
+
+1. Automated tests use recorded responses and cannot reach the API.
+2. Runs grow in steps: 10 questions, then 100, then 883. A broken prompt fails at under one cent.
+3. Identical requests are answered from a local cache.
+4. Embeddings are cached by content hash, so unchanged text is never embedded twice.
+5. Reasoning effort starts low, and every call has an output limit.
+6. Fixed instructions come first in each prompt, so the provider can cache that prefix.
+7. The budget guard stops a question at $0.005 and a run at its approved limit.
+8. Every run prints its estimate first and needs approval above $0.25.

@@ -1,0 +1,54 @@
+# Learning guide
+
+What to learn, when you need it, and how to practise. You do not need all of this before starting: study each block just before its phase.
+
+## Before Phase 2
+
+You should be comfortable with Python functions, classes and type hints, basic SQL joins, Git commits and branches, and the terminal. If one is shaky, start there.
+
+## Concepts by phase
+
+| Phase | Learn | Start with |
+| --- | --- | --- |
+| 2 | Virtual environments, containers, CI | [uv docs](https://docs.astral.sh/uv/), [Docker get started](https://docs.docker.com/get-started/) |
+| 3 | Data leakage, train/dev/test discipline, revenue, margin and operating income | [FinQA paper](https://arxiv.org/abs/2109.00122) |
+| 4 | REST design, migrations, indexes, transactions | [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/), [SQLAlchemy tutorial](https://docs.sqlalchemy.org/en/latest/tutorial/) |
+| 5 | Floating point versus decimal, parsing, property-based tests | [Python decimal](https://docs.python.org/3/library/decimal.html), [Hypothesis](https://hypothesis.readthedocs.io/) |
+| 6 | Tokens, structured outputs, prompt versions | [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs) |
+| 7–8 | Embeddings, BM25, rank fusion, cross-encoders, Recall@K, MRR | [RAG paper](https://arxiv.org/abs/2005.11401), [pgvector](https://github.com/pgvector/pgvector) |
+| 9 | State machines, retries, budgets | [LangGraph docs](https://docs.langchain.com/oss/python/langgraph/overview), [ReAct paper](https://arxiv.org/abs/2210.03629) |
+| 10 | Verification, abstention, precision versus recall | [Program of Thoughts paper](https://arxiv.org/abs/2211.12588) |
+| 13 | Confidence intervals, paired comparison, error taxonomies | Bootstrap resampling in any statistics text |
+
+## Five ideas that carry the project
+
+1. **Separate choosing from calculating.** Language models are good at finding which numbers matter and unreliable at arithmetic. A program is the contract between the two.
+2. **A verified answer can still be wrong.** Code can prove that 650 came from the cited cell. It cannot prove that cell was the one the question meant.
+3. **A baseline is what makes a result mean something.** "72% accuracy" says little. "Four points above sending the full page, at 60% of the cost" is a finding. (Those numbers are made up to show the shape of a good claim.)
+4. **Leakage looks like success.** Suspect any sudden jump in accuracy before you celebrate it.
+5. **Refusing is a feature.** In finance, a wrong number costs more than "I could not find this".
+
+## Phase 1 assignments
+
+Do these without help first, then ask Claude to review your answers.
+
+1. **Find a scale error.** Choose three dev questions whose `answer` contains `%`. Compare it with `exe_ans` and explain any difference.
+2. **Be the model.** For five dev questions, write the program by hand before looking at the gold one. Note where you hesitated; those are likely model failures too.
+3. **Attack the design.** Write down one way a wrong answer could pass all six verification checks in [ARCHITECTURE.md](../ARCHITECTURE.md), section 5.
+
+## Phase 1 interview questions
+
+**Why not let the LLM do the calculation?**
+Its arithmetic is unreliable and leaves nothing to audit. Here it outputs a typed program, Python executes it, and each operand points to a source cell.
+
+**How did you prevent data leakage?**
+I profiled the raw files before designing anything. A field the README never mentions, `model_input`, already contained all the gold evidence for 81% of dev questions. I switched to an allowlist and put the labels in a database schema the application cannot read.
+
+**Why aren't there ten agents?**
+Most of those roles have an exact implementation in code. I use a model where language needs interpreting, and any extra call has to beat the simpler version on dev.
+
+**When is RAG the wrong choice?**
+When the context is already small. FinQA pages average 875 tokens, so the full page is the baseline RAG has to beat. RAG becomes necessary when searching across the whole corpus.
+
+**What does your system still get wrong?**
+Verification covers sourcing and arithmetic, not whether the right row was chosen. That is why the evaluation classifies wrong-evidence failures separately.
