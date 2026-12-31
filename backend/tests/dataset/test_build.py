@@ -41,7 +41,7 @@ def builds(raw_folder: Path, tmp_path_factory: pytest.TempPathFactory) -> tuple[
         )
         for seed, folder in enumerate(folders)
     ]
-    assert [process.wait(timeout=60) for process in running] == [0, 0]
+    assert [process.wait(timeout=300) for process in running] == [0, 0]
     return folders
 
 

@@ -4,7 +4,7 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. The service, its database and a health check work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. The service, its database, a health check and the dataset pipeline work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 

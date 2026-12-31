@@ -31,12 +31,12 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] `.env.example` is complete, and the app fails with a clear message when a setting is missing
 
 ### Phase 3: Dataset
-- [ ] The download is pinned to a commit and fails on a checksum mismatch
-- [ ] Split sizes are 6,251 / 883 / 1,147 / 919
-- [ ] A test proves inference records contain only allowlisted fields
-- [ ] Every numeric operand in the gold programs that appears on its page is parsed to the same value, and exceptions are listed
-- [ ] The EDA notebook runs from top to bottom
-- [ ] A fixed 100-question dev tuning sample, stratified by steps and evidence source, is stored by ID
+- [x] The download is pinned to a commit and fails on a checksum mismatch
+- [x] Split sizes are 6,251 / 883 / 1,147 / 919
+- [x] A test proves inference records contain only allowlisted fields
+- [x] Every numeric operand in the gold programs that appears on its page is parsed to the same value, and exceptions are listed
+- [x] The EDA notebook runs from top to bottom
+- [x] A fixed 100-question dev tuning sample, stratified by steps and evidence source, is stored by ID
 
 ### Phase 4: Database and backend
 - [ ] Migrations apply to an empty database and roll back

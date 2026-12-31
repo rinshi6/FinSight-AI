@@ -123,7 +123,7 @@ backend/
     calculation/  verification/  workflow/  evaluation/
     prompts/             Versioned prompt files
   migrations/
-  tests/                 unit/  integration/
+  tests/                 unit/  integration/  dataset/
 frontend/                Phase 12
 evaluation/              Experiment configs and committed result summaries
 data/                    Git-ignored: raw/ processed/ cache/

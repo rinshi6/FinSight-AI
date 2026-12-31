@@ -1,6 +1,6 @@
 # Phase 3: Dataset
 
-**Status:** Approved, 31 December 2026 · **Requirements covered:** FR-01, FR-02, FR-03, NFR-01
+**Status:** Done, 31 December 2026 · **Requirements covered:** FR-01, FR-02, FR-03, NFR-01
 
 ## Goal
 
