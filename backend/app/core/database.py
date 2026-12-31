@@ -1,7 +1,10 @@
-"""Database engines and the question the health check asks."""
+"""Database engines, bulk loading, and the question the health check asks."""
+
+from collections.abc import Iterable, Sequence
+from typing import Any
 
 from pydantic import SecretStr
-from sqlalchemy import URL, Engine, NullPool, Text, create_engine, text
+from sqlalchemy import URL, Connection, Engine, NullPool, Table, Text, create_engine, text
 
 from app.core.settings import DatabaseSettings, OwnerSettings, Settings
 
@@ -58,6 +61,19 @@ def _create(
         connect_args={"connect_timeout": CONNECT_TIMEOUT_SECONDS},
         pool_pre_ping=True,  # replaces connections that died when the container restarted
     )
+
+
+def copy_rows(connection: Connection, table: Table, rows: Iterable[Sequence[Any]]) -> None:
+    """Add many rows with PostgreSQL's COPY, which is about three times as fast as INSERT.
+
+    Each row holds one value per column, in the order of the table's description.
+    """
+    columns = ", ".join(column.name for column in table.columns)
+    driver: Any = connection.connection.driver_connection
+    with driver.cursor() as cursor:
+        with cursor.copy(f"COPY {table.fullname} ({columns}) FROM STDIN") as copy:
+            for row in rows:
+                copy.write_row(row)
 
 
 def pgvector_available(engine: Engine) -> bool:

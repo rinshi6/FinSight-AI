@@ -17,7 +17,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/migrations/versions/`, `backend/tests/integration/test_permissions.py`
   - Test written first: the owner reads a row from every table in `eval`, and `finsight_app` is refused each one
   - Done when: writing and creating anything is refused, temporary tables included; `public` holds only the columns on the allowlist; and the project's own database has the new structure
-- [ ] **T4: Save and read documents** (AC-6)
+- [x] **T4: Save and read documents** (AC-6)
   - Files: `backend/app/documents/store.py`, `backend/tests/integration/test_document_store.py`, `backend/tests/dataset/test_loaded_data.py`
   - Test written first: one invented page comes back equal, with a missing value, a percentage and a scale with its source
   - Done when: all 2,789 real pages come back equal to the evidence built from the files

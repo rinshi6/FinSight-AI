@@ -67,6 +67,7 @@ A throwaway prototype ran on the real files against a temporary container, which
 | A character with code zero in an ID, a year such as `1000000000000`, or a huge `offset` makes the database refuse the query, which would become a 500 | Limits on every parameter, so the answer is 422 |
 | Text order depends on the server's language settings | IDs sort by character code, so the order is the same everywhere |
 | `table_1_c10` sorts before `table_1_c2` | Units and cells store their position |
+| Right after a bulk load, PostgreSQL has no statistics and reads all 67,258 cells to find those of one page | Loading ends with `ANALYZE` |
 | Windows PowerShell's `>>` can write a different text encoding into `.env` | The README uses a Python one-liner to add the new password |
 | Rolling back deletes all data | The command demands `--delete-all-data` |
 
