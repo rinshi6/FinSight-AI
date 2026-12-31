@@ -2,19 +2,19 @@
 
 **Plan:** [plan.md](plan.md)
 
-- [ ] **T1: Search text** (AC-1, AC-6)
+- [x] **T1: Search text** (AC-1, AC-6)
   - Files: `retrieval/search_text.py`, migration `0003`, `documents/store.py`, `documents/tables.py`
   - Test written first: `test_search_text.py`
   - Done when: every row in the database carries its headers, and `load` fills both new columns
-- [ ] **T2: Embeddings through the gateway** (AC-7)
+- [x] **T2: Embeddings through the gateway** (AC-7)
   - Files: `llm/gateway.py`, `llm/prices.py`, `core/settings.py`
   - Test written first: `test_gateway.py`
   - Done when: a batch of texts gives vectors with a price, or a recorded failure
-- [ ] **T3: The index** (AC-2, AC-8)
+- [x] **T3: The index** (AC-2, AC-8)
   - Files: `retrieval/tables.py`, `retrieval/index.py`, `scripts/embed.py`
   - Test written first: `test_index.py`, `test_permissions.py`
   - Done when: the real index is built, and building it again makes no call
-- [ ] **T4: Both searches and the endpoint** (AC-4, AC-5)
+- [x] **T4: Both searches and the endpoint** (AC-4, AC-5)
   - Files: `retrieval/keyword.py`, `retrieval/semantic.py`, `retrieval/search.py`, `api/search.py`
   - Test written first: `test_search_api.py`
   - Done when: `/search` ranks evidence with both methods and every filter

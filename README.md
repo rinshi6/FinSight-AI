@@ -4,7 +4,7 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. It answers a question about one page that you name, with its calculation and sources. It does not search for the right page yet, and it does not check whether the model chose the right numbers. As a baseline, the model alone answers 69.7% of 883 FinQA dev questions correctly by our own metric, with the right page given ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)). See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. It answers a question about one page that you name, with its calculation and sources. It can also search the pages by words or by meaning. Questions do not use that search yet, and it does not check whether the model chose the right numbers. As a baseline, the model alone answers 69.7% of 883 FinQA dev questions correctly by our own metric, with the right page given ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)). See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 
@@ -118,6 +118,24 @@ To try a calculation, open `POST /api/v1/calculate` on that page, choose "Try it
 }
 ```
 
+### Search
+
+Open `POST /api/v1/search` on the same page and send this body. It finds the evidence that shares words with the question, costs nothing and needs no key:
+
+```json
+{
+  "question": "How did revenue change from 2001 to 2002?",
+  "method": "keyword",
+  "document_id": "CNC/2003/page_41.pdf"
+}
+```
+
+Leave out `document_id` to search all 2,789 pages, or use `ticker` and `fiscal_year` to limit the search. With `"method": "semantic"`, it finds similar meanings, even without a common word. That needs an OpenAI key, as described below, and an index, which you build once for about $0.05:
+
+```
+uv run python scripts/embed.py
+```
+
 ### Ask a question
 
 This needs an [OpenAI API key](https://platform.openai.com/api-keys) and costs a small fraction of a cent for each question. A question that could cost more than `QUESTION_BUDGET_USD`, half a cent, is not asked.
@@ -139,6 +157,8 @@ Press Ctrl+C to stop the service. `docker compose down` stops the database and k
 ### Run the experiment
 
 `uv run python scripts/evaluate.py --questions 10` asks the model ten FinQA questions, scores the answers and costs about $0.002. Use `100` or `883` for more, and add `--tier flex` for half the price. The command prints the expected price first and stops if it is above $0.25. `--estimate-only` shows the price without asking anything.
+
+`uv run python scripts/evaluate_retrieval.py` measures both kinds of search on the 883 dev questions for less than $0.001.
 
 ### Update an older copy
 
@@ -175,6 +195,7 @@ Your database and settings are kept. The commands work in PowerShell and WSL2.
 | `password authentication failed for user "finsight_app"` | Run `uv run python scripts/database.py upgrade`. It creates the login, or gives it the password from `.env` |
 | `No usable database at 127.0.0.1:5434` | If it does not mention the password, start the database with step 4 |
 | `FinQA is not in data/raw`, or `pages.jsonl is missing` | Download it with `uv run python scripts/dataset.py` |
+| `index_not_ready` | Run `uv run python scripts/database.py load`, and for meaning search `uv run python scripts/embed.py` |
 | `model_not_configured` | Set `OPENAI_API_KEY` in `.env` and start the service again |
 | `model_unavailable` | OpenAI did not answer. The log line `model_call` shows the reason, such as `insufficient_quota` for an account without credit |
 | `budget_exceeded` | The page is long, or `LLM_MAX_OUTPUT_TOKENS` is high. Raise `QUESTION_BUDGET_USD` if you accept the price |

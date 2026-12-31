@@ -271,7 +271,7 @@ The result is `0.30`, displayed as `30%`. The brief adds a third step, `multiply
 erDiagram
     DOCUMENT ||--o{ EVIDENCE_UNIT : contains
     EVIDENCE_UNIT ||--o{ TABLE_CELL : has
-    EVIDENCE_UNIT ||--o{ EMBEDDING : "embedded as"
+    EMBEDDING ||--o{ EVIDENCE_UNIT : "found by content hash"
     RUN ||--o{ QUERY : groups
     QUERY ||--o{ RETRIEVED_EVIDENCE : found
     EVIDENCE_UNIT ||--o{ RETRIEVED_EVIDENCE : "appears in"
@@ -288,9 +288,9 @@ erDiagram
 | Table | Main columns | Indexes |
 | --- | --- | --- |
 | `document` | id, source, ticker, fiscal_year, page | (ticker, fiscal_year) |
-| `evidence_unit` | id, document_id, position, kind, text; content_hash from Phase 7 | unique (document_id, position) |
+| `evidence_unit` | id, document_id, position, kind, text, search_text, content_hash | unique (document_id, position) |
 | `table_cell` | id, evidence_unit_id, position, row_label, column_label, raw, value, is_percent, currency, unit_multiplier, unit_source, no_value_reason | unique (evidence_unit_id, position) |
-| `embedding` | evidence_unit_id, model, dimensions, vector | unique (evidence_unit_id, model); HNSW on vector |
+| `embedding` | content_hash, model, vector | primary key (content_hash, model); searched exactly, see [decision 19](docs/decisions.md) |
 | `run` | id, config, git_commit, dataset_checksum, started_at | (started_at) |
 | `query` | id, run_id, question, document_id, status, answer, latency_ms, cost_usd, created_at | (run_id, status) |
 | `llm_call` | id, query_id, model, prompt_version, outcome, attempts, from_cache, token counts, cost_usd, latency_ms, error, response, created_at | (query_id) |
@@ -358,7 +358,7 @@ All routes sit under `/api/v1`. Errors have the form `{"error": {"code", "messag
  "cost_usd": "0.0004"}
 ```
 
-Decimals travel as strings so that no client rounds them silently. The numbers above are illustrative, and some fields are left out. An abstention has a `reason` instead of a calculation. Until search arrives in Phase 7, `document_ids` holds exactly one ID.
+Decimals travel as strings so that no client rounds them silently. The numbers above are illustrative, and some fields are left out. An abstention has a `reason` instead of a calculation. Until Phase 8 has chosen a search strategy, `document_ids` holds exactly one ID.
 
 ## 8. Security
 
