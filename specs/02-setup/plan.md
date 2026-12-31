@@ -36,6 +36,7 @@ I tested the riskiest assumptions in a throwaway project on Windows 11.
 | `localhost` doubles the timeout | A silent server took 4.0 s through `localhost` and 2.0 s through `127.0.0.1`, because IPv6 and IPv4 are tried in turn | Default to `127.0.0.1` with a 2 s timeout, inside the 3 s limit |
 | Validation errors print the bad value | A password typed into the port setting appeared in the error | Set `hide_input_in_errors=True` |
 | Crashes lose the request ID | With middleware alone, a 500 response had no ID | An exception handler adds it |
+| A reused connection has no time limit | A database that froze after a good check hung the next one | The health check opens a new connection each time |
 | PostgreSQL 18 images moved their data folder | The image's volume is `/var/lib/postgresql`, not the older `/var/lib/postgresql/data` | Mount the volume at the new path |
 
 ## Files

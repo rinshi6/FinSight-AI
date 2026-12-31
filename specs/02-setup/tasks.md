@@ -20,7 +20,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `docker-compose.yml`, `backend/app/core/database.py`, `backend/tests/integration/`
   - Test written first: pgvector can be created
   - Done when: the container runs on 5434 beside your existing databases
-- [ ] **T5: Health endpoint** (AC-3, AC-5)
+- [x] **T5: Health endpoint** (AC-3, AC-5)
   - Files: `backend/app/api/health.py`
   - Test written first: a silent server gives 503 within 3 seconds
   - Done when: both failure cases and the healthy case pass
