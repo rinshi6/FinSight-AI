@@ -58,7 +58,7 @@ def add_error_handlers(app: FastAPI) -> None:
     def invalid(request: Request, error: RequestValidationError) -> JSONResponse:
         # Without the rejected value, which could be a secret in the wrong place.
         problems = [
-            f"{'.'.join(map(str, problem['loc'][1:]))}: {problem['msg']}"
+            f"{'.'.join(map(str, problem['loc'][1:])) or 'body'}: {problem['msg']}"
             for problem in error.errors()
         ]
         return _respond(request, 422, "invalid_request", "; ".join(problems))

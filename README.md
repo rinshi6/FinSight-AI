@@ -4,7 +4,7 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. The dataset pipeline, the database, and an API that lists and reads documents work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. The dataset pipeline, the database, the calculation engine, and an API that reads documents and runs calculations work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 
@@ -103,6 +103,20 @@ Then try the documents. Each value comes with the cell it was read from:
 - <http://127.0.0.1:8000/api/v1/documents?ticker=ADI> lists the pages of one company.
 - <http://127.0.0.1:8000/api/v1/documents/ADI/2009/page_49.pdf> shows one page.
 - <http://127.0.0.1:8000/docs> describes every endpoint and lets you try it.
+
+To try a calculation, open `POST /api/v1/calculate` on that page, choose "Try it out" and send this body. It asks for the growth in revenue from 2001 to 2002, by the IDs of two table cells. The answer is `43.5%`, with the formula, each step and both cells:
+
+```json
+{
+  "formula": {
+    "name": "growth",
+    "inputs": {
+      "start": {"kind": "source", "source_id": "CNC/2003/page_41.pdf#table_1_c2", "raw": "395155"},
+      "end": {"kind": "source", "source_id": "CNC/2003/page_41.pdf#table_1_c1", "raw": "567048"}
+    }
+  }
+}
+```
 
 Press Ctrl+C to stop the service. `docker compose down` stops the database and keeps its data.
 

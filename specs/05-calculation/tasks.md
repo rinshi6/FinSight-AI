@@ -18,7 +18,7 @@
   - Files: `calculation/formulas.py`
   - Test written first: `test_formulas.py`
   - Done when: nine formulas match values worked out by hand
-- [ ] **T5: The endpoint, strict parameters and the coverage limit** (AC-7, AC-8, AC-9)
+- [x] **T5: The endpoint, strict parameters and the coverage limit** (AC-7, AC-8, AC-9)
   - Files: `api/calculate.py`, `api/documents.py`, `main.py`, `scripts/check.py`, `README.md`
   - Test written first: `test_calculate_api.py`
   - Done when: a calculation on stored evidence works through the API

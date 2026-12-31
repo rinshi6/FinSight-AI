@@ -21,12 +21,20 @@ DATASET = {"dataset tests", "database tests on the dataset"}
 # Without the cache, because several pytest processes would write to the same one.
 PYTEST = ["pytest", "-q", "-p", "no:cacheprovider", "-m"]
 
+# Calculations and scoring must stay tested (NFR-09). The unit tests alone have to reach it.
+COVERAGE = [
+    "--cov=app.calculation",
+    "--cov=app.evaluation.benchmark",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-fail-under=90",
+]
+
 # Two ruff processes sharing one cache collide on Windows, so both run without it.
 CHECKS = {
     "lint": ["ruff", "check", "--no-cache", "."],
     "format": ["ruff", "format", "--check", "--no-cache", "."],
     "types": ["mypy"],
-    "unit tests": [*PYTEST, "not dataset and not integration"],
+    "unit tests": [*PYTEST, "not dataset and not integration", *COVERAGE],
     "database tests": [*PYTEST, "integration and not dataset"],
     "dataset tests": [*PYTEST, "dataset and not integration"],
     "database tests on the dataset": [*PYTEST, "dataset and integration"],

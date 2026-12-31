@@ -4,7 +4,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 MAX_STEPS = 20
 TABLE_OPERATIONS = ("table_sum", "table_average", "table_max", "table_min")
@@ -49,19 +49,22 @@ class Operand(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     kind: Literal["source", "constant", "step"]
-    raw: str  # the number as printed, "100", or "#0" for the first step
-    source_id: str | None = None  # a cell, a sentence, or a row for table operations
+    # The number as printed, "100", or "#0" for the first step.
+    raw: str = Field(max_length=100)
+    source_id: str | None = Field(
+        default=None, max_length=200
+    )  # a cell, a sentence, or a row for table operations
 
 
 class Step(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     op: str  # not limited here, so that the engine can report an unknown one by its code
-    args: list[Operand]
+    args: list[Operand] = Field(max_length=10)
 
 
 class Program(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    steps: list[Step]
+    steps: list[Step] = Field(max_length=100)  # the engine allows fewer, with its own error
     result_kind: ResultKind

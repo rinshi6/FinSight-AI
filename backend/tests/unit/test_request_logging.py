@@ -24,11 +24,11 @@ def build_app(log_level: str = "INFO") -> FastAPI:
     )
 
     @app.get("/ok")
-    def ok() -> dict[str, bool]:
+    def ok(token: str = "") -> dict[str, bool]:
         return {"ok": True}
 
     @app.get("/crash")
-    def crash() -> None:
+    def crash(token: str = "") -> None:
         password = FAKE_SECRET  # a local variable, which some log formatters print
         raise RuntimeError(f"internal detail, {len(password)} characters")
 
@@ -102,6 +102,7 @@ def test_query_string_is_not_logged(capsys: pytest.CaptureFixture[str]) -> None:
     TestClient(build_app()).get("/ok", params={"token": FAKE_SECRET})
 
     [line] = log_lines(capsys)
+    assert line["status"] == 200
     assert FAKE_SECRET not in json.dumps(line)
 
 
