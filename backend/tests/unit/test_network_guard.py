@@ -3,7 +3,7 @@
 import socket
 from typing import Any
 
-import httpx
+import httpx2
 import pytest
 from pytest_socket import SocketConnectBlockedError
 
@@ -19,4 +19,4 @@ def test_openai_api_is_blocked(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket, "getaddrinfo", fake_dns)
 
     with pytest.raises(SocketConnectBlockedError):
-        httpx.get("https://api.openai.com/v1/models", timeout=1)
+        httpx2.get("https://api.openai.com/v1/models", timeout=1)

@@ -104,7 +104,7 @@ All install together on Python 3.12, tested on Windows.
 | structlog | 26.1.0 | JSON logs | MIT or Apache-2.0 |
 | pytest, pytest-cov | 9.2.0, 7.1.0 | Tests | MIT |
 | pytest-socket | 0.8.1 | Blocks outside network in tests | MIT |
-| httpx | 0.29.0 | FastAPI's test client | BSD-3-Clause |
+| httpx2 | 2.18.4 | FastAPI's test client, which has deprecated `httpx` | BSD-3-Clause and MIT |
 | ruff, mypy | 0.17.8, 2.5.0 | Lint and types | MIT |
 
 The `openai` package is not installed until Phase 6.

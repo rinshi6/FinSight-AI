@@ -12,7 +12,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/core/settings.py`, `.env.example`
   - Test written first: a missing password is named, and a bad value is never printed
   - Done when: `.env.example` and the settings class are proven to match
-- [ ] **T3: Logs and request IDs** (AC-7, behaviour 8)
+- [x] **T3: Logs and request IDs** (AC-7, behaviour 8)
   - Files: `backend/app/core/logging.py`, `backend/app/core/middleware.py`, `backend/app/main.py`
   - Test written first: a crashing route still returns a request ID, and its log line carries the same one
   - Done when: normal, 404 and 500 responses all have an ID
