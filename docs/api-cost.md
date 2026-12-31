@@ -1,6 +1,6 @@
 # OpenAI API cost estimate
 
-This is an estimate, not a measurement. Phase 6 replaces the token assumptions with recorded usage.
+The prices are official, and Experiment 1 is measured. The other experiments are still estimates.
 
 ## Prices
 
@@ -18,11 +18,23 @@ The Batch API halves the price and returns results within 24 hours. Flex process
 
 Writing to the prompt cache costs 1.25 times the input price, and caching is on by default from 1,024 tokens. Our fixed instructions are shorter than that, so it would never pay off. We switch it off.
 
+## Measured in Phase 6
+
+Experiment 1 on all 883 dev questions, with `gpt-6-luna` at low effort ([stored run](../evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)):
+
+| | Estimated | Measured |
+| --- | --- | --- |
+| Input tokens per question | 1,570 | 1,470 |
+| Output tokens per question, reasoning included | 500 | 111 |
+| Price per 1,000 questions, standard tier | $0.41 | $0.20 |
+
+The model needs far fewer output tokens than assumed, so the plan below is probably too high by about half. It stays as it is until the other experiments are measured. Phases 5 and 6 cost $0.106 together.
+
 ## Assumptions
 
 - A full page is 870 tokens, which is measured on dev and test.
 - Instructions and schema take 700 tokens, and retrieved evidence takes 400.
-- Output is 500 to 600 tokens including reasoning tokens, which are billed as output. **This is the least certain number.** Higher reasoning effort could multiply it.
+- Output is 500 to 600 tokens including reasoning tokens, which are billed as output. Experiment 1 used 111. Higher reasoning effort could multiply it.
 - Verification triggers a second call for 30% of questions.
 - No cache discount is counted.
 
@@ -55,7 +67,7 @@ The owner asked for the lowest reasonable testing cost, so everything runs on Lu
 
 **Hard limit: $10**, set in the OpenAI dashboard and in the application. The margin covers a wrong output-token assumption.
 
-Nothing is spent before Phase 6. Phases 2 to 5 need no API key.
+Nothing was spent before Phase 6. Phases 2 to 5 need no API key.
 
 ### What the savings cost
 

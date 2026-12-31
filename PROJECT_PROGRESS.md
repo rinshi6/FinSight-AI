@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 6, tasks written · **Updated:** 31 December 2026
+**Current phase:** 6 done, 7 next · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | 3. Dataset | Done | [verification](specs/03-dataset/verification.md) |
 | 4. Database and backend | Done | [verification](specs/04-backend/verification.md) |
 | 5. Calculation engine | Done, owner's review open | [verification](specs/05-calculation/verification.md) |
-| 6. OpenAI integration and baseline | In progress | [spec](specs/06-model/spec.md) and plan approved in advance, awaiting the owner's review |
+| 6. OpenAI integration and baseline | Done, owner's review open | [verification](specs/06-model/verification.md) |
 | 7. Embeddings and vector retrieval | Not started | |
 | 8. Hybrid retrieval and reranking | Not started | |
 | 9. LangGraph workflow | Not started | |
@@ -34,4 +34,10 @@
 
 ## Measured results
 
-None yet. The first system results come in Phase 6.
+Answer match is our own metric: the value is within 0.5% of FinQA's result. It is not an official FinQA score. Failed questions count as wrong.
+
+| Experiment | Data | Answer match | 95% interval | Cost | Stored run |
+| --- | --- | --- | --- | --- | --- |
+| 1. Baseline: `gpt-6-luna` answers directly from the right page | 883 dev questions | 69.7% | 66.5% to 72.6% | $0.10 | [summary](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json) |
+
+FinQA has been public since 2021, so the model may have seen these questions.

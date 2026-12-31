@@ -44,19 +44,19 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] List endpoints paginate, and errors share one format with a request ID
 
 ### Phase 5: Calculation engine
-- [ ] All 8,281 gold programs match `exe_ans` under official semantics
-- [ ] Invalid programs return a typed error for division by zero, bad references, unknown operations and unit or currency mismatch
-- [ ] Property-based tests cover the parser and executor
-- [ ] A code scan finds no `eval` or `exec`
+- [x] All 8,281 gold programs match `exe_ans` under official semantics
+- [x] Invalid programs return a typed error for division by zero, bad references, unknown operations and unit or currency mismatch
+- [x] Property-based tests cover the parser and executor
+- [x] A code scan finds no `eval` or `exec`
 
 ### Phase 6: OpenAI integration and baseline
-- [ ] Model IDs, prices and features are re-checked against official docs on the day of implementation
-- [ ] Experiment 1 has one prediction for each of the 883 dev questions
-- [ ] The official evaluator and our wrapper agree on `example_predictions.json` (execution 0.7000, program 0.6876)
-- [ ] Every call records tokens, cost, latency, model and prompt version
-- [ ] Unit and integration tests make no API calls, and a test fails if one tries
-- [ ] Repeating an identical run is served from the response cache at no cost
-- [ ] A question that would exceed its budget is stopped, and a test proves it
+- [x] Model IDs, prices and features are re-checked against official docs on the day of implementation
+- [x] Experiment 1 has one prediction for each of the 883 dev questions
+- [x] The official evaluator and our wrapper agree on `example_predictions.json` (execution 0.7000, program 0.6876)
+- [x] Every call records tokens, cost, latency, model and prompt version
+- [x] Unit and integration tests make no API calls, and a test fails if one tries
+- [x] Repeating an identical run is served from the response cache at no cost
+- [x] A question that would exceed its budget is stopped, and a test proves it
 
 ### Phase 7: Chunking, embeddings, vector retrieval
 - [ ] Each table row keeps its headers, year, unit and row label

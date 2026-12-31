@@ -28,7 +28,7 @@ Experiment 1 returns no program, so only answer match can compare all six experi
 1. State the hypothesis and the single variable being changed.
 2. Print the estimated cost. Above $0.25, ask the owner first.
 3. Go up one step at a time: 10 questions to catch crashes, the fixed 100-question dev sample to catch large problems, then all 883 to decide. Never decide between two options on 100 questions unless the gap is clear.
-4. Use the Batch API for single-call experiments. Reuse cached responses whenever model, prompt and evidence are unchanged.
+4. Use the Flex tier for single-call experiments (`--tier flex`). Reuse cached responses whenever model, prompt and evidence are unchanged.
 5. Store config, git commit, dataset checksum, model ID, prompt version, prices and every raw response.
 6. Never tune on test.
 

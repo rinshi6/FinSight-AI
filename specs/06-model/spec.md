@@ -1,6 +1,6 @@
 # Phase 6: OpenAI integration and baseline
 
-**Status:** Approved in advance by the owner on 31 December 2026, not yet reviewed · **Requirements covered:** FR-06, FR-09 (first part), FR-10, FR-11, NFR-04, NFR-05, NFR-06, NFR-08, NFR-10
+**Status:** Done, 31 December 2026. Approved in advance by the owner, not yet reviewed · **Requirements covered:** FR-06, FR-09 (first part), FR-10, FR-11, NFR-04, NFR-05, NFR-06, NFR-08, NFR-10
 
 ## Goal
 
