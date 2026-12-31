@@ -6,9 +6,11 @@
 To reproduce every number in sections 1 to 4:
 
 ```powershell
-git clone --depth 1 https://github.com/czyssrs/FinQA.git data/raw/FinQA
-uv run --no-project --python 3.12 --with tiktoken python -I scripts/profile_finqa.py data/raw/FinQA --tokens
+uv run python scripts/dataset.py
+uv run --no-project --python 3.12 --with tiktoken python -I scripts/profile_finqa.py data/raw --tokens
 ```
+
+The [notebook](../notebooks/finqa_eda.ipynb) shows the main findings as charts.
 
 ## 1. Splits
 
@@ -23,6 +25,8 @@ There are 2,789 unique pages from 137 tickers, for the years 1999 to 2019.
 
 - Train, dev and test share **no pages**, but they share most companies. Results show how the system handles new pages, not new companies.
 - **All 303 private-test pages are also test pages.** Private test is therefore not an independent set, and test labels must never be used while running on it.
+- **726 IDs exist in both test and private test**, and 725 of them belong to different questions. Identify a question by split and ID.
+- A page has the same content every time it appears, so each one is stored once.
 
 ## 2. Fields
 
@@ -105,7 +109,35 @@ Subtract, divide, or both make up three quarters of all operations, so selecting
 | `10% ( 10 % )` | 0.10 | Repeated percentage; count it once |
 | `const_100`, `const_m1` | 100, -1 | Approved constants |
 
-Units such as "in millions" usually appear in the header or surrounding text, not in the cell.
+Five shapes cover 94.4% of body cells: `9`, `$ 9`, `-9 ( 9 )`, `9% ( 9 % )` and `$ -9 ( 9 )`.
+
+Units such as "in millions" usually appear in the header or surrounding text, not in the cell. On 887 of 2,789 pages, thousands, millions and billions are never mentioned.
+
+### Damaged characters
+
+Cleaning turned some symbols into their character codes, so they look like numbers.
+
+| In the text | Was | Example |
+| --- | --- | --- |
+| `2013`, `2014` | A short or long dash | A cell with no value reads `2014` |
+| `2019`, `2019s` | An apostrophe | `the company 2019s assets` |
+| `201c`, `201d` | Quotation marks | `201cour business` |
+| `2022` | A bullet | `2022 net sales rose` |
+| `20ac`, `a3` | € and £ | `20ac253 million` |
+| `a0` | A fixed space | `20 a0percent` |
+
+- `table_ori` keeps the true character. Where it lines up with `table`, 1,006 body cells hold only `2013` or `2014`, and 1,002 of them are really dashes.
+- The two tables do not line up on 482 pages. There, 2,441 of 2,494 body rows can still be found by their digits.
+
+### How gold programs copy numbers
+
+Measured on the 16,135 operands of train and dev.
+
+- **Signs are often dropped.** When a cell is negative, programs use the positive number 415 times and the negative one 190 times.
+- **Percent signs are sometimes dropped.** 259 operands leave out a `%` that the page has.
+- **24 operands are not on the page.** Most are conversions, such as 1,000,000 or 365.
+
+The [operand report](operand-exceptions.md) lists each case. It counts 274 dropped percent signs, because it also treats "14 percent" as a percentage.
 
 ## 5. The official evaluator
 

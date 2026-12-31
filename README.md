@@ -117,6 +117,7 @@ To run only the tests that need no database and no dataset, use `uv run pytest b
 | [Architecture](ARCHITECTURE.md) | Diagrams, data model, API contracts |
 | [Decisions](docs/decisions.md) | What was chosen, what was rejected, and why |
 | [Dataset analysis](docs/dataset-analysis.md) | What FinQA really contains, including its traps |
+| [Notebook](notebooks/finqa_eda.ipynb) | The same data in charts |
 | [Roadmap](specs/roadmap.md) | Phases and acceptance criteria |
 | [API cost](docs/api-cost.md) | Price assumptions and budget |
 | [Learning guide](docs/learning-guide.md) | Concepts, exercises, interview questions |

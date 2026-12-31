@@ -1,9 +1,10 @@
-"""Profile a local FinQA checkout. Every number in docs/dataset-analysis.md comes from here.
+"""Profile the raw FinQA files. The numbers in docs/dataset-analysis.md come from here.
 
-Usage:
-    git clone --depth 1 https://github.com/czyssrs/FinQA.git <dir>
-    python -I scripts/profile_finqa.py <dir>
-    uv run --no-project --with tiktoken python -I scripts/profile_finqa.py <dir> --tokens
+Usage, after scripts/dataset.py has downloaded the files:
+    uv run python -I scripts/profile_finqa.py data/raw
+    uv run --no-project --with tiktoken python -I scripts/profile_finqa.py data/raw --tokens
+
+It shares no code with the application on purpose, so it can catch the application's mistakes.
 
 This is analysis code: it reads labels on purpose. Nothing here may be imported by
 the inference path (see specs/constitution.md, rule 2).
@@ -59,16 +60,100 @@ def percent_scale(answer: str, exe) -> str | None:
     return "neither (annotation disagrees with program)"
 
 
+def digits(cell: str) -> str:
+    return re.sub(r"[^\d.]", "", re.sub(r"<[^>]+>", "", cell))
+
+
+def number_traps(data: dict, unique: dict) -> None:
+    """Facts behind the parsing rules in specs/03-dataset/spec.md."""
+    print("\n## Identity")
+    test, private = ({x["id"]: x["qa"]["question"] for x in data[s]} for s in SPLITS[2:])
+    shared = test.keys() & private.keys()
+    different = sum(test[i] != private[i] for i in shared)
+    print(f"IDs in both test and private_test: {len(shared)}, different questions: {different}")
+    versions = defaultdict(set)
+    for s in SPLITS:
+        for x in data[s]:
+            fields = ("pre_text", "post_text", "table", "table_ori")
+            versions[x["filename"]].add(json.dumps([x[k] for k in fields]))
+    print("pages with more than one version:", sum(len(v) > 1 for v in versions.values()))
+
+    print("\n## Damaged characters (tables that line up with their original)")
+    aligned, others = [], []
+    for x in unique.values():
+        same = [len(r) for r in x["table"]] == [len(r) for r in x["table_ori"]]
+        (aligned if same else others).append(x)
+    print("pages that do not line up:", len(others), "of", len(unique))
+    pairs = [
+        (cell, original, i > 0 and j > 0)
+        for x in aligned
+        for i, (row, before) in enumerate(zip(x["table"], x["table_ori"], strict=True))
+        for j, (cell, original) in enumerate(zip(row, before, strict=True))
+    ]
+    codes = {"2013": "\u2013", "2014": "\u2014", "2019": "\u2019", "2022": "\u2022"}
+    for code, character in codes.items():
+        n = sum(code in c and character in o and code not in o for c, o, _ in pairs)
+        print(f"cells where U+{ord(character):04X} became {code}:", n)
+    only = [(c, o) for c, o, body in pairs if body and re.fullmatch(r"(\$ )?201[34]", c)]
+    dashes = sum(not digits(o) for _, o in only)
+    print(f"body cells that hold only 2013 or 2014: {len(only)}, really dashes: {dashes}")
+    found = rows = 0
+    for x in others:
+        originals = [[digits(c) for c in r[1:]] for r in x["table_ori"]]
+        originals = [[d for d in r if d and d not in codes] for r in originals]
+        for row in x["table"][1:]:
+            cells = [digits(re.sub(r"\([^()]*\)", "", c)) for c in row[1:]]
+            rows += 1
+            found += [d for d in cells if d and d not in codes] in originals
+    print(f"body rows on the other pages found by their digits: {found} of {rows}")
+
+    print("\n## Number shapes in body cells")
+    body = [c for x in unique.values() for r in x["table"][1:] for c in r[1:]]
+    shapes = Counter(re.sub(r"\d+(?:\.\d+)?|\.\d+", "9", c) for c in body)
+    for shape, n in shapes.most_common(5):
+        print(f"{shape!r}: {pct(n, len(body))}")
+    print("these five together:", pct(sum(n for _, n in shapes.most_common(5)), len(body)))
+    scale = re.compile(r"\b(?:thousands|millions|billions)\b")
+    silent = sum(not scale.search(page_text(x)) for x in unique.values())
+    print("pages that never mention thousands, millions or billions:", silent)
+
+    print("\n## Signs and percentages in gold programs (train and dev)")
+    signs, literals = Counter(), Counter()
+    for x in data["train"] + data["dev"]:
+        page = page_text(x)
+        cells = [c for r in x["table"] for c in r[1:]]
+        negative = {
+            digits(re.sub(r"\([^()]*\)$", "", c)) or digits(c)
+            for c in cells
+            if re.fullmatch(r"(?:\$ )?-[\d.]+ \( [\d.]+ \)|\( (?:\$ )?[\d.]+ \)", c)
+        }
+        written = {float(n) for n in re.findall(r"\d+(?:\.\d+)?|\.\d+", page)}
+        percents = set(re.findall(r"([\d.]+) ?%", page))
+        plain = set(re.findall(r"(?<![\d.])(\d+(?:\.\d+)?|\.\d+)(?!\d|\.\d| ?%)", page))
+        for op, first, second in parse(x["qa"]["program"]):
+            for arg in () if op.startswith("table_") else (first, second):
+                if arg.startswith(("#", "const_")):
+                    continue
+                size = arg.strip("-%")
+                if size in negative and "%" not in arg:
+                    signs["negative" if arg[0] == "-" else "positive"] += 1
+                if "%" not in arg and size in percents and size not in plain:
+                    literals["percent written without %"] += 1
+                elif float(size) not in written:
+                    literals["not on the page"] += 1
+                else:
+                    literals["other"] += 1
+    print("operands that are negative in the table, as written by the program:", dict(signs))
+    print("operands:", sum(literals.values()), dict(literals))
+
+
 def main() -> None:
     cli = argparse.ArgumentParser()
-    cli.add_argument("repo", type=Path)
+    cli.add_argument("folder", type=Path, help="holds train.json, dev.json and so on")
     cli.add_argument("--tokens", action="store_true", help="count tokens (needs tiktoken)")
     args = cli.parse_args()
 
-    data = {
-        s: json.loads((args.repo / "dataset" / f"{s}.json").read_text(encoding="utf-8"))
-        for s in SPLITS
-    }
+    data = {s: json.loads((args.folder / f"{s}.json").read_text(encoding="utf-8")) for s in SPLITS}
     pages = {s: {x["filename"]: x for x in data[s]} for s in SPLITS}
 
     print("## Splits")
@@ -153,6 +238,8 @@ def main() -> None:
         "questions with identical text on another page:",
         pct(sum(len(seen[q]) > 1 for q, _ in questions), len(questions)),
     )
+
+    number_traps(data, unique)
 
     if args.tokens:
         import tiktoken

@@ -36,7 +36,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/evaluation/tuning_sample.py`, `evaluation/dev_sample_100.json`, `backend/tests/dataset/`
   - Test written first: rebuilding the sample gives the stored file
   - Done when: 100 unique dev IDs match dev's mix of steps and evidence sources, and the file holds IDs only
-- [ ] **T9: Notebook and dataset facts** (AC-5, behaviour 22)
+- [x] **T9: Notebook and dataset facts** (AC-5, behaviour 22)
   - Files: `notebooks/finqa_eda.ipynb`, `pyproject.toml`, `uv.lock`, `scripts/profile_finqa.py`, `docs/dataset-analysis.md`, `.claude/skills/finqa-dataset/SKILL.md`
   - Test written first: none; the proof is running the notebook from top to bottom
   - Done when: the notebook runs without errors, and the profile script reproduces every new fact in the spec

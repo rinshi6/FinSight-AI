@@ -12,7 +12,7 @@ This phase costs nothing to run and makes no OpenAI calls.
 
 ## Verified facts
 
-Measured on 31 December 2026 from commit `0f16e2867befa6840783e58be38c9efb9229d742`, which is still the newest upstream. Facts marked *new* are not yet in the [dataset analysis](../../docs/dataset-analysis.md).
+Measured on 31 December 2026 from commit `0f16e2867befa6840783e58be38c9efb9229d742`, which is still the newest upstream. Facts marked *new* were added to the [dataset analysis](../../docs/dataset-analysis.md) in this phase.
 
 | Fact | Consequence |
 | --- | --- |
@@ -24,9 +24,9 @@ Measured on 31 December 2026 from commit `0f16e2867befa6840783e58be38c9efb9229d7
 | *New:* where the cleaned and original tables line up, 1,006 body cells hold only such a number, and 1,002 of them are really dashes | An empty cell can read as 2014 |
 | *New:* `table_ori` keeps the true character, but 482 of 2,789 pages do not line up cell by cell. Matching rows by their digits works for 2,441 of the 2,494 body rows on those pages | Repair from the original where possible; otherwise mark the value unknown |
 | *New:* five shapes cover 94% of body cells: `9`, `$ 9`, `-9 ( 9 )`, `9% ( 9 % )`, `$ -9 ( 9 )`. The rest includes `( 1 ) % (  % )`, `( $ 41317 )`, `$ 15.2 million` and ranges | The parser needs a tested rule for each shape, and an "unknown" result |
-| *New:* when a cell is negative, gold programs use the positive number 409 times and the negative one 190 times (train and dev) | A sign difference is a choice made by the question, not a parsing error |
-| *New:* 253 of 16,135 gold operands in train and dev drop a `%` that the page has, and 24 are not on the page | These are the expected exceptions |
-| *New:* 935 of 2,789 pages never mention thousands, millions or billions | The scale is often unknown |
+| *New:* when a cell is negative, gold programs use the positive number 415 times and the negative one 190 times (train and dev) | A sign difference is a choice made by the question, not a parsing error |
+| *New:* 259 of 16,135 gold operands in train and dev drop a `%` that the page has, and 24 are not on the page | These are the expected exceptions |
+| *New:* 887 of 2,789 pages never mention thousands, millions or billions | The scale is often unknown |
 
 ## Behaviour
 
