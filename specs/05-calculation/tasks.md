@@ -2,7 +2,7 @@
 
 **Plan:** [plan.md](plan.md)
 
-- [ ] **T1: Benchmark executor** (AC-1, part of AC-3)
+- [x] **T1: Benchmark executor** (AC-1, part of AC-3)
   - Files: `evaluation/benchmark.py`, `pyproject.toml`, `uv.lock`
   - Test written first: `test_benchmark.py`, `test_benchmark_on_real_files.py`
   - Done when: all 8,281 gold programs match `exe_ans`
