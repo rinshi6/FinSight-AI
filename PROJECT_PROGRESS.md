@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 5, tasks written · **Updated:** 31 December 2026
+**Current phase:** 5 is done, 6 is next · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | 2. Environment and repository | Done | [verification](specs/02-setup/verification.md) |
 | 3. Dataset | Done | [verification](specs/03-dataset/verification.md) |
 | 4. Database and backend | Done | [verification](specs/04-backend/verification.md) |
-| 5. Calculation engine | In progress | [spec](specs/05-calculation/spec.md) and plan approved in advance, awaiting the owner's review |
+| 5. Calculation engine | Done, owner's review open | [verification](specs/05-calculation/verification.md) |
 | 6. OpenAI integration and baseline | Not started | |
 | 7. Embeddings and vector retrieval | Not started | |
 | 8. Hybrid retrieval and reranking | Not started | |

@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Newest last. Superseded entries stay, with a link to the entry that replaced them. Entries 1 to 13 were accepted on 31 December 2026. Entries 15 and 16 were accepted with the Phase 4 plan, the same day.
+Newest last. Superseded entries stay, with a link to the entry that replaced them. Entries 1 to 13 were accepted on 31 December 2026. Entries 15 and 16 were accepted with the Phase 4 plan, the same day. Entries from 17 on were approved in advance with Phases 5 and 6, and the owner has not reviewed them yet.
 
 ## 1. Modular monolith
 One backend with separate modules. **Instead of:** 16 services. **Because:** one developer, one database, and no measured scaling need. **Cost:** module boundaries depend on discipline, so an import check in CI enforces them.
@@ -49,6 +49,9 @@ The API logs in as `finsight_app`, which can only read the tables it needs. The 
 
 ## 16. Table descriptions instead of ORM classes
 SQLAlchemy describes the tables and builds the queries, and our own evidence types carry the data. **Instead of:** SQLAlchemy's ORM. **Because:** the types exist since Phase 3 and never change after loading, so tracking changes to them has no use. **Cost:** a few lines that turn rows into objects. Reconsider when a phase edits records often, which is likely in Phase 12.
+
+## 17. An unknown scale never mixes with a known one
+The engine refuses to add, subtract or compare a value "in millions" and one whose scale the page does not state. **Instead of:** treating them as equal, with a warning. **Because:** the guess can be wrong by 1,000 times, and the result would look normal. **Cost:** all unit and scale rules together refuse 5.4% of FinQA's gold programs. Phase 8 measures what that means for answers.
 
 ## Technology choices
 

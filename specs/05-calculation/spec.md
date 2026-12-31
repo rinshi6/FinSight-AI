@@ -1,6 +1,6 @@
 # Phase 5: Calculation engine
 
-**Status:** Approved in advance by the owner on 31 December 2026, not yet reviewed · **Requirements covered:** FR-04, FR-05, NFR-03, NFR-09, and `POST /calculate` of FR-11
+**Status:** Done, 31 December 2026. Approved in advance by the owner, not yet reviewed · **Requirements covered:** FR-04, FR-05, NFR-03, NFR-09, and `POST /calculate` of FR-11
 
 ## Goal
 
