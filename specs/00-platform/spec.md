@@ -84,7 +84,7 @@ The MVP has no web UI on purpose. FastAPI's generated docs page is enough to dem
 
 ## 6. Advanced scope
 
-In dependency order: PDF ingestion → SEC data → comparison and trends → dashboard and reports → conversation (with ConvFinQA) → observability → deployment. Databricks is optional and mirrors the local Parquet pipeline.
+In dependency order: PDF ingestion → SEC data → comparison and trends → dashboard and reports → conversation (with ConvFinQA) → observability → deployment. Databricks is optional and mirrors the local pipeline.
 
 ## 7. Risks
 

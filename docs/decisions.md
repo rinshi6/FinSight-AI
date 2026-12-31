@@ -41,6 +41,9 @@ All tuning happens on dev. **Because:** repeated looks at test turn it into a se
 ## 13. Testing costs as little as possible
 Automated tests never call the API. Tuning uses 100 dev questions, not 200, and single-call experiments go through the half-price Batch API. **Instead of:** the first plan of about $25. **Because:** the owner asked for minimum cost. **Cost:** at around 70% accuracy, 100 questions give a margin of about ±9 points, so tuning runs catch large problems only. Decisions still use all 883 dev questions, at about ±3 points.
 
+## 14. Processed data is JSON Lines, not Parquet
+Each line is one page, question or label. **Instead of:** Parquet, as first drawn in the architecture. **Because:** the records are nested and hold exact decimals, both simple in JSON, and all pages parse in seconds. It also avoids a dependency. **Cost:** larger files, and slower analysis than a columnar format. Phase 14 can convert them for Spark.
+
 ## Technology choices
 
 Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.
@@ -54,7 +57,7 @@ Versions are the latest on PyPI on 31 December 2026, and all of them support Pyt
 | Model access | openai | 3.77.0 | A wrapper library: hides cost and response detail |
 | Workflow | langgraph | 1.3.6 | Own state machine: rebuilds retries and state |
 | Reranking | sentence-transformers | 6.3.0 | Hosted reranker: another paid service |
-| Data | pandas, Parquet | 3.1.2 | Spark locally: heavy for 9,200 rows |
+| Data | JSON Lines; pandas in notebooks | 3.1.2 | Spark locally: heavy for 9,200 rows |
 | Tests | pytest, hypothesis | 9.2.0, 6.179.0 | |
 | Lint and types | ruff, mypy | 0.17.8, 2.5.0 | |
 | Tracing | langfuse | 5.4.0 | Phase 15; database rows are enough before that |

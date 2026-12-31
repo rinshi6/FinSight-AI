@@ -102,6 +102,7 @@ classDiagram
 | Thing | Format | Example |
 | --- | --- | --- |
 | Document | FinQA `filename` | `ADI/2009/page_49.pdf` |
+| Question | `{split}:{FinQA id}`, because test and private test share IDs | `dev:ADI/2009/page_49.pdf-1` |
 | Text evidence | `{document}#text_{i}` | `ADI/2009/page_49.pdf#text_1` |
 | Table row | `{document}#table_{row}` | `ADI/2009/page_49.pdf#table_1` |
 | Table cell | `{document}#table_{row}_c{col}` | `ADI/2009/page_49.pdf#table_1_c2` |
@@ -310,7 +311,7 @@ flowchart LR
     split -- yes --> inf["Inference records"]
     split -- no --> lab["Labels"]
     inf --> parse["Parse numbers, units, signs"]
-    parse --> pq["Parquet and PostgreSQL"]
+    parse --> pq["JSON Lines, then PostgreSQL"]
     lab --> es[("eval schema")]
     pq --> run["Workflow run"]
     run --> pred["Predictions"]

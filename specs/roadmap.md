@@ -98,7 +98,7 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [ ] The report states the contamination caveat and the reference scores
 
 ### Phase 14: Databricks (optional)
-- [ ] Gold-layer outputs match the local Parquet pipeline on row counts and key aggregates
+- [ ] Gold-layer outputs match the local pipeline on row counts and key aggregates
 - [ ] A second run with no new data changes nothing
 
 ### Phase 15: Observability and performance
