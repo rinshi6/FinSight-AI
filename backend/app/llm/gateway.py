@@ -29,6 +29,7 @@ from app.llm.prompts import Prompt
 OPENAI_URL = "https://api.openai.com/v1"
 MAX_ATTEMPTS = 3
 LONGEST_PAUSE = 30.0  # seconds
+BYTES_PER_TOKEN = 3  # an assumption for estimates only. The budget counts every byte
 # These arrive as 429 like a rate limit, but waiting does not help.
 NO_MONEY = {
     "insufficient_quota",
@@ -176,6 +177,17 @@ class Gateway:
             "model_call", **{k: str(v) if isinstance(v, Decimal) else v for k, v in shown.items()}
         )
         return Reply(value, record)
+
+    def expected_cost(
+        self, prompt: Prompt, user_text: str, reply: type[BaseModel], output_tokens: int
+    ) -> Decimal:
+        """A realistic guess, not the upper limit. A reply in the cache costs nothing."""
+        request = self._request(prompt, user_text, reply)
+        if _read(self._cache_file(request)) is not None:
+            return Decimal(0)
+        size = len(json.dumps(request, ensure_ascii=False).encode())
+        usage = Usage(input=size // BYTES_PER_TOKEN, output=output_tokens)
+        return cost(self._price, usage, self._settings.llm_service_tier)
 
     def _request(self, prompt: Prompt, user_text: str, reply: type[BaseModel]) -> dict[str, Any]:
         return {

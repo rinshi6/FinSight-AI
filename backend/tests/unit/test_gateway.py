@@ -407,3 +407,16 @@ def test_a_model_without_a_price_is_refused(build: Build) -> None:
 def test_prices_are_plausible() -> None:
     for price in PRICES.values():
         assert 0 < price.cached < price.input < price.cache_write < price.output
+
+
+def test_the_expected_price_is_below_the_limit_and_nothing_for_a_known_reply(
+    openai: FakeOpenAI, build: Build
+) -> None:
+    gateway = build(cache=True)
+    before = gateway.expected_cost(PROMPT, "x", Word, output_tokens=500)
+    assert openai.requests == []  # asking for the price is free
+    gateway.ask(PROMPT, "x", Word, budget())
+
+    assert Decimal("0.00025") < before < Decimal("0.0005")  # 500 output tokens and a short text
+    assert gateway.expected_cost(PROMPT, "x", Word, output_tokens=500) == 0
+    assert gateway.expected_cost(PROMPT, "y", Word, output_tokens=500) == before
