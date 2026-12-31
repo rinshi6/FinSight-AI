@@ -63,3 +63,14 @@ My health check had a two-second timeout but could still hang. The timeout only 
 
 **How do you keep secrets out of logs?**
 In layers. Secrets have a type that prints as asterisks, validation errors hide the input, and tracebacks leave out local variables. Tests use fake secrets to prove it, and CI scans each push.
+
+## Phase 3 interview questions
+
+**How did you prevent data leakage?**
+Two layers. The loader copies named fields only, so an unknown field can't get through. And the build fails if application code imports the labels. I needed both, because one harmless-looking field held all the gold evidence for every training question.
+
+**How do you know your parser is correct?**
+I compared it with every number the gold programs use. On the test split it missed none and matched 95.9% exactly. The rest differ because the programs drop a sign or a percent mark, or use conversion constants. I also broke the parser on purpose: the exact score barely moved, but the missed count jumped from zero to eight. So I track missed numbers, not only accuracy. The figures are in the [operand report](operand-exceptions.md).
+
+**How did you use your test set?**
+Once, after the rules were final. The command refuses a second run and stores totals only, so I can't tune to individual test questions.

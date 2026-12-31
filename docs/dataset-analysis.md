@@ -129,6 +129,8 @@ Cleaning turned some symbols into their character codes, so they look like numbe
 - `table_ori` keeps the true character. Where it lines up with `table`, 1,006 body cells hold only `2013` or `2014`, and 1,002 of them are really dashes.
 - The two tables do not line up on 482 pages. There, 2,441 of 2,494 body rows can still be found by their digits.
 
+- **One gold answer contains a damaged dash.** `GS/2013/page_167.pdf-1` in train sums the row `6086`, `300`, `2014`. The gold result is 8400, but the annotator typed 6386, and the original table shows a dash. It is the only one of 242 table operations in train and dev.
+
 ### How gold programs copy numbers
 
 Measured on the 16,135 operands of train and dev.
