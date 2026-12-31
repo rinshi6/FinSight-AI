@@ -70,8 +70,13 @@ def compare(label: Label, page: Page) -> list[Operand]:
     return [Operand(label.key, text, match(text)) for text in gold_operands(label.program)]
 
 
-def to_markdown(results: dict[str, list[Operand]]) -> str:
-    """The report stored in docs/operand-exceptions.md."""
+def totals(operands: list[Operand]) -> dict[str, int]:
+    count = Counter(operand.match for operand in operands)
+    return {match.value: count[match] for match in Match}
+
+
+def to_markdown(results: dict[str, list[Operand]], test: dict[str, int] | None = None) -> str:
+    """The report stored in docs/operand-exceptions.md. Test is given as totals only."""
     lines = [
         "# Operand exceptions",
         "",
@@ -84,12 +89,20 @@ def to_markdown(results: dict[str, list[Operand]]) -> str:
         "| Split | Operands | Exact | Sign | Percent without % | Not on the page | Missed by us |",
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
-    for split, operands in results.items():
-        count = Counter(operand.match for operand in operands)
-        exact = f"{count[Match.EXACT]} ({count[Match.EXACT] / len(operands):.2%})"
-        rest = (Match.SIGN, Match.PERCENT, Match.NOT_ON_PAGE, Match.MISSED)
-        cells = (split, len(operands), exact, *(count[match] for match in rest))
+    rows = {split: totals(operands) for split, operands in results.items()}
+    if test is not None:
+        rows["test"] = test
+    for split, count in rows.items():
+        everything = sum(count.values())
+        exact, *rest = (count[match.value] for match in Match)
+        cells = (split, everything, f"{exact} ({exact / everything:.2%})", *rest)
         lines.append(f"| {' | '.join(map(str, cells))} |")
+    if test is not None:
+        lines += [
+            "",
+            "Test was counted once, after the parsing rules were final. Its exceptions are not",
+            "listed and the rules do not change afterwards, so its labels cannot shape them.",
+        ]
 
     explanations = {
         Match.SIGN: "The program uses the number without its minus sign. The "

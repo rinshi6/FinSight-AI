@@ -10,6 +10,10 @@ It checks our reading of the data. It says nothing about how well questions are 
 | --- | --- | --- | --- | --- | --- | --- |
 | train | 14200 | 13618 (95.90%) | 315 | 247 | 20 | 0 |
 | dev | 1935 | 1876 (96.95%) | 28 | 27 | 4 | 0 |
+| test | 2593 | 2487 (95.91%) | 53 | 50 | 3 | 0 |
+
+Test was counted once, after the parsing rules were final. Its exceptions are not
+listed and the rules do not change afterwards, so its labels cannot shape them.
 
 ## Sign (343)
 

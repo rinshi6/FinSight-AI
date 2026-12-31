@@ -35,7 +35,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
-pythonpath = ["backend"]
+pythonpath = ["backend", "scripts"]
 addopts = [
     "--strict-markers",
     # Tests may talk to this machine only, so they can never call a paid API.
@@ -71,6 +71,6 @@ ban-relative-imports = "all" # a relative import would go around the ban below
 [tool.mypy]
 strict = true
 files = ["backend", "scripts/check.py", "scripts/dataset.py"]
-mypy_path = "backend"
+mypy_path = ["backend", "scripts"]
 explicit_package_bases = true
 plugins = ["pydantic.mypy"]

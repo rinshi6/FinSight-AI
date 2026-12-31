@@ -6,8 +6,11 @@
 3. Writes docs/operand-exceptions.md, which checks our numbers against the gold programs of
    train and dev.
 4. Picks the 100 dev questions for tuning, if evaluation/dev_sample_100.json does not exist.
+
+With --final-test-totals it also counts the operands of the test split, once ever.
 """
 
+import argparse
 import json
 import sys
 from collections.abc import Iterable
@@ -18,16 +21,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 from app.evaluation.labels import LABELLED_SPLITS, Label, load_labels
-from app.evaluation.operand_report import compare, to_markdown
+from app.evaluation.operand_report import Operand, compare, to_markdown, totals
 from app.evaluation.tuning_sample import pick_sample
 from app.ingestion.download import COMMIT, FINQA_FILES, DownloadError, fetch
-from app.ingestion.finqa import Question, load_finqa
+from app.ingestion.finqa import DatasetError, Question, load_finqa
 from app.normalization.pages import Page, build_page
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 REPORT = ROOT / "docs" / "operand-exceptions.md"
 SAMPLE = ROOT / "evaluation" / "dev_sample_100.json"
+TEST_TOTALS = ROOT / "evaluation" / "test_operand_totals.json"
 
 
 def download(raw: Path) -> None:
@@ -51,17 +55,26 @@ def build(raw: Path, processed: Path) -> dict[str, Page]:
     return {key: pages[question.document_id] for key, question in finqa.questions.items()}
 
 
-def report(raw: Path, pages: dict[str, Page]) -> None:
-    results = {
-        split: [
-            o
-            for label in load_labels(raw, split).values()
-            for o in compare(label, pages[label.key])
-        ]
-        for split in ("train", "dev")  # never test, so its labels cannot shape the parser
-    }
-    REPORT.write_text(to_markdown(results), encoding="utf-8", newline="\n")
-    print(f"Operand report, in {REPORT}")
+def report(raw: Path, pages: dict[str, Page], path: Path, test_totals: Path) -> None:
+    # Never the test labels, so they cannot shape the parser. Only stored totals are shown.
+    results = {split: _operands(raw, pages, split) for split in ("train", "dev")}
+    test = json.loads(test_totals.read_text(encoding="utf-8")) if test_totals.exists() else None
+    path.write_text(to_markdown(results, test), encoding="utf-8", newline="\n")
+    print(f"Operand report, in {path}")
+
+
+def count_test_once(raw: Path, pages: dict[str, Page], path: Path) -> None:
+    """Store how the test operands match, without saying which ones do not."""
+    if path.exists():
+        raise DatasetError(f"The test operands were already counted, in {path}")
+    text = json.dumps(totals(_operands(raw, pages, "test")), indent=2) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+    print(f"Test totals, in {path}")
+
+
+def _operands(raw: Path, pages: dict[str, Page], split: str) -> list[Operand]:
+    labels = load_labels(raw, split).values()
+    return [operand for label in labels for operand in compare(label, pages[label.key])]
 
 
 def sample(raw: Path) -> None:
@@ -96,13 +109,22 @@ def _plain(value: object) -> dict[str, object] | str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Download, build and check the dataset.")
+    parser.add_argument(
+        "--final-test-totals", action="store_true", help="count the test operands, once ever"
+    )
+    count_test = parser.parse_args().final_test_totals
+    raw = DATA / "raw"
     try:
-        download(DATA / "raw")
-    except DownloadError as error:
+        download(raw)
+        pages = build(raw, DATA / "processed")
+        if count_test:
+            count_test_once(raw, pages, TEST_TOTALS)
+    except (DownloadError, DatasetError) as error:
         print(error, file=sys.stderr)
         return 1
-    report(DATA / "raw", build(DATA / "raw", DATA / "processed"))
-    sample(DATA / "raw")
+    report(raw, pages, REPORT, TEST_TOTALS)
+    sample(raw)
     return 0
 
 

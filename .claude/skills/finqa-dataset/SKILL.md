@@ -43,6 +43,8 @@ Use `{split}:{id}`. 726 IDs exist in both test and private test, almost always f
 
 Some "numbers" are damaged characters: `2013` and `2014` can be dashes, `2019s` an apostrophe, `201c` a quotation mark, `20ac` a euro sign. `build_page` repairs cells from `table_ori`. In sentences, check `may_be_dash`.
 
+The parsing rules are frozen since the test operands were counted (31 December 2026). Do not change `numbers.py` or `pages.py` without asking the owner.
+
 Gold programs often drop a minus sign or a `%` that the page has. That is their choice, not a parsing error.
 
 Units such as "in millions" are usually in the header or nearby text. If the unit is unknown, record it as unknown. Never guess.

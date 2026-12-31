@@ -1,5 +1,6 @@
 """Gold operands from train and dev, against the parsed pages (AC-4)."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,9 @@ from app.normalization.pages import Page
 
 pytestmark = pytest.mark.dataset
 
-REPORT = Path(__file__).resolve().parents[3] / "docs" / "operand-exceptions.md"
+ROOT = Path(__file__).resolve().parents[3]
+REPORT = ROOT / "docs" / "operand-exceptions.md"
+TEST_TOTALS = ROOT / "evaluation" / "test_operand_totals.json"
 
 
 @pytest.fixture(scope="module")
@@ -41,6 +44,8 @@ def test_at_least_95_percent_match_exactly(results: dict[str, list[Operand]], sp
 
 
 def test_stored_report_is_up_to_date(results: dict[str, list[Operand]]) -> None:
-    assert REPORT.read_text(encoding="utf-8") == to_markdown(results), (
+    test = json.loads(TEST_TOTALS.read_text(encoding="utf-8")) if TEST_TOTALS.exists() else None
+
+    assert REPORT.read_text(encoding="utf-8") == to_markdown(results, test), (
         "Rebuild it with: uv run python scripts/dataset.py"
     )

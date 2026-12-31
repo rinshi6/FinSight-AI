@@ -40,7 +40,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `notebooks/finqa_eda.ipynb`, `pyproject.toml`, `uv.lock`, `scripts/profile_finqa.py`, `docs/dataset-analysis.md`, `.claude/skills/finqa-dataset/SKILL.md`
   - Test written first: none; the proof is running the notebook from top to bottom
   - Done when: the notebook runs without errors, and the profile script reproduces every new fact in the spec
-- [ ] **T10: Final totals for test** (rest of AC-4)
+- [x] **T10: Final totals for test** (rest of AC-4)
   - Files: `scripts/dataset.py`, `docs/operand-exceptions.md`
   - Test written first: without `--final-test-totals`, the report never opens the test labels
   - Done when: the totals have been run once and recorded. The parsing rules are frozen from then on, whatever the result
