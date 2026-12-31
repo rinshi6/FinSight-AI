@@ -29,7 +29,7 @@ from app.llm.prompts import Prompt
 OPENAI_URL = "https://api.openai.com/v1"
 MAX_ATTEMPTS = 3
 LONGEST_PAUSE = 30.0  # seconds
-BYTES_PER_TOKEN = 3  # an assumption for estimates only. The budget counts every byte
+BYTES_PER_TOKEN = 4  # for estimates; 4.4 measured on 100 pages. The budget counts every byte
 # These arrive as 429 like a rate limit, but waiting does not help.
 NO_MONEY = {
     "insufficient_quota",

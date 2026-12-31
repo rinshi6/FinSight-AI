@@ -48,7 +48,7 @@ CACHE = ROOT / "data" / "cache"
 SAMPLE = ROOT / "evaluation" / "dev_sample_100.json"
 RESULTS = ROOT / "evaluation" / "results"
 ALL = 883
-OUTPUT_TOKENS = 500  # for the estimate, reasoning included
+OUTPUT_TOKENS = 150  # for the estimate, reasoning included; 106 measured on 100 questions
 FLEX_TIMEOUT = 600  # seconds, because cheap requests can wait in a queue
 CAVEAT = (
     "FinQA has been public since 2021, so the model may have seen these questions. "

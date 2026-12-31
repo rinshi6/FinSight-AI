@@ -1,0 +1,90 @@
+{
+  "run_id": "b8abe0dc-0a2e-4fd0-92f6-6004a69b84cc",
+  "git_commit": "d6d907490ac85757ad167ca57b757aec1fbc35f1",
+  "dataset_checksum": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "config": {
+    "experiment": "1, baseline: the model answers directly from the gold page",
+    "split": "dev",
+    "questions": 10,
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "service_tier": "default",
+    "max_output_tokens": 4000,
+    "prompt_version": "baseline_answer.v1",
+    "usd_per_million_tokens": {
+      "input": "0.10",
+      "cached": "0.01",
+      "cache_write": "0.125",
+      "output": "0.50"
+    },
+    "tolerance": "0.005",
+    "finqa_commit": "0f16e2867befa6840783e58be38c9efb9229d742"
+  },
+  "answer_match": {
+    "correct": 8,
+    "questions": 10,
+    "share": 0.8,
+    "interval_95": [
+      0.4902,
+      0.9433
+    ]
+  },
+  "categories": {
+    "correct": 8,
+    "wrong scale": 0,
+    "wrong sign": 0,
+    "wrong": 2,
+    "no answer": 0
+  },
+  "by_steps": {
+    "1": {
+      "correct": 4,
+      "questions": 5
+    },
+    "2": {
+      "correct": 2,
+      "questions": 3
+    },
+    "3 or more": {
+      "correct": 2,
+      "questions": 2
+    }
+  },
+  "by_evidence": {
+    "both": {
+      "correct": 1,
+      "questions": 3
+    },
+    "table": {
+      "correct": 4,
+      "questions": 4
+    },
+    "text": {
+      "correct": 3,
+      "questions": 3
+    }
+  },
+  "calls": {
+    "not_made": 0,
+    "reported_models": [
+      "gpt-6-luna"
+    ],
+    "from_cache": 0,
+    "repeated_attempts": 0,
+    "outcomes": {
+      "ok": 10
+    },
+    "input_tokens": 14582,
+    "cached_tokens": 0,
+    "output_tokens": 1124,
+    "reasoning_tokens": 748,
+    "cost_usd": "0.0020202",
+    "cost_without_cache_usd": "0.0020202",
+    "latency_ms": {
+      "median": 4232,
+      "p95": 5893,
+      "longest": 5893
+    }
+  },
+  "caveat": "FinQA has been public since 2021, so the model may have seen these questions. Answer match is our own metric and not one of FinQA's official scores."
+}

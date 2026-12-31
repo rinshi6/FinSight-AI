@@ -1,0 +1,10 @@
+{"key": "dev:AAL/2015/page_118.pdf-1", "prediction": "0.06209745", "category": "correct", "sources": ["table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:ADBE/2018/page_86.pdf-2", "prediction": "0.02488257108776267", "category": "wrong", "sources": ["text_16", "text_17", "table_0", "table_5"], "outcome": "ok"}
+{"key": "dev:APD/2013/page_36.pdf-1", "prediction": "6.887786259541985", "category": "correct", "sources": ["table_0", "table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:C/2008/page_211.pdf-3", "prediction": "-0.375326671791", "category": "correct", "sources": ["[table_0]", "[table_1]"], "outcome": "ok"}
+{"key": "dev:ETR/2002/page_86.pdf-4", "prediction": "916.0", "category": "correct", "sources": ["text_10"], "outcome": "ok"}
+{"key": "dev:GPN/2017/page_77.pdf-4", "prediction": "0.0", "category": "wrong", "sources": ["text_2"], "outcome": "ok"}
+{"key": "dev:INTC/2013/page_33.pdf-2", "prediction": "0.004553387", "category": "correct", "sources": ["text_24", "table_1"], "outcome": "ok"}
+{"key": "dev:LMT/2013/page_74.pdf-2", "prediction": "0.360294117647", "category": "correct", "sources": ["text_15"], "outcome": "ok"}
+{"key": "dev:PKG/2009/page_65.pdf-4", "prediction": "0.56198511624", "category": "correct", "sources": ["table_6", "table_7"], "outcome": "ok"}
+{"key": "dev:UNP/2008/page_79.pdf-1", "prediction": "-0.084926", "category": "correct", "sources": ["text_16"], "outcome": "ok"}

@@ -1,0 +1,90 @@
+{
+  "run_id": "537bdac6-b4a7-422c-8d78-91fc507f3235",
+  "git_commit": "d6d907490ac85757ad167ca57b757aec1fbc35f1 with uncommitted changes",
+  "dataset_checksum": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "config": {
+    "experiment": "1, baseline: the model answers directly from the gold page",
+    "split": "dev",
+    "questions": 100,
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "service_tier": "default",
+    "max_output_tokens": 4000,
+    "prompt_version": "baseline_answer.v1",
+    "usd_per_million_tokens": {
+      "input": "0.10",
+      "cached": "0.01",
+      "cache_write": "0.125",
+      "output": "0.50"
+    },
+    "tolerance": "0.005",
+    "finqa_commit": "0f16e2867befa6840783e58be38c9efb9229d742"
+  },
+  "answer_match": {
+    "correct": 67,
+    "questions": 100,
+    "share": 0.67,
+    "interval_95": [
+      0.5731,
+      0.7544
+    ]
+  },
+  "categories": {
+    "correct": 67,
+    "wrong scale": 3,
+    "wrong sign": 1,
+    "wrong": 20,
+    "no answer": 9
+  },
+  "by_steps": {
+    "1": {
+      "correct": 43,
+      "questions": 60
+    },
+    "2": {
+      "correct": 21,
+      "questions": 32
+    },
+    "3 or more": {
+      "correct": 3,
+      "questions": 8
+    }
+  },
+  "by_evidence": {
+    "both": {
+      "correct": 7,
+      "questions": 16
+    },
+    "table": {
+      "correct": 45,
+      "questions": 61
+    },
+    "text": {
+      "correct": 15,
+      "questions": 23
+    }
+  },
+  "calls": {
+    "not_made": 0,
+    "reported_models": [
+      "gpt-6-luna"
+    ],
+    "from_cache": 10,
+    "repeated_attempts": 0,
+    "outcomes": {
+      "ok": 100
+    },
+    "input_tokens": 150157,
+    "cached_tokens": 0,
+    "output_tokens": 10610,
+    "reasoning_tokens": 6914,
+    "cost_usd": "0.0183005",
+    "cost_without_cache_usd": "0.0203207",
+    "latency_ms": {
+      "median": 1300,
+      "p95": 4232,
+      "longest": 5893
+    }
+  },
+  "caveat": "FinQA has been public since 2021, so the model may have seen these questions. Answer match is our own metric and not one of FinQA's official scores."
+}

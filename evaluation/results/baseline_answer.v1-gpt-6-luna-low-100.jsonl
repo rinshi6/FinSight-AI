@@ -1,0 +1,100 @@
+{"key": "dev:AAL/2015/page_118.pdf-1", "prediction": "0.06209745", "category": "correct", "sources": ["table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:AAP/2012/page_12.pdf-1", "prediction": "0.03352601156069364", "category": "correct", "sources": ["table_1", "table_4"], "outcome": "ok"}
+{"key": "dev:AAPL/2005/page_83.pdf-1", "prediction": "0.266666666667", "category": "correct", "sources": ["table_8"], "outcome": "ok"}
+{"key": "dev:AAPL/2008/page_78.pdf-2", "prediction": "5.0", "category": "correct", "sources": ["table_0", "table_3"], "outcome": "ok"}
+{"key": "dev:AAPL/2014/page_38.pdf-4", "prediction": "1145.0", "category": "correct", "sources": ["table_0", "table_2"], "outcome": "ok"}
+{"key": "dev:ABMD/2006/page_75.pdf-2", "prediction": "0.0459588", "category": "correct", "sources": ["text_20", "text_21"], "outcome": "ok"}
+{"key": "dev:ABMD/2007/page_52.pdf-1", "prediction": "61.9", "category": "wrong", "sources": ["[text_3]", "[text_4]"], "outcome": "ok"}
+{"key": "dev:ABMD/2007/page_52.pdf-4", "prediction": "0.455713", "category": "correct", "sources": ["text_0", "table_2", "table_3"], "outcome": "ok"}
+{"key": "dev:ABMD/2009/page_88.pdf-1", "prediction": "16750000.0", "category": "correct", "sources": ["text_28"], "outcome": "ok"}
+{"key": "dev:ABMD/2009/page_88.pdf-3", "prediction": "16750000.0", "category": "correct", "sources": ["text_28"], "outcome": "ok"}
+{"key": "dev:ADBE/2018/page_86.pdf-2", "prediction": "0.02488257108776267", "category": "wrong", "sources": ["text_16", "text_17", "table_0", "table_5"], "outcome": "ok"}
+{"key": "dev:AES/2003/page_52.pdf-2", "prediction": "295.0", "category": "wrong", "sources": ["table_7", "table_10"], "outcome": "ok"}
+{"key": "dev:AES/2017/page_157.pdf-3", "prediction": "7301.0", "category": "wrong scale", "sources": ["table_1", "table_8"], "outcome": "ok"}
+{"key": "dev:AMAT/2014/page_35.pdf-1", "prediction": "0.213333333333", "category": "correct", "sources": ["text_79"], "outcome": "ok"}
+{"key": "dev:AMT/2004/page_81.pdf-1", "prediction": "-0.01878453", "category": "wrong", "sources": ["[text_12]"], "outcome": "ok"}
+{"key": "dev:AMT/2008/page_32.pdf-4", "prediction": "-0.2261802575", "category": "wrong", "sources": ["table_4", "text_2"], "outcome": "ok"}
+{"key": "dev:AON/2009/page_46.pdf-1", "prediction": "6140.0", "category": "correct", "sources": ["table_0", "table_1"], "outcome": "ok"}
+{"key": "dev:AON/2009/page_46.pdf-3", "prediction": "0.017428", "category": "correct", "sources": ["table_0", "table_1"], "outcome": "ok"}
+{"key": "dev:AON/2014/page_47.pdf-4", "prediction": "12182.857142857143", "category": "correct", "sources": ["table_1", "text_5"], "outcome": "ok"}
+{"key": "dev:AOS/2004/page_11.pdf-1", "prediction": "0.527719", "category": "correct", "sources": ["table_1", "table_5"], "outcome": "ok"}
+{"key": "dev:APD/2013/page_36.pdf-1", "prediction": "6.887786259541985", "category": "correct", "sources": ["table_0", "table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:APD/2014/page_44.pdf-1", "prediction": "202.9", "category": "correct", "sources": ["table_4", "table_7"], "outcome": "ok"}
+{"key": "dev:APD/2014/page_44.pdf-2", "prediction": "218.5", "category": "wrong", "sources": ["table_4", "table_7"], "outcome": "ok"}
+{"key": "dev:BDX/2018/page_82.pdf-3", "prediction": "74.3333333333", "category": "correct", "sources": ["table_0", "table_2"], "outcome": "ok"}
+{"key": "dev:BLK/2013/page_125.pdf-4", "prediction": "-0.13636363636363637", "category": "correct", "sources": ["text_7"], "outcome": "ok"}
+{"key": "dev:BLK/2016/page_119.pdf-2", "prediction": "0.0107324516785351", "category": "wrong", "sources": ["table_1", "table_6", "table_7", "text_20"], "outcome": "ok"}
+{"key": "dev:BLK/2017/page_122.pdf-2", "prediction": "0.7162284678", "category": "correct", "sources": ["table_6", "table_7"], "outcome": "ok"}
+{"key": "dev:BLL/2007/page_35.pdf-3", "prediction": null, "category": "no answer", "sources": ["table_2", "table_3"], "outcome": "ok"}
+{"key": "dev:BLL/2010/page_28.pdf-3", "prediction": "0.7893", "category": "wrong", "sources": ["text_1", "table_1"], "outcome": "ok"}
+{"key": "dev:C/2008/page_102.pdf-3", "prediction": "-11.0", "category": "correct", "sources": ["table_1", "[table_0]"], "outcome": "ok"}
+{"key": "dev:C/2008/page_211.pdf-3", "prediction": "-0.375326671791", "category": "correct", "sources": ["[table_0]", "[table_1]"], "outcome": "ok"}
+{"key": "dev:CAT/2017/page_85.pdf-1", "prediction": "192.0", "category": "wrong", "sources": ["text_10"], "outcome": "ok"}
+{"key": "dev:CB/2010/page_200.pdf-4", "prediction": "5.196434", "category": "wrong", "sources": ["text_20", "text_21", "table_0", "table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:CDNS/2006/page_30.pdf-4", "prediction": "0.5507", "category": "wrong sign", "sources": ["table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:CDNS/2012/page_30.pdf-2", "prediction": "-0.3186", "category": "wrong scale", "sources": ["table_0", "table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:CME/2017/page_97.pdf-2", "prediction": "0.339235", "category": "correct", "sources": ["table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:DRE/2009/page_72.pdf-2", "prediction": "0.4898", "category": "correct", "sources": ["text_1"], "outcome": "ok"}
+{"key": "dev:ETFC/2011/page_82.pdf-2", "prediction": "0.905387", "category": "correct", "sources": ["table_1", "table_4"], "outcome": "ok"}
+{"key": "dev:ETFC/2014/page_26.pdf-1", "prediction": "0.3781", "category": "correct", "sources": ["text_0", "table_0", "table_1"], "outcome": "ok"}
+{"key": "dev:ETFC/2014/page_26.pdf-3", "prediction": "1.4885866", "category": "correct", "sources": ["table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:ETR/2002/page_86.pdf-4", "prediction": "916.0", "category": "correct", "sources": ["text_10"], "outcome": "ok"}
+{"key": "dev:ETR/2008/page_377.pdf-1", "prediction": "0.096704696", "category": "correct", "sources": ["text_5", "table_1", "table_8"], "outcome": "ok"}
+{"key": "dev:ETR/2011/page_324.pdf-1", "prediction": null, "category": "no answer", "sources": ["[text_5]", "[text_6]"], "outcome": "ok"}
+{"key": "dev:ETR/2016/page_418.pdf-1", "prediction": "33.7", "category": "correct", "sources": ["table_2", "table_3", "table_4"], "outcome": "ok"}
+{"key": "dev:EW/2016/page_94.pdf-1", "prediction": null, "category": "no answer", "sources": ["text_6", "text_12"], "outcome": "ok"}
+{"key": "dev:EW/2016/page_94.pdf-3", "prediction": "0.709873", "category": "correct", "sources": ["table_0", "table_5"], "outcome": "ok"}
+{"key": "dev:EW/2016/page_94.pdf-4", "prediction": "1.638298", "category": "correct", "sources": ["table_0", "table_5"], "outcome": "ok"}
+{"key": "dev:FIS/2007/page_91.pdf-1", "prediction": "11918.0", "category": "correct", "sources": ["table_1", "table_4"], "outcome": "ok"}
+{"key": "dev:GIS/2019/page_37.pdf-3", "prediction": "-0.032", "category": "wrong", "sources": ["text_19"], "outcome": "ok"}
+{"key": "dev:GPN/2017/page_77.pdf-1", "prediction": "0.737298", "category": "correct", "sources": ["table_0", "table_7"], "outcome": "ok"}
+{"key": "dev:GPN/2017/page_77.pdf-4", "prediction": "0.0", "category": "wrong", "sources": ["text_2"], "outcome": "ok"}
+{"key": "dev:GS/2012/page_165.pdf-2", "prediction": "0.2361783", "category": "correct", "sources": ["table_0", "table_2", "table_6"], "outcome": "ok"}
+{"key": "dev:GS/2014/page_136.pdf-1", "prediction": "6999.0", "category": "correct", "sources": ["table_0", "table_2"], "outcome": "ok"}
+{"key": "dev:HIG/2008/page_318.pdf-2", "prediction": "0.436378", "category": "correct", "sources": ["table_3", "table_4"], "outcome": "ok"}
+{"key": "dev:HII/2017/page_124.pdf-2", "prediction": "4087587.0", "category": "wrong", "sources": ["table_0", "table_1"], "outcome": "ok"}
+{"key": "dev:HOLX/2007/page_129.pdf-2", "prediction": "0.756271", "category": "correct", "sources": ["table_6", "table_7"], "outcome": "ok"}
+{"key": "dev:HUM/2017/page_133.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok"}
+{"key": "dev:HWM/2016/page_40.pdf-1", "prediction": "30.0", "category": "correct", "sources": ["table_0", "table_3"], "outcome": "ok"}
+{"key": "dev:ILMN/2007/page_78.pdf-1", "prediction": "0.04739", "category": "correct", "sources": ["table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:INTC/2013/page_33.pdf-1", "prediction": "-0.011867", "category": "correct", "sources": ["table_0", "table_1"], "outcome": "ok"}
+{"key": "dev:INTC/2013/page_33.pdf-2", "prediction": "0.004553387", "category": "correct", "sources": ["text_24", "table_1"], "outcome": "ok"}
+{"key": "dev:IP/2007/page_75.pdf-2", "prediction": "0.0651077", "category": "correct", "sources": ["table_1", "table_3"], "outcome": "ok"}
+{"key": "dev:IP/2009/page_37.pdf-4", "prediction": "3090.0", "category": "correct", "sources": ["table_1"], "outcome": "ok"}
+{"key": "dev:IPG/2008/page_93.pdf-4", "prediction": "582.8", "category": "correct", "sources": ["text_1"], "outcome": "ok"}
+{"key": "dev:JPM/2007/page_147.pdf-2", "prediction": "19636.0", "category": "wrong", "sources": ["table_1"], "outcome": "ok"}
+{"key": "dev:JPM/2008/page_85.pdf-2", "prediction": null, "category": "no answer", "sources": ["text_24", "table_0", "table_2", "table_4"], "outcome": "ok"}
+{"key": "dev:JPM/2018/page_110.pdf-2", "prediction": "28434.0", "category": "correct", "sources": ["table_0", "table_5"], "outcome": "ok"}
+{"key": "dev:LLY/2018/page_63.pdf-2", "prediction": "0.03621112929623568", "category": "correct", "sources": ["table_0", "table_3"], "outcome": "ok"}
+{"key": "dev:LMT/2005/page_40.pdf-3", "prediction": "0.918163672655", "category": "wrong", "sources": ["table_4", "text_6"], "outcome": "ok"}
+{"key": "dev:LMT/2006/page_90.pdf-2", "prediction": "0.018867924528301887", "category": "correct", "sources": ["text_8"], "outcome": "ok"}
+{"key": "dev:LMT/2013/page_74.pdf-2", "prediction": "0.360294117647", "category": "correct", "sources": ["text_15"], "outcome": "ok"}
+{"key": "dev:LMT/2013/page_74.pdf-4", "prediction": "-1.9", "category": "correct", "sources": ["table_0", "table_3"], "outcome": "ok"}
+{"key": "dev:LMT/2016/page_48.pdf-3", "prediction": "0.111", "category": "correct", "sources": ["table_0", "table_3"], "outcome": "ok"}
+{"key": "dev:MAS/2018/page_60.pdf-1", "prediction": "271.0", "category": "wrong", "sources": ["table_1", "table_2", "table_3"], "outcome": "ok"}
+{"key": "dev:MRO/2007/page_134.pdf-2", "prediction": "30.0", "category": "wrong", "sources": ["text_27"], "outcome": "ok"}
+{"key": "dev:MRO/2011/page_73.pdf-2", "prediction": null, "category": "no answer", "sources": ["[table_0]", "[table_1]", "[table_2]"], "outcome": "ok"}
+{"key": "dev:MRO/2015/page_18.pdf-2", "prediction": "0.125736738703", "category": "correct", "sources": ["table_0", "table_1", "table_6"], "outcome": "ok"}
+{"key": "dev:MRO/2017/page_111.pdf-1", "prediction": "172.0", "category": "correct", "sources": ["text_14", "text_15"], "outcome": "ok"}
+{"key": "dev:NKE/2016/page_37.pdf-1", "prediction": null, "category": "no answer", "sources": ["text_27"], "outcome": "ok"}
+{"key": "dev:NKE/2016/page_37.pdf-2", "prediction": "0.8916269", "category": "correct", "sources": ["table_0", "table_3"], "outcome": "ok"}
+{"key": "dev:PKG/2009/page_65.pdf-4", "prediction": "0.56198511624", "category": "correct", "sources": ["table_6", "table_7"], "outcome": "ok"}
+{"key": "dev:PM/2014/page_67.pdf-1", "prediction": "2000.0", "category": "correct", "sources": ["table_6", "table_7", "table_8"], "outcome": "ok"}
+{"key": "dev:PM/2015/page_85.pdf-3", "prediction": "0.855", "category": "correct", "sources": ["[text_56]", "[text_60]"], "outcome": "ok"}
+{"key": "dev:PPG/2011/page_70.pdf-1", "prediction": "20.0", "category": "wrong", "sources": ["text_29"], "outcome": "ok"}
+{"key": "dev:RE/2015/page_33.pdf-3", "prediction": "15.4698", "category": "correct", "sources": ["text_4"], "outcome": "ok"}
+{"key": "dev:RE/2015/page_33.pdf-4", "prediction": "-0.03193548387096774", "category": "correct", "sources": ["table_0", "table_4", "table_5"], "outcome": "ok"}
+{"key": "dev:RSG/2017/page_138.pdf-1", "prediction": "2.3333333333333335", "category": "correct", "sources": ["table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:SNA/2012/page_33.pdf-1", "prediction": null, "category": "no answer", "sources": ["text_0", "table_0", "table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:STZ/2006/page_68.pdf-4", "prediction": "0.61534884028329", "category": "wrong", "sources": ["[table_4]", "[text_11]"], "outcome": "ok"}
+{"key": "dev:TROW/2010/page_22.pdf-1", "prediction": "-0.642857142857", "category": "wrong", "sources": ["table_0", "table_2"], "outcome": "ok"}
+{"key": "dev:UNP/2008/page_79.pdf-1", "prediction": "-0.084926", "category": "correct", "sources": ["text_16"], "outcome": "ok"}
+{"key": "dev:UNP/2011/page_21.pdf-4", "prediction": "0.4564445", "category": "correct", "sources": ["table_3", "table_4"], "outcome": "ok"}
+{"key": "dev:UNP/2011/page_76.pdf-2", "prediction": null, "category": "no answer", "sources": ["table_4", "table_6"], "outcome": "ok"}
+{"key": "dev:UNP/2014/page_75.pdf-1", "prediction": "0.07031756318859365", "category": "correct", "sources": ["table_0", "table_9"], "outcome": "ok"}
+{"key": "dev:UNP/2014/page_75.pdf-2", "prediction": "0.043478260869565215", "category": "correct", "sources": ["text_19"], "outcome": "ok"}
+{"key": "dev:UPS/2006/page_32.pdf-3", "prediction": "0.139", "category": "wrong scale", "sources": ["table_0", "table_1", "table_2"], "outcome": "ok"}
+{"key": "dev:V/2008/page_17.pdf-2", "prediction": "91.6666666667", "category": "correct", "sources": ["table_5"], "outcome": "ok"}
+{"key": "dev:VNO/2012/page_84.pdf-2", "prediction": "9.0", "category": "correct", "sources": ["table_0", "table_2"], "outcome": "ok"}
+{"key": "dev:VTR/2007/page_47.pdf-3", "prediction": "643325.91", "category": "correct", "sources": ["table_3"], "outcome": "ok"}
+{"key": "dev:ZBH/2003/page_58.pdf-1", "prediction": "1.048525", "category": "correct", "sources": ["table_4"], "outcome": "ok"}
