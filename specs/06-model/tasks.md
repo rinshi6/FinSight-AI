@@ -6,11 +6,11 @@
   - Files: `llm/prices.py`, `llm/gateway.py`, `llm/prompts.py`, `core/settings.py`, `.env.example`, `tests/conftest.py`
   - Test written first: `test_gateway.py`, `test_network_guard.py`
   - Done when: each outcome is recorded with its price, and a call over budget is never made
-- [ ] **T2: Official evaluator and our metrics** (AC-3)
+- [x] **T2: Official evaluator and our metrics** (AC-3)
   - Files: `evaluation/official.py`, `evaluation/metrics.py`, `ingestion/download.py`
   - Test written first: `test_official.py`, `test_metrics.py`
   - Done when: script and wrapper both give 0.7000 and 0.6876
-- [ ] **T3: Evidence, prompts and the answer** (AC-8, AC-10)
+- [x] **T3: Evidence, prompts and the answer** (AC-8, AC-10)
   - Files: `workflow/evidence_text.py`, `workflow/answer.py`, `prompts/`, `calculation/engine.py`
   - Test written first: `test_evidence_text.py`, `test_answer.py`
   - Done when: a planned reply becomes a cited answer or an abstention with a reason

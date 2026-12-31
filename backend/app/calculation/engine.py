@@ -102,6 +102,22 @@ def calculate(
     return _finish(program, run, style)
 
 
+def look_up(operand: Operand | None, evidence: Iterable[EvidenceUnit]) -> Calculation:
+    """One cited number as a result, for questions that need no calculation."""
+    if operand is None or operand.kind != "source":
+        raise CalculationError(ErrorCode.INVALID_ARGUMENTS, "The answer needs one cited number")
+    units = {unit.id: unit for unit in evidence}
+    run = _Run(units, {cell.id: cell for unit in units.values() for cell in unit.cells})
+    program = Program(steps=[], result_kind="number")
+    if problem := _check_operand(operand, "add", 1, program, run):
+        raise CalculationError(*problem)
+    found = _fetch(operand, run)
+    run.results.append(found)
+    run.formulas.append(_as_printed(found))
+    kind: ResultKind = "ratio" if found.is_percent else "number"
+    return _finish(program.model_copy(update={"result_kind": kind}), run, None)
+
+
 def _check_structure(program: Program, run: _Run) -> None:
     """Everything that can be said before calculating. Nothing runs if any step is wrong."""
     if not program.steps:
@@ -332,7 +348,10 @@ def _finish(program: Program, run: _Run, style: display.Style | None) -> Calcula
         currency=last.currency,
         unit_multiplier=last.scale,
         formula=run.formulas[-1],
-        steps=tuple(_step_result(s.op, r) for s, r in zip(program.steps, run.results, strict=True)),
+        # A looked-up number is a result without a step.
+        steps=tuple(
+            _step_result(s.op, r) for s, r in zip(program.steps, run.results, strict=False)
+        ),
         citations=tuple(run.citations.values()),
         limitations=tuple(limitations),
         display=display.as_text(
