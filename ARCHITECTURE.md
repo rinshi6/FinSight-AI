@@ -87,7 +87,7 @@ classDiagram
     class Answer {
         value: Decimal or bool or null
         display: str
-        status: verified, abstained or rejected
+        status: answered or abstained; verified from Phase 10
         citations: list of str
         limitations: list of str
     }
@@ -292,15 +292,15 @@ erDiagram
 | `table_cell` | id, evidence_unit_id, position, row_label, column_label, raw, value, is_percent, currency, unit_multiplier, unit_source, no_value_reason | unique (evidence_unit_id, position) |
 | `embedding` | evidence_unit_id, model, dimensions, vector | unique (evidence_unit_id, model); HNSW on vector |
 | `run` | id, config, git_commit, dataset_checksum, started_at | (started_at) |
-| `query` | id, run_id, question, scope, status, latency_ms, cost_usd | (run_id, status) |
-| `llm_call` | id, query_id, node, model, prompt_version_id, token counts, cost_usd, latency_ms | (query_id), (model) |
-| `answer` | id, query_id, value, display, status, limitations | unique (query_id) |
-| `calculation_step` | answer_id, position, op, args, result | (answer_id, position) |
+| `query` | id, run_id, question, document_id, status, answer, latency_ms, cost_usd, created_at | (run_id, status) |
+| `llm_call` | id, query_id, model, prompt_version, outcome, attempts, from_cache, token counts, cost_usd, latency_ms, error, response, created_at | (query_id) |
+| `answer` (Phase 10; until then JSON in `query`) | id, query_id, value, display, status, limitations | unique (query_id) |
+| `calculation_step` (Phase 10) | answer_id, position, op, args, result | (answer_id, position) |
 | `eval.question` | key, split, document_id, question | separate schema |
 | `eval.label` | question_key, program, exe_ans, gold_inds, answer; no test labels before the final run | separate schema |
-| `eval.result` | query_id, question_id, metrics, failure_category | (failure_category) |
+| `eval.result` | query_id, question_key, prediction, category | (category) |
 
-Each table is created in the phase that first fills it. The application connects with a role that has no rights on the `eval` schema. An accidental join to the labels fails with a permission error.
+Each table is created in the phase that first fills it. The application connects with a role that reads documents, adds rows to `query` and `llm_call`, and has no rights on the `eval` schema. An accidental join to the labels fails with a permission error.
 
 **Later tables:** company, page and section (Phase 11); user, organisation, project, conversation, message, report, feedback and audit log (Phase 12). They are left out now because unused tables still have to be migrated and maintained.
 
@@ -347,15 +347,18 @@ All routes sit under `/api/v1`. Errors have the form `{"error": {"code", "messag
 ```
 
 ```json
-{"answer": "30%", "value": "0.30", "result_kind": "ratio", "status": "verified",
- "calculation": {"formula": "(650 - 500) / 500", "steps": ["150", "0.30"]},
- "citations": [
-   {"source_id": "EXMP/2023/page_10.pdf#table_1_c1", "label": "Revenue, 2023", "raw": "$ 650", "unit": "million"},
-   {"source_id": "EXMP/2023/page_10.pdf#table_1_c2", "label": "Revenue, 2022", "raw": "$ 500", "unit": "million"}],
- "limitations": [], "request_id": "...", "cost_usd": 0.0009}
+{"query_id": "...", "status": "answered", "answer": "30%", "reason": null,
+ "calculation": {
+   "value": "0.3", "result_kind": "ratio", "display": "30%", "formula": "(650 - 500) / 500",
+   "steps": [{"op": "subtract", "value": "150", "unit_multiplier": "1000000"}, "..."],
+   "citations": [
+     {"source_id": "EXMP/2023/page_10.pdf#table_1_c1", "label": "revenue, 2023", "raw": "$ 650"},
+     {"source_id": "EXMP/2023/page_10.pdf#table_1_c2", "label": "revenue, 2022", "raw": "$ 500"}]},
+ "limitations": ["Whether these are the right numbers for the question has not been verified."],
+ "cost_usd": "0.0004"}
 ```
 
-Decimals travel as strings so that no client rounds them silently. The numbers above are illustrative.
+Decimals travel as strings so that no client rounds them silently. The numbers above are illustrative, and some fields are left out. An abstention has a `reason` instead of a calculation. Until search arrives in Phase 7, `document_ids` holds exactly one ID.
 
 ## 8. Security
 

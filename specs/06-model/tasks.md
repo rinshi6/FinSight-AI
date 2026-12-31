@@ -14,7 +14,7 @@
   - Files: `workflow/evidence_text.py`, `workflow/answer.py`, `prompts/`, `calculation/engine.py`
   - Test written first: `test_evidence_text.py`, `test_answer.py`
   - Done when: a planned reply becomes a cited answer or an abstention with a reason
-- [ ] **T4: Records and the endpoint** (AC-4, AC-8)
+- [x] **T4: Records and the endpoint** (AC-4, AC-8)
   - Files: migration `0002`, `workflow/tables.py`, `workflow/store.py`, `api/chat.py`
   - Test written first: `test_chat_api.py`, `test_permissions.py`
   - Done when: a question through the API leaves its calls and cost in the database

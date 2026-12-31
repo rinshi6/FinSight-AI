@@ -3,10 +3,11 @@
 from alembic import context
 from app.documents.tables import metadata as documents
 from app.evaluation.tables import metadata as evaluation
+from app.workflow.tables import metadata as workflow
 
 context.configure(
     connection=context.config.attributes["connection"],
-    target_metadata=[documents, evaluation],
+    target_metadata=[documents, workflow, evaluation],
     include_schemas=True,  # compare the eval schema too, not only public
 )
 with context.begin_transaction():

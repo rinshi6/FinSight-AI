@@ -1,4 +1,4 @@
-"""The API's login reads documents and nothing else. It cannot reach the labels (AC-2, AC-8)."""
+"""The API's login reads documents, adds records, and cannot reach the labels."""
 
 import pytest
 from app.core.database import APP_LOGIN
@@ -10,7 +10,9 @@ pytestmark = pytest.mark.integration
 
 PERMISSION_DENIED = "42501"  # PostgreSQL's own code, so a missing table cannot pass as refused
 
-# Every column that the application may see. A new one must be added here on purpose.
+# Every column outside eval. A new one must be added here on purpose.
+READABLE = ("document", "evidence_unit", "table_cell")
+INSERTABLE = ("query", "llm_call")
 PUBLIC_COLUMNS = {
     "document": {"id", "source", "ticker", "fiscal_year", "page"},
     "evidence_unit": {"id", "document_id", "position", "kind", "text"},
@@ -28,12 +30,45 @@ PUBLIC_COLUMNS = {
         "unit_source",
         "no_value_reason",
     },
+    "run": {"id", "config", "git_commit", "dataset_checksum", "started_at"},
+    "query": {
+        "id",
+        "run_id",
+        "question",
+        "document_id",
+        "status",
+        "answer",
+        "latency_ms",
+        "cost_usd",
+        "created_at",
+    },
+    "llm_call": {
+        "id",
+        "query_id",
+        "model",
+        "prompt_version",
+        "outcome",
+        "attempts",
+        "from_cache",
+        "input_tokens",
+        "cached_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "cost_usd",
+        "latency_ms",
+        "error",
+        "response",
+        "created_at",
+    },
 }
+QUERY = "00000000-0000-0000-0000-000000000001"
 
 ROWS = [
     "INSERT INTO document VALUES ('A/2020/page_1.pdf', 'test', 'A', 2020, 1)",
     "INSERT INTO eval.question VALUES ('dev:q', 'dev', 'A/2020/page_1.pdf', 'How much?')",
     "INSERT INTO eval.label VALUES ('dev:q', 'add(1, 2)', '3', '{}', '3')",
+    f"INSERT INTO query VALUES ('{QUERY}', NULL, 'How much?', 'A', 'answered', '{{}}', 1, 0)",  # noqa: S608
+    f"INSERT INTO eval.result VALUES ('{QUERY}', 'dev:q', '3', 'correct')",  # noqa: S608
 ]
 
 
@@ -70,7 +105,7 @@ def test_owner_can_read_every_eval_table_and_the_api_none(
         assert refusal(app_engine, f'SELECT * FROM eval."{table}"') == PERMISSION_DENIED, table  # noqa: S608
 
 
-def test_api_has_exactly_three_rights_on_all_tables(database: Engine) -> None:
+def test_api_has_exactly_these_rights_on_all_tables(database: Engine) -> None:
     query = text(
         "SELECT n.nspname || '.' || c.relname, p.name "
         "FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
@@ -81,7 +116,17 @@ def test_api_has_exactly_three_rights_on_all_tables(database: Engine) -> None:
     with database.connect() as connection:
         rights = {tuple(row) for row in connection.execute(query, {"login": APP_LOGIN})}
 
-    assert rights == {(f"public.{table}", "SELECT") for table in PUBLIC_COLUMNS}
+    assert rights == {(f"public.{table}", "SELECT") for table in READABLE} | {
+        (f"public.{table}", "INSERT") for table in INSERTABLE
+    }
+
+
+def test_api_can_add_a_record_but_not_read_or_change_it(app_engine: Engine) -> None:
+    row = "(gen_random_uuid(), NULL, 'How much?', 'A', 'answered', '{}', 1, 0)"
+    assert refusal(app_engine, f"INSERT INTO query VALUES {row}") is None  # noqa: S608
+
+    for sql in ("SELECT * FROM query", "UPDATE query SET cost_usd = 0", "DELETE FROM llm_call"):
+        assert refusal(app_engine, sql) == PERMISSION_DENIED, sql
 
 
 def test_api_can_read_documents(app_engine: Engine) -> None:
@@ -98,6 +143,7 @@ def test_api_can_read_documents(app_engine: Engine) -> None:
         "TRUNCATE document CASCADE",
         "DROP TABLE document CASCADE",
         "ALTER TABLE document ADD COLUMN extra integer",
+        "INSERT INTO run VALUES (gen_random_uuid(), '{}', 'x', 'x')",
         "CREATE TABLE mine (id integer)",
         "CREATE TABLE eval.mine (id integer)",
         "CREATE TEMPORARY TABLE mine (id integer)",

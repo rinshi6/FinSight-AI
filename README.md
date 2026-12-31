@@ -4,11 +4,11 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. The dataset pipeline, the database, the calculation engine, and an API that reads documents and runs calculations work. It cannot answer questions yet, and there are no accuracy results to report. See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. It answers a question about one page that you name, with its calculation and sources. It does not search for the right page yet, and it does not check whether the model chose the right numbers. See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 
-You need Git, [uv](https://docs.astral.sh/uv/) and Docker. You do not need Python, because uv installs the right version, or an OpenAI key. Nothing here costs money.
+You need Git, [uv](https://docs.astral.sh/uv/) and Docker. You do not need Python, because uv installs the right version. An OpenAI key is only needed for asking questions, and that is the only part that costs money.
 
 Docker can be [Docker Desktop](https://docs.docker.com/desktop/) or [Docker Engine](https://docs.docker.com/engine/install/ubuntu/) inside WSL2. Use one, not both, because they would compete for the same port.
 
@@ -118,6 +118,22 @@ To try a calculation, open `POST /api/v1/calculate` on that page, choose "Try it
 }
 ```
 
+### Ask a question
+
+This needs an [OpenAI API key](https://platform.openai.com/api-keys) and costs a small fraction of a cent for each question. A question that could cost more than `QUESTION_BUDGET_USD`, half a cent, is not asked.
+
+1. Set `OPENAI_API_KEY` in `.env`, then stop the service and start it again.
+2. On <http://127.0.0.1:8000/docs>, open `POST /api/v1/chat`, choose "Try it out" and send:
+
+   ```json
+   {
+     "question": "By what percentage did revenue grow from 2001 to 2002?",
+     "document_ids": ["CNC/2003/page_41.pdf"]
+   }
+   ```
+
+The model only chooses the numbers and the operations. The calculation engine produces the answer, and `citations` shows the cells it used. If the page lacks a number, the status is `abstained`, with a reason. The same question asked twice is answered from `data/cache/` at no cost.
+
 Press Ctrl+C to stop the service. `docker compose down` stops the database and keeps its data.
 
 ### Update an older copy
@@ -155,6 +171,9 @@ Your database and settings are kept. The commands work in PowerShell and WSL2.
 | `password authentication failed for user "finsight_app"` | Run `uv run python scripts/database.py upgrade`. It creates the login, or gives it the password from `.env` |
 | `No usable database at 127.0.0.1:5434` | If it does not mention the password, start the database with step 4 |
 | `FinQA is not in data/raw`, or `pages.jsonl is missing` | Download it with `uv run python scripts/dataset.py` |
+| `model_not_configured` | Set `OPENAI_API_KEY` in `.env` and start the service again |
+| `model_unavailable` | OpenAI did not answer. The log line `model_call` shows the reason, such as `insufficient_quota` for an account without credit |
+| `budget_exceeded` | The page is long, or `LLM_MAX_OUTPUT_TOKENS` is high. Raise `QUESTION_BUDGET_USD` if you accept the price |
 | An empty list of documents | Load them with `uv run python scripts/database.py load` |
 | `The database is not available` | Start the database with step 4. If it is running, run `uv run python scripts/database.py upgrade` |
 | `port is already allocated` or `address already in use` | Another program uses port 5434. Set a free one as `DB_PORT` in `.env` |
