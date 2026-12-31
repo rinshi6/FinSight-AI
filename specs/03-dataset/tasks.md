@@ -32,7 +32,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/evaluation/operand_report.py`, `scripts/dataset.py`, `docs/operand-exceptions.md`, `backend/tests/unit/test_operand_report.py`, `backend/tests/dataset/`
   - Test written first: a sign difference, a dropped `%` and a number not on the page each get the right reason
   - Done when: on train and dev nothing on a page is missed, at least 95% match exactly, and every exception is listed. Test totals are **not** run yet
-- [ ] **T8: Tuning sample** (AC-6)
+- [x] **T8: Tuning sample** (AC-6)
   - Files: `backend/app/evaluation/tuning_sample.py`, `evaluation/dev_sample_100.json`, `backend/tests/dataset/`
   - Test written first: rebuilding the sample gives the stored file
   - Done when: 100 unique dev IDs match dev's mix of steps and evidence sources, and the file holds IDs only

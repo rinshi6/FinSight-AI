@@ -5,6 +5,7 @@
    it may not. Each file has one JSON record per line.
 3. Writes docs/operand-exceptions.md, which checks our numbers against the gold programs of
    train and dev.
+4. Picks the 100 dev questions for tuning, if evaluation/dev_sample_100.json does not exist.
 """
 
 import json
@@ -18,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 from app.evaluation.labels import LABELLED_SPLITS, Label, load_labels
 from app.evaluation.operand_report import compare, to_markdown
+from app.evaluation.tuning_sample import pick_sample
 from app.ingestion.download import COMMIT, FINQA_FILES, DownloadError, fetch
 from app.ingestion.finqa import Question, load_finqa
 from app.normalization.pages import Page, build_page
@@ -25,6 +27,7 @@ from app.normalization.pages import Page, build_page
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 REPORT = ROOT / "docs" / "operand-exceptions.md"
+SAMPLE = ROOT / "evaluation" / "dev_sample_100.json"
 
 
 def download(raw: Path) -> None:
@@ -61,6 +64,15 @@ def report(raw: Path, pages: dict[str, Page]) -> None:
     print(f"Operand report, in {REPORT}")
 
 
+def sample(raw: Path) -> None:
+    # Never replaced, because scores on two different samples cannot be compared.
+    if not SAMPLE.exists():
+        SAMPLE.parent.mkdir(exist_ok=True)
+        keys = pick_sample(load_labels(raw, "dev").values(), 100)
+        SAMPLE.write_text(json.dumps(keys, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"Tuning sample, in {SAMPLE}")
+
+
 def _write(path: Path, records: Iterable[Page | Question | Label]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(f"{path.name}.part")
@@ -90,6 +102,7 @@ def main() -> int:
         print(error, file=sys.stderr)
         return 1
     report(DATA / "raw", build(DATA / "raw", DATA / "processed"))
+    sample(DATA / "raw")
     return 0
 
 
