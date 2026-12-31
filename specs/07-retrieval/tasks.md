@@ -18,7 +18,7 @@
   - Files: `retrieval/keyword.py`, `retrieval/semantic.py`, `retrieval/search.py`, `api/search.py`
   - Test written first: `test_search_api.py`
   - Done when: `/search` ranks evidence with both methods and every filter
-- [ ] **T5: Measurement** (AC-3, AC-9)
+- [x] **T5: Measurement** (AC-3, AC-9)
   - Files: `evaluation/retrieval.py`, `scripts/evaluate_retrieval.py`
   - Test written first: `test_retrieval_metrics.py`
   - Done when: both methods are measured on all 883 dev questions, and the result is stored

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 7, tasks written · **Updated:** 31 December 2026
+**Current phase:** 7 done, 8 next · **Updated:** 31 December 2026
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -10,7 +10,7 @@
 | 4. Database and backend | Done | [verification](specs/04-backend/verification.md) |
 | 5. Calculation engine | Done, owner's review open | [verification](specs/05-calculation/verification.md) |
 | 6. OpenAI integration and baseline | Done, owner's review open | [verification](specs/06-model/verification.md) |
-| 7. Embeddings and vector retrieval | In progress | [spec](specs/07-retrieval/spec.md) |
+| 7. Embeddings and vector retrieval | Done, owner's review of the plan open | [verification](specs/07-retrieval/verification.md) |
 | 8. Hybrid retrieval and reranking | Not started | |
 | 9. LangGraph workflow | Not started | |
 | 10. Verification and citations | Not started | |
@@ -39,5 +39,15 @@ Answer match is our own metric: the value is within 0.5% of FinQA's result. It i
 | Experiment | Data | Answer match | 95% interval | Cost | Stored run |
 | --- | --- | --- | --- | --- | --- |
 | 1. Baseline: `gpt-6-luna` answers directly from the right page | 883 dev questions | 69.7% | 66.5% to 72.6% | $0.10 | [summary](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json) |
+
+### Search
+
+Share of the labelled evidence that is found, within the page of each of the 883 dev questions. These are our own metrics.
+
+| Method | Recall@1 | Recall@3 | Recall@5 | MRR | Stored run |
+| --- | --- | --- | --- | --- | --- |
+| Keyword | 45.2% | 69.5% | 80.4% | 0.741 | [summary](evaluation/results/retrieval/page-text-embedding-3-small.json) |
+| Semantic | 47.2% | 71.8% | 81.1% | 0.765 | the same |
+| Best possible | 71.1% | 98.9% | 99.8% | 1 | |
 
 FinQA has been public since 2021, so the model may have seen these questions.

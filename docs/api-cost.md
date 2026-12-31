@@ -28,7 +28,7 @@ Experiment 1 on all 883 dev questions, with `gpt-6-luna` at low effort ([stored 
 | Output tokens per question, reasoning included | 500 | 111 |
 | Price per 1,000 questions, standard tier | $0.41 | $0.20 |
 
-The model needs far fewer output tokens than assumed, so the plan below is probably too high by about half. It stays as it is until the other experiments are measured. Phases 5 and 6 cost $0.106 together.
+The model needs far fewer output tokens than assumed, so the plan below is probably too high by about half. It stays as it is until the other experiments are measured. Phases 5 and 6 cost $0.106 together. In Phase 7, the index cost $0.048 for 2.41 million tokens, and embedding the 883 dev questions $0.0004.
 
 ## Assumptions
 

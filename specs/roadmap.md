@@ -59,9 +59,9 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] A question that would exceed its budget is stopped, and a test proves it
 
 ### Phase 7: Chunking, embeddings, vector retrieval
-- [ ] Each table row keeps its headers, year, unit and row label
-- [ ] Re-running ingestion makes no embedding calls
-- [ ] Recall@1, @3 and @5 and MRR are reported on dev for keyword and semantic retrieval
+- [x] Each table row keeps its headers, year, unit and row label
+- [x] Re-running ingestion makes no embedding calls
+- [x] Recall@1, @3 and @5 and MRR are reported on dev for keyword and semantic retrieval
 
 ### Phase 8: Hybrid retrieval and reranking
 - [ ] Hybrid and reranked retrieval are compared with both single methods, with confidence intervals

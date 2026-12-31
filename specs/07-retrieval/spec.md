@@ -1,6 +1,6 @@
 # Phase 7: Embeddings and vector retrieval
 
-**Status:** Approved, 31 December 2026 · **Requirements covered:** FR-07 (keyword and meaning), FR-10, FR-11, NFR-01, NFR-04, NFR-10
+**Status:** Done, 31 December 2026 · **Requirements covered:** FR-07 (keyword and meaning), FR-10, FR-11, NFR-01, NFR-04, NFR-10
 
 ## Goal
 
