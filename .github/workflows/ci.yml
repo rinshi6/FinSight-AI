@@ -1,5 +1,6 @@
 # The same checks as scripts/check.py, on a clean machine, plus two that need more:
-# data survives a new container, and no secret is in the pushed commits.
+# data survives a new container, and no secret is in the pushed commits. The tests on the
+# real FinQA files are left out, because CI does not download them.
 name: CI
 
 on: [push]
@@ -33,7 +34,7 @@ jobs:
         run: docker compose up -d --wait
 
       - name: Lint, format, types and tests
-        run: uv run python scripts/check.py
+        run: uv run python scripts/check.py --skip-dataset
 
       - name: Data survives a new container
         run: |

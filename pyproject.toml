@@ -37,7 +37,10 @@ addopts = [
     "--allow-hosts=127.0.0.1,::1",
     "--allow-unix-socket", # asyncio needs these on Linux
 ]
-markers = ["integration: needs the project's PostgreSQL container"]
+markers = [
+    "dataset: needs the FinQA files in data/raw",
+    "integration: needs the project's PostgreSQL container",
+]
 
 [tool.ruff]
 line-length = 100

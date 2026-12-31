@@ -12,7 +12,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/normalization/numbers.py`, `backend/tests/unit/test_numbers.py`
   - Test written first: `23.6% ( 23.6 % )` is one number, `0.236`
   - Done when: every number shape in the spec has a test, and an unreadable cell gives a reason instead of a value
-- [ ] **T3: Questions and allowlist** (AC-2, AC-8, start of AC-3)
+- [x] **T3: Questions and allowlist** (AC-2, AC-8, start of AC-3)
   - Files: `backend/app/ingestion/finqa.py`, `backend/tests/unit/test_finqa.py`, `backend/tests/dataset/`, `pyproject.toml`, `scripts/check.py`, `.github/workflows/ci.yml`, `README.md`
   - Test written first: a made-up field in the source never reaches a record
   - Done when: split sizes, 2,789 pages and all 726 shared IDs are proven on the real files, a repeated key fails, and CI says that it skips the dataset tests

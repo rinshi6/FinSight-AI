@@ -2,8 +2,12 @@
 
 The checks only read the code, so they run side by side. Each one's output is printed
 in full when it finishes. The exit code is 1 if any check fails.
+
+The dataset tests need the files from scripts/dataset.py. CI leaves them out with
+--skip-dataset, because it does not download the dataset.
 """
 
+import argparse
 import subprocess
 import sys
 import time
@@ -12,12 +16,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+DATASET = "dataset tests"
+
 # Two ruff processes sharing one cache collide on Windows, so both run without it.
 CHECKS = {
     "lint": ["ruff", "check", "--no-cache", "."],
     "format": ["ruff", "format", "--check", "--no-cache", "."],
     "types": ["mypy"],
-    "tests": ["pytest", "-q"],
+    "tests": ["pytest", "-q", "-m", "not dataset"],
+    # Without the cache, because two pytest processes would write to the same one.
+    DATASET: ["pytest", "-q", "-m", "dataset", "-p", "no:cacheprovider"],
 }
 
 
@@ -36,15 +44,22 @@ def run(command: list[str]) -> tuple[bool, str, float]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Run every code check at once.")
+    parser.add_argument("--skip-dataset", action="store_true", help="leave out the dataset tests")
+    skip_dataset = parser.parse_args().skip_dataset
+    checks = {name: c for name, c in CHECKS.items() if not (skip_dataset and name == DATASET)}
+
     failed = []
     with ThreadPoolExecutor() as pool:
-        running = {pool.submit(run, command): name for name, command in CHECKS.items()}
+        running = {pool.submit(run, command): name for name, command in checks.items()}
         for done in as_completed(running):
             name = running[done]
             passed, output, seconds = done.result()
             print(f"\n=== {name}: {'passed' if passed else 'FAILED'} ({seconds:.1f}s)\n{output}")
             if not passed:
                 failed.append(name)
+    if skip_dataset:
+        print(f"\n=== {DATASET}: SKIPPED, because of --skip-dataset")
     print(f"\nFailed: {', '.join(failed)}" if failed else "\nAll checks passed.")
     return 1 if failed else 0
 
