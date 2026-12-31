@@ -38,7 +38,9 @@ flowchart LR
 
 **Dash repair.** A body cell that reads only `2013` or `2014` is compared with the original table: by position when the two line up, otherwise by finding the row with the same digits. If that gives no clear answer, the value is unknown.
 
-**Scale.** A phrase such as "in millions" is looked for in the header row, then in the three sentences before the table. It applies to a cell only if there is one scale, no "except", and the cell is not a percentage. The ID of the phrase is stored with it.
+**Scale.** The most specific statement wins: the cell's own ("$ 1.2 billion"), then its row or column title, then the whole table. The whole table takes its scale from the first header cell, or else from the three sentences before the table. The ID of the source is stored with it.
+
+A scale stays unknown when the sources disagree or say "except". Percentages, percent columns and bare numbers that could be a year never take a scale from a title or the table. Shares, rates, ratios, days and "per" values never take the table's. A missing scale can be noticed later, but a wrong one makes a value 1,000 times too large.
 
 ### Tested before writing this plan
 

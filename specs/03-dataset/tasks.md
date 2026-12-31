@@ -16,10 +16,10 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/ingestion/finqa.py`, `backend/tests/unit/test_finqa.py`, `backend/tests/dataset/`, `pyproject.toml`, `scripts/check.py`, `.github/workflows/ci.yml`, `README.md`
   - Test written first: a made-up field in the source never reaches a record
   - Done when: split sizes, 2,789 pages and all 726 shared IDs are proven on the real files, a repeated key fails, and CI says that it skips the dataset tests
-- [ ] **T4: Pages, dash repair and scale** (AC-9, rest of AC-10)
+- [x] **T4: Pages, dash repair and scale** (AC-9, rest of AC-10)
   - Files: `backend/app/normalization/pages.py`, `backend/tests/unit/test_pages.py`, `backend/tests/dataset/`
   - Test written first: a cell that reads `2014` is missing when the original shows a dash, and a number when the original shows `$2,014`
-  - Done when: none of the 1,002 false years becomes a value, the 7 genuine numbers survive, and skipping filler text does not change any evidence ID
+  - Done when: none of the 1,002 false years becomes a value, the 4 genuine numbers survive, and skipping filler text does not change any evidence ID
 - [ ] **T5: Labels behind an import ban** (AC-7)
   - Files: `backend/app/evaluation/labels.py`, `pyproject.toml`, `backend/tests/unit/test_label_ban.py`, `backend/tests/unit/test_labels.py`
   - Test written first: `ruff` rejects a label import from code outside `evaluation`

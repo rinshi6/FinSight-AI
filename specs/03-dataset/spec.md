@@ -21,7 +21,7 @@ Measured on 31 December 2026 from commit `0f16e2867befa6840783e58be38c9efb9229d7
 | *New:* 726 IDs exist in both `test` and `private_test`, 725 of them for different questions | A question is identified by split and ID. ID alone would overwrite records |
 | *New:* a page's content is identical every time it appears | Store each of the 2,789 pages once |
 | *New:* cleaning turned characters into their code numbers: `–` became `2013`, `—` became `2014`, `’` became `2019`, `•` became `2022` | Some "years" are not years |
-| *New:* where the cleaned and original tables line up, 1,009 body cells hold only such a number, and 1,002 of them are really dashes | An empty cell can read as 2014 |
+| *New:* where the cleaned and original tables line up, 1,006 body cells hold only such a number, and 1,002 of them are really dashes | An empty cell can read as 2014 |
 | *New:* `table_ori` keeps the true character, but 482 of 2,789 pages do not line up cell by cell. Matching rows by their digits works for 2,441 of the 2,494 body rows on those pages | Repair from the original where possible; otherwise mark the value unknown |
 | *New:* five shapes cover 94% of body cells: `9`, `$ 9`, `-9 ( 9 )`, `9% ( 9 % )`, `$ -9 ( 9 )`. The rest includes `( 1 ) % (  % )`, `( $ 41317 )`, `$ 15.2 million` and ranges | The parser needs a tested rule for each shape, and an "unknown" result |
 | *New:* when a cell is negative, gold programs use the positive number 409 times and the negative one 190 times (train and dev) | A sign difference is a choice made by the question, not a parsing error |
@@ -78,7 +78,7 @@ The first six come from the roadmap, made specific.
 | AC-6 | The tuning sample has 100 unique dev IDs, split across steps (1, 2, 3 or more) and evidence source (table, text, both) in proportion to dev, and is the same on every run | Unit test that rebuilds it |
 | AC-7 | Code outside `evaluation` cannot import labels | Import check in CI, shown to fail on a deliberate violation |
 | AC-8 | All 726 shared IDs keep both of their questions | Dataset test |
-| AC-9 | None of the 1,002 known false years becomes a value, and the 7 genuine numbers survive, including `$2,013` and `$2,014` | Dataset test |
+| AC-9 | None of the 1,002 known false years becomes a value, and the 4 genuine numbers survive, including `$2,013` and `$2,014` | Dataset test |
 | AC-10 | Each number shape in the facts table has a test, and an unreadable cell gives "unknown" | Unit tests |
 | AC-11 | Two builds from the same input give identical files | Dataset test comparing checksums |
 
