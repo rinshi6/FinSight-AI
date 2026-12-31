@@ -20,7 +20,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/normalization/pages.py`, `backend/tests/unit/test_pages.py`, `backend/tests/dataset/`
   - Test written first: a cell that reads `2014` is missing when the original shows a dash, and a number when the original shows `$2,014`
   - Done when: none of the 1,002 false years becomes a value, the 4 genuine numbers survive, and skipping filler text does not change any evidence ID
-- [ ] **T5: Labels behind an import ban** (AC-7)
+- [x] **T5: Labels behind an import ban** (AC-7)
   - Files: `backend/app/evaluation/labels.py`, `pyproject.toml`, `backend/tests/unit/test_label_ban.py`, `backend/tests/unit/test_labels.py`
   - Test written first: `ruff` rejects a label import from code outside `evaluation`
   - Done when: the ban is shown to fail on a violation, and asking for `private_test` labels is an error

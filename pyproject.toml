@@ -46,10 +46,21 @@ markers = [
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "S", "RUF"]
+select = ["E", "F", "I", "UP", "B", "S", "RUF", "TID"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all" # a relative import would go around the ban below
+
+# Labels must never reach inference (constitution, rule 2). The whole package is banned,
+# because any file in it could pass labels on.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"app.evaluation".msg = "Only evaluation code may see labels (constitution, rule 2)."
 
 [tool.ruff.lint.per-file-ignores]
-"backend/tests/**" = ["S101"] # assert is how pytest works
+"backend/app/evaluation/**" = ["TID251"]
+"backend/tests/**" = ["S101", "TID251"] # assert is how pytest works
+"notebooks/**" = ["TID251"]
+"scripts/**" = ["TID251"]
 
 [tool.mypy]
 strict = true
