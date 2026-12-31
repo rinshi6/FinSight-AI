@@ -2,6 +2,8 @@
 
 upgrade    creates the login that the API uses, and brings the tables to the newest
            structure. Running it again does no harm.
+load       replaces the pages, the questions, and the train and dev labels with those in
+           data/processed/. If anything fails, the earlier rows stay.
 rollback   removes the tables and everything in them. It needs --delete-all-data.
 """
 
@@ -17,10 +19,19 @@ from alembic import command
 from alembic.config import Config
 from app.core.database import APP_LOGIN, create_owner_engine
 from app.core.settings import OwnerSettings, SettingsError, load_owner_settings
+from app.documents.store import save_documents
+from app.evaluation.labels import Label
+from app.evaluation.store import STORED_LABELS, save_questions
+from app.ingestion.finqa import DatasetError, Question
+from app.normalization.pages import Page
+from pydantic import TypeAdapter, ValidationError
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import OperationalError
 
-MIGRATIONS = Path(__file__).resolve().parent.parent / "backend" / "migrations"
+ROOT = Path(__file__).resolve().parent.parent
+MIGRATIONS = ROOT / "backend" / "migrations"
+PROCESSED = ROOT / "data" / "processed"
+TABLES = ("document", "evidence_unit", "table_cell", "eval.question", "eval.label")
 NO_SPECIAL_RIGHTS = "LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
 
 
@@ -66,9 +77,56 @@ def rollback(engine: Engine) -> None:
     migrate(engine, command.downgrade, "base")
 
 
+def load(engine: Engine, processed: Path) -> dict[str, int]:
+    """Replace the loaded data and return the number of rows in each table."""
+    pages = _read(processed / "pages.jsonl", Page)
+    questions = _read(processed / "questions.jsonl", Question)
+    labels = [
+        label
+        for split in STORED_LABELS
+        for label in _read(processed / "labels" / f"{split}.jsonl", Label)
+    ]
+    # One transaction, so new pages can never stand next to old labels.
+    with engine.begin() as connection:
+        if connection.scalar(text("SELECT to_regclass('eval.label') IS NULL")):
+            raise DatasetError(
+                "The tables are missing. "
+                "Create them with: uv run python scripts/database.py upgrade"
+            )
+        save_documents(connection, pages)
+        save_questions(connection, questions, labels)
+        return {
+            table: connection.scalar(text(f"SELECT count(*) FROM {table}")) or 0  # noqa: S608
+            for table in TABLES
+        }
+
+
+def _read[T](path: Path, kind: type[T]) -> list[T]:
+    """Read one record per line, as scripts/dataset.py wrote them."""
+    if not path.exists():
+        raise DatasetError(
+            f"{path.name} is missing. Create it with: uv run python scripts/dataset.py"
+        )
+    adapter = TypeAdapter(kind)
+    records = []
+    with path.open(encoding="utf-8") as file:
+        for line in file:
+            try:
+                records.append(adapter.validate_json(line))
+            except ValidationError:
+                break
+        else:
+            return records
+    # Raised outside the except block, because the original error quotes the record.
+    raise DatasetError(
+        f"{path.name}, line {len(records) + 1} is damaged. "
+        "Write the files again with: uv run python scripts/dataset.py"
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Set up the project's database.")
-    parser.add_argument("command", choices=["upgrade", "rollback"])
+    parser.add_argument("command", choices=["upgrade", "load", "rollback"])
     parser.add_argument("--delete-all-data", action="store_true", help="needed for rollback")
     arguments = parser.parse_args()
     if arguments.command == "rollback" and not arguments.delete_all_data:
@@ -80,9 +138,14 @@ def main() -> int:
             rollback(engine)
             print(f"All tables are removed from {settings.db_name}.")
             return 0
+        if arguments.command == "load":
+            print(f"Loading {PROCESSED} into {settings.db_name}", flush=True)
+            for table, count in load(engine, PROCESSED).items():
+                print(f"  {table:<16}{count:>7} rows")
+            return 0
         create_app_login(settings)
         upgrade(engine)
-    except SettingsError as error:
+    except (SettingsError, DatasetError) as error:
         print(error, file=sys.stderr)
         return 1
     except OperationalError as error:

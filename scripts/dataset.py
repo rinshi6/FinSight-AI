@@ -48,10 +48,10 @@ def build(raw: Path, processed: Path) -> dict[str, Page]:
     print(f"Processed files, into {processed}")
     finqa = load_finqa(raw)
     pages = {document_id: build_page(page) for document_id, page in finqa.pages.items()}
-    _write(processed / "pages.jsonl", pages.values())
-    _write(processed / "questions.jsonl", finqa.questions.values())
+    write_records(processed / "pages.jsonl", pages.values())
+    write_records(processed / "questions.jsonl", finqa.questions.values())
     for split in LABELLED_SPLITS:
-        _write(processed / "labels" / f"{split}.jsonl", load_labels(raw, split).values())
+        write_records(processed / "labels" / f"{split}.jsonl", load_labels(raw, split).values())
     return {key: pages[question.document_id] for key, question in finqa.questions.items()}
 
 
@@ -86,7 +86,7 @@ def sample(raw: Path) -> None:
     print(f"Tuning sample, in {SAMPLE}")
 
 
-def _write(path: Path, records: Iterable[Page | Question | Label]) -> None:
+def write_records(path: Path, records: Iterable[Page | Question | Label]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(f"{path.name}.part")
     count = 0

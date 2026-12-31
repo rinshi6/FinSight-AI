@@ -35,12 +35,13 @@ Docker can be [Docker Desktop](https://docs.docker.com/desktop/) or [Docker Engi
    notepad .env
    ```
 
-4. Start the database, create its tables, download the dataset (109 MB) and run every check:
+4. Start the database, create its tables, download the dataset (109 MB), load it and run every check:
 
    ```powershell
    docker compose up -d --wait
    uv run python scripts/database.py upgrade
    uv run python scripts/dataset.py
+   uv run python scripts/database.py load
    uv run python scripts/check.py
    ```
 
@@ -73,12 +74,13 @@ Clone into the Linux file system, such as your home folder, and not under `/mnt/
    nano .env
    ```
 
-4. Start the database, create its tables, download the dataset (109 MB) and run every check:
+4. Start the database, create its tables, download the dataset (109 MB), load it and run every check:
 
    ```bash
    docker compose up -d --wait
    uv run python scripts/database.py upgrade
    uv run python scripts/dataset.py
+   uv run python scripts/database.py load
    uv run python scripts/check.py
    ```
 
@@ -107,7 +109,7 @@ Press Ctrl+C to stop the service. `docker compose down` stops the database and k
 | `password authentication failed for user "finsight"` | PostgreSQL keeps the password from its first start. Put the old one back in `.env` |
 | `password authentication failed for user "finsight_app"` | Run `uv run python scripts/database.py upgrade`. It creates the login, or gives it the password from `.env` |
 | `No usable database at 127.0.0.1:5434` | If it does not mention the password, start the database with step 4 |
-| `FinQA is not in data/raw` | Download it with `uv run python scripts/dataset.py` |
+| `FinQA is not in data/raw`, or `pages.jsonl is missing` | Download it with `uv run python scripts/dataset.py` |
 | `port is already allocated` or `address already in use` | Another program uses port 5434. Set a free one as `DB_PORT` in `.env` |
 | `failed to connect to the docker API` | Docker is not running. Start Docker Desktop, or use the `wsl` prefix |
 

@@ -16,7 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-DATASET = "dataset tests"
+DATASET = {"dataset tests", "database tests on the dataset"}
+
+# Without the cache, because several pytest processes would write to the same one.
+PYTEST = ["pytest", "-q", "-p", "no:cacheprovider", "-m"]
 
 # Two ruff processes sharing one cache collide on Windows, so both run without it.
 CHECKS = {
@@ -24,8 +27,8 @@ CHECKS = {
     "format": ["ruff", "format", "--check", "--no-cache", "."],
     "types": ["mypy"],
     "tests": ["pytest", "-q", "-m", "not dataset"],
-    # Without the cache, because two pytest processes would write to the same one.
-    DATASET: ["pytest", "-q", "-m", "dataset", "-p", "no:cacheprovider"],
+    "dataset tests": [*PYTEST, "dataset and not integration"],
+    "database tests on the dataset": [*PYTEST, "dataset and integration"],
 }
 
 
@@ -47,7 +50,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run every code check at once.")
     parser.add_argument("--skip-dataset", action="store_true", help="leave out the dataset tests")
     skip_dataset = parser.parse_args().skip_dataset
-    checks = {name: c for name, c in CHECKS.items() if not (skip_dataset and name == DATASET)}
+    checks = {name: c for name, c in CHECKS.items() if not (skip_dataset and name in DATASET)}
 
     failed = []
     with ThreadPoolExecutor() as pool:
@@ -59,7 +62,8 @@ def main() -> int:
             if not passed:
                 failed.append(name)
     if skip_dataset:
-        print(f"\n=== {DATASET}: SKIPPED, because of --skip-dataset")
+        for name in sorted(DATASET):
+            print(f"\n=== {name}: SKIPPED, because of --skip-dataset")
     print(f"\nFailed: {', '.join(failed)}" if failed else "\nAll checks passed.")
     return 1 if failed else 0
 

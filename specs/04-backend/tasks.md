@@ -21,7 +21,7 @@ Each task is small enough to review in one sitting and leaves the project workin
   - Files: `backend/app/documents/store.py`, `backend/tests/integration/test_document_store.py`, `backend/tests/dataset/test_loaded_data.py`
   - Test written first: one invented page comes back equal, with a missing value, a percentage and a scale with its source
   - Done when: all 2,789 real pages come back equal to the evidence built from the files
-- [ ] **T5: Questions, labels and the load command** (AC-5, AC-7)
+- [x] **T5: Questions, labels and the load command** (AC-5, AC-7)
   - Files: `backend/app/evaluation/store.py`, `scripts/database.py`, `README.md`, `backend/tests/integration/test_load.py`, `backend/tests/dataset/test_loaded_data.py`
   - Test written first: a load whose last record is broken leaves the earlier rows untouched
   - Done when: the counts in the spec are met, a second load gives identical rows, a test label is refused, and missing files or tables are named together with the command that fixes them
