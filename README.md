@@ -188,6 +188,8 @@ Press Ctrl+C to stop the service. `docker compose down` stops the database and k
 
 `uv run python scripts/evaluate.py --system graph --questions 10` asks our system ten FinQA questions, scores the answers and costs about $0.003. `--system baseline` lets the model calculate by itself, `plain` leaves out the second plan, `search` has to find the page first, and `missing` takes the evidence away to see if the system admits it. `--help` lists the systems between `baseline` and `search`, where each changes one thing. Use `100` or `883` for more, and add `--tier flex` for half the price. The command prints the expected price first and stops if it is above $0.25. `--estimate-only` shows the price without asking anything.
 
+`uv run python scripts/failures.py` sorts every wrong answer of the chosen system by cause, for free. The list, with notes on 60 that were read one by one, is in [evaluation/failures](evaluation/failures/).
+
 `uv run python scripts/evaluate_retrieval.py` measures all four kinds of search on the 883 dev questions for less than $0.001. It takes about 20 minutes.
 
 ### Update an older copy

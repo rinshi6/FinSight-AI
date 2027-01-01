@@ -40,7 +40,20 @@ With `gpt-6-luna` at low effort and the Flex price:
 | [Graph](../evaluation/results/graph.v2-gpt-6-luna-low-883.json) | 2,249 | 177 | $0.14 |
 | [Search](../evaluation/results/search.v3-gpt-6-luna-low-883.json), measured after Phase 10 | 4,960 | 165 | $0.26 |
 
-These prices leave out our cache. With it, Phase 9 really cost $0.17, Phase 10 $0.02, and the full search run $0.23. The project has cost $0.57 so far.
+These prices leave out our cache. With it, Phase 9 really cost $0.17, Phase 10 $0.02, and the full search run $0.23. The project had cost $0.57 by then.
+
+## Measured in Phase 13
+
+Three pages are read for each question, at the Flex price and without our cache:
+
+| | Input tokens per question | Output tokens per question | 883 questions |
+| --- | --- | --- | --- |
+| [Semantic, model calculates](../evaluation/results/model-semantic.v4-gpt-6-luna-low-883.json) | 3,958 | 131 | $0.20 |
+| [Hybrid, model calculates](../evaluation/results/model-hybrid.v4-gpt-6-luna-low-883.json) | 3,960 | 131 | $0.20 |
+| [Hybrid, our engine](../evaluation/results/plain-hybrid.v4-gpt-6-luna-low-883.json) | 4,626 | 150 | $0.24 |
+| [The same with a second plan](../evaluation/results/graph-hybrid.v4-gpt-6-luna-low-883.json) | 4,962 | 170 | $0.26 |
+
+With our cache, the experiments on dev really cost $0.52, and the project $1.09 so far.
 
 ## Assumptions
 
