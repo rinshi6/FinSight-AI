@@ -48,7 +48,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 METHODS: tuple[Method, ...] = ("keyword", "semantic", "hybrid", "reranked")
 RESULTS_WANTED = 100  # the longest page has 94 units
-PARALLEL = 4
+PARALLEL = 2  # the reranker uses four threads for each
 TIMED_QUESTIONS = 30
 CAVEATS = {
     "page": "These are our own metrics, on dev, within the page of each question.",
