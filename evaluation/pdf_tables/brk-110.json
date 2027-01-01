@@ -1,0 +1,18 @@
+{
+  "group": "development",
+  "report": "brk",
+  "page": 110,
+  "rows": [
+    ["", "December 31, 2024 Gross carrying amount", "December 31, 2024 Accumulated amortization", "December 31, 2024 Net carrying value", "December 31, 2023 Gross carrying amount", "December 31, 2023 Accumulated amortization", "December 31, 2023 Net carrying value"],
+    ["Insurance and other:", "", "", "", "", "", ""],
+    ["Customer relationships", "$ 30,941", "$ 8,840", "$ 22,101", "$ 30,832", "$ 8,048", "$ 22,784"],
+    ["Trademarks and trade names", "9,007", "1,041", "7,966", "8,997", "899", "8,098"],
+    ["Patents and technology", "5,375", "4,359", "1,016", "5,238", "4,109", "1,129"],
+    ["Other", "5,551", "1,996", "3,555", "5,764", "1,891", "3,873"],
+    ["", "$ 50,874", "$ 16,236", "$ 34,638", "$ 50,831", "$ 14,947", "$ 35,884"],
+    ["Railroad, utilities and energy:", "", "", "", "", "", ""],
+    ["Customer relationships and contracts", "$ 1,553", "$ 728", "$ 825", "$ 1,565", "$ 644", "$ 921"],
+    ["Other", "437", "126", "311", "450", "115", "335"],
+    ["", "$ 1,990", "$ 854", "$ 1,136", "$ 2,015", "$ 759", "$ 1,256"]
+  ]
+}

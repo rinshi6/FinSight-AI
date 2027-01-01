@@ -1,0 +1,24 @@
+{
+  "group": "development",
+  "report": "efx",
+  "page": 90,
+  "rows": [
+    ["(In millions)", "Pension Benefits 2025", "Pension Benefits 2024", "Other Benefits 2025", "Other Benefits 2024"],
+    ["Change in projected benefit obligation", "", "", "", ""],
+    ["Benefit obligation at January 1,", "$ 441.8", "$ 466.1", "$ 9.7", "$ 11.1"],
+    ["Service cost", "0.6", "0.8", "0.1", "0.1"],
+    ["Interest cost", "24.4", "24.2", "0.5", "0.6"],
+    ["Actuarial loss (gain)", "8.7", "(9.5)", "0.4", "(0.7)"],
+    ["Foreign currency exchange rate changes", "—", "—", "0.1", "(0.1)"],
+    ["Benefits paid", "(39.6)", "(39.8)", "(1.3)", "(1.3)"],
+    ["Projected benefit obligation at December 31,", "435.9", "441.8", "9.5", "9.7"],
+    ["Change in plan assets", "", "", "", ""],
+    ["Fair value of plan assets at January 1,", "331.9", "363.5", "10.7", "10.7"],
+    ["Actual return on plan assets", "29.9", "1.3", "0.9", "—"],
+    ["Employer contributions", "7.3", "6.9", "0.2", "0.2"],
+    ["Other disbursements", "—", "—", "(0.9)", "—"],
+    ["Benefits paid", "(39.6)", "(39.8)", "(1.1)", "(0.2)"],
+    ["Fair value of plan assets at December 31,", "329.5", "331.9", "9.8", "10.7"],
+    ["Funded status of plan", "$ (106.4)", "$ (109.9)", "$ 0.3", "$ 1.0"]
+  ]
+}

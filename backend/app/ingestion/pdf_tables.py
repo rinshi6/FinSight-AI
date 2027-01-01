@@ -6,7 +6,7 @@ place, and the lines above it give the headers. All distances are in font sizes 
 
 import re
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from itertools import groupby
 
@@ -28,10 +28,16 @@ UNFINISHED = re.compile(r"(?:[,;—\u2013-]|\b(?:and|or|of|to|in|at|for|from|by|
 SCALE_NOTE = re.compile(r"\((?:\$|in |dollars|amounts|unaudited)", re.I)
 
 SEGMENT_GAP = 1.0  # a wider gap separates two cells
+HEADER_GAP = 0.5  # headers stand closer together than cells
 LABEL_LINES = 5  # lines without numbers in a row before a table is over
 HEADER_LINES = 6
 
 Table = tuple[tuple[str, ...], ...]  # the first row holds the headers
+
+
+def join(texts: Iterable[str]) -> str:
+    """Join words, and close a word that was cut at the end of a line."""
+    return re.sub(r"(?<=\w)- (?=\w)(?!and\b|or\b)", "-", " ".join(t for t in texts if t))
 
 
 @dataclass(frozen=True)
@@ -40,7 +46,7 @@ class Line:
 
     @property
     def text(self) -> str:
-        return " ".join(w.text for w in self.words)
+        return join(w.text for w in self.words)
 
     @property
     def y(self) -> float:
@@ -121,10 +127,10 @@ def _is_raised(word: Word, below: list[Word]) -> bool:
     )
 
 
-def _segments(words: list[Word]) -> list[list[Word]]:
+def _segments(words: Sequence[Word], gap: float = SEGMENT_GAP) -> list[list[Word]]:
     parts: list[list[Word]] = []
     for word in words:
-        if parts and word.x0 - parts[-1][-1].x1 <= SEGMENT_GAP * word.size:
+        if parts and word.x0 - parts[-1][-1].x1 <= gap * word.size:
             parts[-1].append(word)
         else:
             parts.append([word])
@@ -165,7 +171,7 @@ def _whole_lines(lines: list[Line], start: float) -> list[bool]:
     kinds: list[bool | None] = []
     for line in lines:
         right = [w for w in line.words if w.x0 >= start - 3]
-        if any(p[0].x0 < start - 3 and p[-1].x1 > start for p in _segments([*line.words])):
+        if any(p[0].x0 < start - 3 and p[-1].x1 > start for p in _segments(line.words)):
             kinds.append(True)
         elif not right or len(right) == len(line.words):
             kinds.append(None)  # one side only, so the neighbours decide
@@ -180,7 +186,7 @@ def _whole_lines(lines: list[Line], start: float) -> list[bool]:
                 kinds[i] = True
         elif whole:
             for i in places:
-                kinds[i] = len(_segments([*lines[i].words])) == 1
+                kinds[i] = len(_segments(lines[i].words)) == 1
     return [bool(kind) for kind in kinds]
 
 
@@ -191,7 +197,7 @@ def _second_column(lines: list[Line]) -> float | None:
     width = max(w.x1 for line in lines for w in line.words) - left
     starts: dict[int, int] = defaultdict(int)
     for line in lines:
-        for part in _segments([*line.words]):
+        for part in _segments(line.words):
             words_only = [w for w in part if w.text[0].isalpha()]
             if 0.3 < (part[0].x0 - left) / width < 0.7 and len(words_only) >= 2:
                 starts[round(part[0].x0)] += 1
@@ -202,7 +208,7 @@ def _second_column(lines: list[Line]) -> float | None:
 
 
 def _row(line: Line) -> Row:
-    parts = _segments([*line.words])
+    parts = _segments(line.words)
     first = len(parts)
     while first and _is_value(parts[first - 1][0]) and all(map(_fits_value, parts[first - 1])):
         first -= 1
@@ -259,10 +265,10 @@ def _read_region(rows: list[Row], rules: Sequence[Rule]) -> list[Line | Table]:
     done = 0
     while (found := _next_table(rows, done)) is not None:
         start, end = found
-        while start < end and _is_year_row(rows[start], 1):
+        while start < end and (_is_year_row(rows[start], 1) or _is_scale_note(rows[start])):
             start += 1
         columns = _columns(rows[start:end])
-        top = _header_start(rows, done, start, columns)
+        top = _header_start(rows, done, start, end, columns)
         blocks += [row.line for row in rows[done:top]]
         while start > top and _is_section(rows[start - 1], columns):
             start -= 1
@@ -313,26 +319,61 @@ def _columns(rows: list[Row]) -> list[Column]:
             columns[-1].x0 = min(columns[-1].x0, value.x0)
         else:
             columns.append(Column(value.x0, value.edge))
-    return columns
+    return _merged(columns, body)
 
 
-def _header_start(rows: list[Row], first: int, start: int, columns: list[Column]) -> int:
+def _merged(columns: list[Column], body: list[Row]) -> list[Column]:
+    """Join places that overlap and never hold two values in one row, such as 3.1% and 7 years."""
+    merged = columns[:1]
+    for column in columns[1:]:
+        last = merged[-1]
+        pairs = ([_nearest(v, columns) for v in row.values] for row in body)
+        side_by_side = any(
+            any(last.x0 <= columns[k].x0 and columns[k].edge <= last.edge for k in pair)
+            and any(columns[k] is column for k in pair)
+            for pair in pairs
+        )
+        if column.x0 < last.edge and not side_by_side:
+            merged[-1] = Column(min(last.x0, column.x0), column.edge)
+        else:
+            merged.append(column)
+    return merged
+
+
+def _nearest(value: Value, columns: list[Column]) -> int:
+    return min(range(len(columns)), key=lambda k: abs(columns[k].edge - value.edge))
+
+
+def _header_start(rows: list[Row], first: int, start: int, end: int, columns: list[Column]) -> int:
     top = start
     numbers = columns[0].x0
+    labels = min((row.label[0].x0 for row in rows[start:end] if row.label), default=numbers)
     for i in range(start - 1, max(first, start - HEADER_LINES) - 1, -1):
         row, below = rows[i], rows[i + 1]
         if row.line.y - below.line.y > 2.5 * row.line.size:
             break
-        parts = _segments([*row.line.words])
-        if any(part[0].x0 < numbers - 20 and part[-1].x1 > numbers for part in parts):
+        parts = _segments(row.line.words)
+        if any(
+            (p[0].x0 < numbers - 20 and p[-1].x1 > columns[0].edge + 15)
+            or (p[0].x0 < labels + 20 and p[-1].x1 > numbers)
+            for p in parts
+        ):
             break  # a sentence or a title
-        if parts[-1][-1].x1 > numbers or SCALE_NOTE.match(row.line.text):
+        if _is_over_numbers(parts[-1], columns) or SCALE_NOTE.match(row.line.text):
             top = i
     return top
 
 
+def _is_over_numbers(words: Sequence[Word], columns: list[Column]) -> bool:
+    return words[-1].x1 > min(columns[0].x0, columns[0].edge - 20)
+
+
+def _is_scale_note(row: Row) -> bool:
+    return bool(SCALE_NOTE.match(row.line.text)) and len(_segments(row.line.words)) == 1
+
+
 def _is_section(row: Row, columns: list[Column]) -> bool:
-    return row.line.words[-1].x1 <= columns[0].x0 and not SCALE_NOTE.match(row.line.text)
+    return not _is_over_numbers(row.line.words, columns) and not SCALE_NOTE.match(row.line.text)
 
 
 def _table(
@@ -341,34 +382,34 @@ def _table(
     title: list[str] = []
     names: list[list[str]] = [[] for _ in columns]
     for row in headers:
-        parts = _segments([*row.line.words])
+        parts = _segments(row.line.words, HEADER_GAP)
         if row.values:
             parts = [*_segments(row.label), *([w] for w in row.line.words if w not in row.label)]
-        above = [part for part in parts if part[-1].x1 > columns[0].x0]
+        above = [p for p in parts if _is_over_numbers(p, columns) and not _is_scale_note(row)]
         title += [w.text for part in parts if part not in above for w in part]
         for part, span in zip(above, _spans(above, columns, rules), strict=True):
             for k in span:
-                names[k].append(" ".join(w.text for w in part))
-    rows = [(" ".join(title), *(" ".join(name) for name in names))]
+                names[k].append(join(w.text for w in part))
+    rows = [(join(title), *(join(name) for name in names))]
     waiting: list[str] = []
     for row in body:
-        label = " ".join(w.text for w in row.label)
+        label = join(w.text for w in row.label)
         before = waiting[-1] if waiting else rows[-1][0]
         goes_on = bool(GOES_ON.match(label) or UNFINISHED.search(before))
         if waiting and not goes_on:
-            rows.append((" ".join(waiting), *("" for _ in columns)))
+            rows.append((join(waiting), *("" for _ in columns)))
             waiting = []
         if not row.values:
             if not waiting and len(rows) > 1 and (GOES_ON.match(label) or before.endswith(";")):
-                rows[-1] = (f"{rows[-1][0]} {label}", *rows[-1][1:])
+                rows[-1] = (join([rows[-1][0], label]), *rows[-1][1:])
             else:
                 waiting.append(label)
             continue
         cells = ["" for _ in columns]
         for value in row.values:
-            k = min(range(len(columns)), key=lambda k: abs(columns[k].edge - value.edge))
+            k = _nearest(value, columns)
             cells[k] = f"{cells[k]} {value.text}".strip()
-        rows.append((" ".join([*waiting, label]).strip(), *cells))
+        rows.append((join([*waiting, label]), *cells))
         waiting = []
     return tuple(rows)
 

@@ -11,6 +11,8 @@ import pypdfium2.raw as raw
 # Within a word, letters nearly touch. In font sizes.
 LETTER_GAP = 0.2
 
+LINE_HYPHEN = "\x02"  # how pdfium reports a hyphen at the end of a line
+
 
 @dataclass
 class Word:
@@ -54,7 +56,7 @@ def words_of(page: pdfium.PdfPage) -> list[Word]:
     words: list[Word] = []
     open_word = False
     for i in range(text.count_chars()):
-        letter = chr(raw.FPDFText_GetUnicode(text.raw, i))
+        letter = chr(raw.FPDFText_GetUnicode(text.raw, i)).replace(LINE_HYPHEN, "-")
         if letter.isspace() or not letter.isprintable():
             open_word = False
             continue

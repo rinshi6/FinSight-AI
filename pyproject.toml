@@ -85,7 +85,7 @@ ban-relative-imports = "all" # a relative import would go around the ban below
 
 [tool.mypy]
 strict = true
-files = ["backend", "scripts/check.py", "scripts/download_reranker.py", "scripts/database.py", "scripts/dataset.py", "scripts/embed.py", "scripts/evaluate.py", "scripts/evaluate_retrieval.py", "scripts/failures.py"]
+files = ["backend", "scripts/check.py", "scripts/download_reranker.py", "scripts/database.py", "scripts/dataset.py", "scripts/embed.py", "scripts/evaluate.py", "scripts/evaluate_retrieval.py", "scripts/failures.py", "scripts/pdf_tables.py"]
 mypy_path = ["backend", "backend/tests", "scripts"]
 explicit_package_bases = true
 plugins = ["pydantic.mypy"]

@@ -1,0 +1,15 @@
+{
+  "group": "development",
+  "report": "jpm",
+  "page": 247,
+  "rows": [
+    ["December 31, 2023 (in millions)", "Gross derivative receivables Not designated as hedges", "Gross derivative receivables Designated as hedges", "Gross derivative receivables Total derivative receivables", "Net derivative receivables", "Gross derivative payables Not designated as hedges", "Gross derivative payables Designated as hedges", "Gross derivative payables Total derivative payables", "Net derivative payables"],
+    ["Trading assets and liabilities", "", "", "", "", "", "", "", ""],
+    ["Interest rate", "$ 250,689", "$ 2", "$ 250,691", "$ 26,324", "$ 240,482", "$ —", "$ 240,482", "$ 11,896"],
+    ["Credit", "9,654", "—", "9,654", "551", "12,038", "—", "12,038", "1,089"],
+    ["Foreign exchange", "205,010", "765", "205,775", "18,019", "210,623", "1,640", "212,263", "12,620"],
+    ["Equity", "57,689", "—", "57,689", "4,928", "65,811", "—", "65,811", "9,368"],
+    ["Commodity", "15,228", "211", "15,439", "5,042", "16,286", "92", "16,378", "5,874"],
+    ["Total fair value of trading assets and liabilities", "$ 538,270", "$ 978", "$ 539,248", "$ 54,864", "$ 545,240", "$ 1,732", "$ 546,972", "$ 40,847"]
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "aapl",
+    "company": "Apple",
+    "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2024/q4/filing/10-Q4-2024-As-Filed.pdf",
+    "sha256": "319e1217afe72f194575e63350ea6c813eaf5caf0c24e59ce8b221fc1b3ea0d4"
+  },
+  {
+    "name": "ally",
+    "company": "Ally Financial",
+    "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000040729/0338f14d-4211-4eea-bfff-6a72b696ce21.pdf",
+    "sha256": "e4f40cd98ca2b9332d6d37332b27fb09fc986462cba2d6448206ec10dcad86c8"
+  },
+  {
+    "name": "brk",
+    "company": "Berkshire Hathaway",
+    "url": "https://berkshirehathaway.com/2024ar/2024ar.pdf",
+    "sha256": "6aa0a501680c50a57e0a1a2e841b46800e1fed828a8a7889d83d8eae7953e4bb"
+  },
+  {
+    "name": "efx",
+    "company": "Equifax",
+    "url": "https://investor.equifax.com/sec-filings/all-sec-filings/content/0000033185-26-000010/0000033185-26-000010.pdf",
+    "sha256": "77558a8b1d630ee1ca6a518578065a6c8968a8705cf0a4b849cdcc81f176744e"
+  },
+  {
+    "name": "jpm",
+    "company": "JPMorgan Chase",
+    "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/annualreport-2024.pdf",
+    "sha256": "78443e60b3188a70673ca7042d0bf9e4dc596d04072af729242886d22bd0a4e3"
+  },
+  {
+    "name": "ko",
+    "company": "Coca-Cola",
+    "url": "https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0001104659-26-028252/0001104659-26-028252.pdf",
+    "sha256": "bc0850ae87750ee78f3960e97cf3099a8b5488264ef5a431843042e7d9b47307"
+  }
+]

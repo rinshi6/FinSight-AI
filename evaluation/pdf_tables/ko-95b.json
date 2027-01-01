@@ -1,0 +1,14 @@
+{
+  "group": "development",
+  "report": "ko",
+  "page": 95,
+  "rows": [
+    ["", "Shares (In millions)", "Weighted-Average Exercise Price", "Weighted-Average Remaining Contractual Term", "Aggregate Intrinsic Value (In millions)"],
+    ["Outstanding on January 1, 2025", "31", "$ 52.81", "", ""],
+    ["Granted", "3", "70.98", "", ""],
+    ["Exercised", "(7)", "47.87", "", ""],
+    ["Outstanding on December 31, 2025", "27", "$ 55.74", "5.3 years", "$ 377"],
+    ["Vested and expected to vest", "26", "$ 55.62", "5.3 years", "$ 375"],
+    ["Exercisable on December 31, 2025", "20", "$ 52.69", "4.4 years", "$ 336"]
+  ]
+}

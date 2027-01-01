@@ -57,6 +57,23 @@ def test_a_drawn_line_shows_which_columns_a_header_covers() -> None:
     assert first[0] == ("(In millions)", "Tax 2024", "2023")
 
 
+def test_a_number_with_a_word_stays_in_its_column() -> None:
+    table = layout(*STATEMENT, Put(50, 610, "Term"), Put(385, 610, "7 years")).tables[0]
+    assert table[-1] == ("Term", "7 years", "")
+
+
+def test_a_scale_between_header_and_numbers_belongs_to_the_whole_table() -> None:
+    years = [Put(378, 715, "2024"), Put(458, 715, "2023"), Put(405, 700, "(In millions)")]
+    rows = [p for i in range(3) for p in row(685 - 15 * i, f"Plan {i}", "3", "8")]
+    assert layout(*years, *rows).tables[0][0] == ("(In millions)", "2024", "2023")
+
+
+def test_a_header_wider_than_its_numbers_is_found() -> None:
+    rows = [p for i in range(3) for p in row(685 - 15 * i, f"Plan {i}", "3", "8")]
+    names = [Put(345, 700, "(In millions)"), Put(440, 700, "Price paid")]
+    assert layout(*names, *rows).tables[0][0] == ("", "(In millions)", "Price paid")
+
+
 def test_a_label_over_two_lines_is_one_label() -> None:
     table = layout(
         *STATEMENT,
