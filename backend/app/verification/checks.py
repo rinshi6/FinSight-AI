@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import chain
 
-from app.calculation.engine import Calculation, Citation
+from app.calculation.engine import HARMLESS, Calculation, Citation
 from app.calculation.program import Operand, Program
 from app.normalization.numbers import Number, find_numbers, read_cell
 from app.normalization.pages import EvidenceUnit, TableCell
@@ -132,18 +132,19 @@ def _pair(
 
 def _cited(operand: Operand, citations: tuple[Citation, ...]) -> Citation:
     """The citation that the engine made for this operand. A sentence can have several."""
-    same_place = [c for c in citations if c.source_id == operand.source_id]
-    return max(same_place, key=lambda c: _alike(operand.raw, c.raw))
+    wanted = read_cell(HARMLESS.sub("", operand.raw))
 
+    def fits(cited: Citation) -> bool:
+        return (
+            isinstance(wanted, Number)
+            and wanted.value == cited.value
+            and wanted.is_percent == (cited.unit_multiplier == 1)  # only percentages have 1
+            and wanted.currency in (None, cited.currency)
+            and wanted.unit_multiplier in (None, cited.unit_multiplier)
+        )
 
-def _alike(wanted: str, printed: str) -> tuple[bool, bool, bool, int]:
-    digits = [re.findall(r"[\d.,]*\d", text.lstrip("(")) for text in (wanted, printed)]
-    return (
-        bool(digits[0] and digits[1]) and digits[0][0] == digits[1][0],
-        ("-" in wanted or "(" in wanted) == ("-" in printed or "(" in printed),
-        ("%" in wanted) == ("%" in printed),
-        len(set(wanted.split()) & set(printed.split())),
-    )
+    same_place = [cited for cited in citations if cited.source_id == operand.source_id]
+    return next(filter(fits, same_place), same_place[0])
 
 
 def _on_row(op: str, values: list[Fraction]) -> Fraction:
@@ -173,10 +174,16 @@ def _on_pair(op: str, a: Fraction, b: Fraction) -> Fraction | bool:
 
 
 def check_claim(claimed: Number, result: Calculation) -> Check:
-    """Whether a number from a report is this result, rounded to the digits that it shows."""
-    same = not isinstance(result.value, bool) and claimed.currency in (None, result.currency)
-    if same and claimed.is_percent:
-        same = result.result_kind == "ratio"
+    """Whether a number from a report is this result, rounded to the digits that it shows.
+
+    "1 billion" is not accepted for 650 million, because it is more than a tenth away.
+    """
+    is_ratio = result.result_kind == "ratio"
+    same = not isinstance(result.value, bool)
+    if claimed.currency:  # a page often prints it only in the first row
+        same = same and not is_ratio and result.currency in (None, claimed.currency)
+    if claimed.is_percent:
+        same = same and is_ratio
     if same:
         value, scale = Fraction(result.value), Fraction(result.unit_multiplier or 1)
         exponent = claimed.value.as_tuple().exponent
@@ -184,7 +191,10 @@ def check_claim(claimed: Number, result: Calculation) -> Check:
         stated = claimed.unit_multiplier
         # Without a scale word, the number may be in the unit of the page or written in full.
         readings = [value * scale / Fraction(stated)] if stated else [value, value * scale]
-        same = any(abs(each - Fraction(claimed.value)) <= half_digit for each in readings)
+        same = any(
+            abs(each - Fraction(claimed.value)) <= min(half_digit, abs(each) / 10)
+            for each in readings
+        )
     detail = "" if same else f"The sources give {result.display} and not {claimed.raw}."
     return Check("claimed_number", same, detail)
 

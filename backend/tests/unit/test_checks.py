@@ -147,6 +147,25 @@ def test_a_missing_scale_cancels_out_only_within_one_column() -> None:
     assert divided("table_1_c1", "table_1_c2").unit_multiplier == 10**6
 
 
+@pytest.mark.parametrize(
+    ("text", "first", "second"),
+    [
+        ("sales were 5000 in 2022 and 7000 in 2023 .", "7,000", "5,000"),
+        ("the rate was .5 in 2022 and .7 in 2023 .", "0.7", "0.5"),
+        ("it paid 5 million and 5% ( 5 % ) of sales .", "5 million", "5%"),
+        ("it paid 5% ( 5 % ) of sales and 5 million .", "about 5 million", "5 percent"),
+    ],
+)
+def test_a_number_may_be_written_differently_than_in_its_sentence(
+    text: str, first: str, second: str
+) -> None:
+    page = build_page(RawPage(DOC, (text,), (), TABLE, TABLE)).evidence
+    args = [Operand(kind="source", source_id=f"{DOC}#text_0", raw=raw) for raw in (first, second)]
+    checked = Program(steps=[Step(op="divide", args=args)], result_kind="number")
+
+    assert check_recalculation(checked, calculate(checked, page)).passed
+
+
 def test_a_row_does_not_include_its_label() -> None:
     table = (("votes", "for", "against"), ("200", "30", "20"))
     page = build_page(RawPage(DOC, (), (), table, table)).evidence
@@ -255,6 +274,8 @@ def test_a_warning_names_what_it_means() -> None:
         ("650 thousand", False),
         ("€ 650 million", False),
         ("650%", False),
+        ("$ 1 billion", False),  # rounded to its digits, but far off
+        ("0 billion", False),
     ],
 )
 def test_a_number_from_a_report_is_compared(claimed: str, passed: bool) -> None:
@@ -269,9 +290,24 @@ def test_a_number_from_a_report_is_compared(claimed: str, passed: bool) -> None:
 
 def test_a_claimed_percentage_is_compared_with_a_ratio() -> None:
     growth = calculate(GROWTH, EVIDENCE)
-    claims = {text: check_claim(read_cell(text), growth).passed for text in ("30%", "29.6%", "0.3")}  # type: ignore[arg-type]
+    claims = {
+        text: check_claim(read_cell(text), growth).passed  # type: ignore[arg-type]
+        for text in ("30%", "29.6%", "0.3", "0", "$ 0.3")
+    }
 
-    assert claims == {"30%": True, "29.6%": False, "0.3": True}
+    assert claims == {"30%": True, "29.6%": False, "0.3": True, "0": False, "$ 0.3": False}
+
+
+def test_a_page_often_prints_the_currency_only_once() -> None:
+    table = (("", "2023"), ("revenue", "$ 650"), ("net earnings", "90"))
+    page = build_page(RawPage(DOC, (), (), table, table)).evidence
+    args = [Operand(kind="source", source_id=f"{DOC}#table_2", raw="")]
+    earnings = calculate(
+        Program(steps=[Step(op="table_max", args=args)], result_kind="number"), page
+    )
+
+    assert earnings.currency is None
+    assert check_claim(read_cell("$ 90"), earnings).passed  # type: ignore[arg-type]
 
 
 def test_a_number_cannot_match_a_yes() -> None:
