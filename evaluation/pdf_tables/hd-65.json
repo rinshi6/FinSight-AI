@@ -1,0 +1,11 @@
+{
+  "group": "held-out",
+  "report": "hd",
+  "page": 65,
+  "rows": [
+    ["in millions", "Fiscal 2025", "Fiscal 2024", "Fiscal 2023"],
+    ["United States", "$ 17,431", "$ 18,119", "$ 18,681"],
+    ["Foreign", "1,171", "1,287", "1,243"],
+    ["Total", "$ 18,602", "$ 19,406", "$ 19,924"]
+  ]
+}

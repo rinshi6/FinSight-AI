@@ -1,0 +1,12 @@
+{
+  "group": "held-out",
+  "report": "novo",
+  "page": 62,
+  "rows": [
+    ["2.2.1 Resource inflows", "Unit", "2024", "2023", "2022"],
+    ["Overall total weight of products and technical and biological materials used during the reporting period", "1,000 tonnes", "226", "–", "–"],
+    ["Percentage of biological materials (and biofuels used for non-energy purposes) that are sustainably sourced", "%", "0", "–", "–"],
+    ["Absolute weight of secondary reused or recycled components, secondary intermediary products and secondary materials used to manufacture the undertaking’s products and services (including packaging)", "1,000 tonnes", "3", "–", "–"],
+    ["Percentage of secondary reused or recycled components, secondary intermediary products and secondary materials", "%", "1", "–", "–"]
+  ]
+}

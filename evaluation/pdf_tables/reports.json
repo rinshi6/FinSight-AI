@@ -64,5 +64,35 @@
     "company": "Walmart",
     "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-25-000021/0000104169-25-000021.pdf",
     "sha256": "28ef7ff523a1406f149bbf15cb0267825aa3670904f8f9ebec8e412b0944a4a3"
+  },
+  {
+    "name": "xom",
+    "company": "ExxonMobil",
+    "url": "https://investor.exxonmobil.com/sec-filings/annual-reports/content/0000034088-25-000010/0000034088-25-000010.pdf",
+    "sha256": "81c87dce4f606bd5d953c010b2a08fb36f64b5fb4a5463ffd517260c2e89ab72"
+  },
+  {
+    "name": "jnj",
+    "company": "Johnson & Johnson",
+    "url": "https://s203.q4cdn.com/636242992/files/doc_financials/2024/q4/Form-10-K-2024-Final.pdf",
+    "sha256": "a46436a9a96fe8278f478cf114775d0c314b86efe42d6934e0fd58ad2500a799"
+  },
+  {
+    "name": "hd",
+    "company": "Home Depot",
+    "url": "https://ir.homedepot.com/~/media/Files/H/HomeDepot-IR/reports-and-presentations/quarterly-earnings/2025/q4-2025-10-k.pdf",
+    "sha256": "9421e204f96f9fd41fa987cfe696c971876f0784fdb7c1dce3fe02e09a4e6418"
+  },
+  {
+    "name": "unp",
+    "company": "Union Pacific",
+    "url": "https://www.up.com/cs/groups/public/@uprr/@investor/documents/investordocuments/pdf_up_10k_02092024.pdf",
+    "sha256": "5e30e6259255b40651df942eb160d09e8bcc3fc275d48a8d40d2cb2b59da0cd9"
+  },
+  {
+    "name": "novo",
+    "company": "Novo Nordisk",
+    "url": "https://annualreport.novonordisk.com/2024/_assets/downloads/novo-nordisk-annual-report-2024.pdf",
+    "sha256": "eb904fe0ee0d98e458b1e55fc1b8cb1558ed833df9881bea31d3759487d7e4cb"
   }
 ]

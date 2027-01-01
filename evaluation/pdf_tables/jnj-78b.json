@@ -1,0 +1,17 @@
+{
+  "group": "held-out",
+  "report": "jnj",
+  "page": 78,
+  "rows": [
+    ["(Dollars in Millions)", "Retirement Plans 2024", "Retirement Plans 2023", "Other Benefit Plans 2024", "Other Benefit Plans 2023"],
+    ["Amounts Recognized in Net Periodic Benefit Cost and Other Comprehensive Income", "", "", "", ""],
+    ["Net periodic benefit cost (credit)", "$(222)", "(676)", "530", "487"],
+    ["Net actuarial (gain) loss", "(807)", "711", "389", "136"],
+    ["Amortization of net actuarial loss", "(172)", "199", "(53)", "(22)"],
+    ["Prior service cost (credit)", "—", "(2)", "—", "—"],
+    ["Amortization of prior service (cost) credit", "184", "185", "2", "2"],
+    ["Effect of exchange rates", "(79)", "103", "1", "—"],
+    ["Total loss/(income) recognized in other comprehensive income, before tax", "$(874)", "1,195", "339", "116"],
+    ["Total recognized in net periodic benefit cost and other comprehensive income", "$(1,096)", "519", "869", "603"]
+  ]
+}

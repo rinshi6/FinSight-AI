@@ -1,0 +1,30 @@
+{
+  "group": "held-out",
+  "report": "jnj",
+  "page": 78,
+  "rows": [
+    ["", "", "", "", ""],
+    ["Change in Plan Assets", "", "", "", ""],
+    ["Plan assets at fair value — beginning of year", "$33,607", "31,496", "86", "78"],
+    ["Actual return (loss) on plan assets", "2,113", "3,951", "15", "16"],
+    ["Company contributions", "229", "268", "548", "694"],
+    ["Plan participant contributions", "75", "73", "—", "—"],
+    ["Settlements", "(114)", "(176)", "—", "—"],
+    ["Divestitures & acquisitions", "—", "(509)", "—", "—"],
+    ["Benefits paid from plan assets", "(1,801)", "(2,122)", "(556)", "(702)"],
+    ["Effect of exchange rates", "(714)", "626", "—", "—"],
+    ["Plan assets at fair value — end of year", "$33,395", "33,607", "93", "86"],
+    ["Funded status — end of year", "$3,078", "1,863", "(4,332)", "(4,022)"],
+    ["Amounts Recognized in the Company’s Balance Sheet consist of the following:", "", "", "", ""],
+    ["Non-current assets", "$6,046", "4,992", "—", "—"],
+    ["Current liabilities", "(136)", "(119)", "(453)", "(416)"],
+    ["Non-current liabilities", "(2,832)", "(3,010)", "(3,879)", "(3,606)"],
+    ["Total recognized in the consolidated balance sheet — end of year", "$3,078", "1,863", "(4,332)", "(4,022)"],
+    ["Amounts Recognized in Accumulated Other Comprehensive Income consist of the following:", "", "", "", ""],
+    ["Net actuarial loss", "$3,903", "4,962", "691", "354"],
+    ["Prior service cost (credit)", "(1,051)", "(1,236)", "(4)", "(6)"],
+    ["Unrecognized net transition obligation", "—", "—", "—", ""],
+    ["Total before tax effects", "$2,852", "3,726", "687", "348"],
+    ["Accumulated Benefit Obligations — end of year", "$28,883", "30,139", "", ""]
+  ]
+}

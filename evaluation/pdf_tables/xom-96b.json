@@ -1,0 +1,14 @@
+{
+  "group": "held-out",
+  "report": "xom",
+  "page": 96,
+  "rows": [
+    ["Period-end capitalized suspended exploratory well costs (millions of dollars)", "2024", "2023", "2022"],
+    ["Capitalized for a period of one year or less", "453", "200", "378"],
+    ["Capitalized for a period of between one and five years", "583", "1,030", "969"],
+    ["Capitalized for a period of between five and ten years", "1,544", "1,411", "1,410"],
+    ["Capitalized for a period of greater than ten years", "1,020", "918", "755"],
+    ["Capitalized for a period greater than one year - subtotal", "3,147", "3,359", "3,134"],
+    ["Total", "3,600", "3,559", "3,512"]
+  ]
+}

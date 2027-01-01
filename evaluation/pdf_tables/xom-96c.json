@@ -1,0 +1,11 @@
+{
+  "group": "held-out",
+  "report": "xom",
+  "page": 96,
+  "rows": [
+    ["", "2024", "2023", "2022"],
+    ["Number of projects that only have exploratory well costs capitalized for a period of one year or less", "5", "—", "10"],
+    ["Number of projects that have exploratory well costs capitalized for a period greater than one year", "24", "31", "26"],
+    ["Total", "29", "31", "36"]
+  ]
+}

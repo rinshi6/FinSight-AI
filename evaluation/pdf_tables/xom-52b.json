@@ -1,0 +1,16 @@
+{
+  "group": "held-out",
+  "report": "xom",
+  "page": 52,
+  "rows": [
+    ["(thousands of barrels daily)", "2024", "2023"],
+    ["Volumes Reconciliation (Oil-equivalent production)", "", ""],
+    ["Prior Year", "3,738", "3,737"],
+    ["Entitlements - Net Interest", "(13)", "(24)"],
+    ["Entitlements - Price / Spend / Other", "(23)", "56"],
+    ["Government Mandates", "9", "(28)"],
+    ["Divestments", "(63)", "(114)"],
+    ["Growth / Other", "685", "111"],
+    ["Current Year", "4,333", "3,738"]
+  ]
+}

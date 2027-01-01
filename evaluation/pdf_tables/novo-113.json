@@ -1,0 +1,14 @@
+{
+  "group": "held-out",
+  "report": "novo",
+  "page": 113,
+  "rows": [
+    ["Amortisation DKK million", "2024", "2023", "2022"],
+    ["Cost of goods sold", "1,400", "982", "846"],
+    ["Sales and distribution costs", "—", "9", "34"],
+    ["Research and development costs", "931", "649", "604"],
+    ["Administrative costs", "14", "41", "19"],
+    ["Other operating income and expenses", "167", "153", "96"],
+    ["Total amortisation", "2,512", "1,834", "1,599"]
+  ]
+}

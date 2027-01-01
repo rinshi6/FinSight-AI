@@ -1,0 +1,17 @@
+{
+  "group": "held-out",
+  "report": "unp",
+  "page": 66,
+  "rows": [
+    ["Millions", ""],
+    ["2024", "$ 1,427"],
+    ["2025", "1,426"],
+    ["2026", "1,515"],
+    ["2027", "1,285"],
+    ["2028", "1,235"],
+    ["Thereafter", "27,423"],
+    ["Total principal", "34,311"],
+    ["Unamortized discount and deferred issuance costs", "(1,732)"],
+    ["Total debt", "$ 32,579"]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "group": "held-out",
+  "report": "xom",
+  "page": 52,
+  "rows": [
+    ["", "2024", "2023", "2022"],
+    ["Net production of crude oil, natural gas liquids, bitumen and synthetic oil (thousands of barrels daily)", "", "", ""],
+    ["United States", "1,248", "803", "776"],
+    ["Canada/Other Americas", "784", "664", "588"],
+    ["Europe", "3", "4", "4"],
+    ["Africa", "209", "221", "238"],
+    ["Asia", "713", "721", "705"],
+    ["Australia/Oceania", "30", "36", "43"],
+    ["Worldwide", "2,987", "2,449", "2,354"],
+    ["Net natural gas production available for sale (millions of cubic feet daily)", "", "", ""],
+    ["United States", "2,887", "2,311", "2,551"],
+    ["Canada/Other Americas", "101", "96", "148"],
+    ["Europe", "352", "414", "667"],
+    ["Africa", "152", "125", "71"],
+    ["Asia", "3,322", "3,490", "3,418"],
+    ["Australia/Oceania", "1,264", "1,298", "1,440"],
+    ["Worldwide", "8,078", "7,734", "8,295"],
+    ["Oil-equivalent production (thousands of oil-equivalent barrels daily)", "4,333", "3,738", "3,737"]
+  ]
+}

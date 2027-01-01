@@ -1,0 +1,16 @@
+{
+  "group": "held-out",
+  "report": "novo",
+  "page": 62,
+  "rows": [
+    ["2.2.2 Resource outflows", "Unit", "Novo Nordisk 2024", "Industry 2024", "Novo Nordisk 2023", "Industry 2023", "Novo Nordisk 2022", "Industry 2022"],
+    ["Expected durability of unopened prefilled devices", "Months", "24-36", "12-36", "–", "–", "–", "–"],
+    ["• Prefilled devices for single use", "Number of uses", "1", "1", "–", "–", "–", "–"],
+    ["• Prefilled devices for multiple use", "Number of uses", "7", "7", "–", "–", "–", "–"],
+    ["Expected durability of reusable devices", "Months", "60", "12-72", "–", "–", "–", "–"],
+    ["Recyclable content in products", "%", "0", "–", "–", "–", "–", "–"],
+    ["Recyclable content in products packaging", "%", "28", "–", "–", "–", "–", "–"],
+    ["Plastic footprint (absolute)", "Tonnes", "15,654", "N/A", "", "", "", ""],
+    ["Plastic footprint per patient", "kg/patient", "0.35", "N/A", "", "", "", ""]
+  ]
+}

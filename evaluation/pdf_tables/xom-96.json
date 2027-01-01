@@ -1,0 +1,15 @@
+{
+  "group": "held-out",
+  "report": "xom",
+  "page": 96,
+  "rows": [
+    ["Change in capitalized suspended exploratory well costs (millions of dollars)", "2024", "2023", "2022"],
+    ["Balance beginning at January 1", "3,559", "3,512", "4,120"],
+    ["Additions pending the determination of proved reserves", "453", "200", "378"],
+    ["Charged to expense", "(69)", "(95)", "(259)"],
+    ["Reclassifications to wells, facilities and equipment based on the determination of proved reserves", "(292)", "(142)", "(142)"],
+    ["Divestments/Other", "(51)", "84", "(585)"],
+    ["Ending balance at December 31", "3,600", "3,559", "3,512"],
+    ["Ending balance attributed to equity companies included above", "225", "306", "306"]
+  ]
+}
