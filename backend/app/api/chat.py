@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 from app.api.calculate import CalculationOut, ExactValue
 from app.api.documents import WITHOUT_NUL
 from app.api.model_errors import no_answer, not_configured, search_problem
+from app.api.verify import CheckOut
 from app.core.errors import ApiError, ErrorResponse
 from app.documents.store import get_document
 from app.llm.gateway import Budget, BudgetExceeded, CallRecord, ModelUnavailable
@@ -60,6 +61,7 @@ class ChatOut(BaseModel):
     answer: str
     reason: Literal["evidence_missing", "calculation_refused", "no_usable_reply"] | None
     calculation: CalculationOut | None
+    checks: list[CheckOut] = Field(description="A failed check is a warning. Read its detail")
     documents_read: list[str]
     limitations: list[str]
     cost_usd: ExactValue
@@ -129,6 +131,7 @@ def _response(answer: Answer, documents_read: list[str]) -> ChatOut:
         answer=answer.text,
         reason=answer.reason,
         calculation=CalculationOut.model_validate(calculation) if calculation else None,
+        checks=[CheckOut.model_validate(check) for check in answer.checks],
         documents_read=documents_read,
         limitations=list(answer.limitations),
         cost_usd=total_cost(answer.calls),

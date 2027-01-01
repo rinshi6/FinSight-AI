@@ -4,6 +4,7 @@ baseline: the model answers directly from the page, without our calculation engi
 plain:    the model plans once, and the engine calculates
 graph:    the same, and a refused plan may be corrected once
 search:   the graph, but it has to find the page among all 2,789
+missing:  the graph, with the labelled evidence taken off the page. It should give no answers
 
 The command prints the
 expected price first and stops if that is above $0.25. It stores the run in the database, and the
@@ -38,6 +39,7 @@ from app.evaluation.experiment import (
     run_questions,
     save_run,
     summarise,
+    without,
     workflow,
 )
 from app.evaluation.labels import load_labels
@@ -66,11 +68,13 @@ SYSTEMS = {
     "baseline": "1, baseline: the model answers directly from the gold page",
     "plain": "the model plans once on the gold page, and the engine calculates",
     "graph": "as plain, and a refused plan may be corrected once",
+    "missing": "as graph, with the labelled evidence taken off the page",
     "search": f"as graph, with the best {PAGES} pages from {DEFAULT_METHOD} search",
 }
 COMPARED_WITH = {"graph": "plain", "search": "graph"}
 # Raised when our code changes what it answers, so that older results stay and can be compared.
-VERSION = "v2"  # v2: same scale within a column, and words around a cited number
+# v2: same scale within a column, and words around a cited number. v3: checks, and the asked unit
+VERSION = "v3"
 ALL = 883
 OUTPUT_TOKENS = 150  # for the estimate, reasoning included; 106 measured on 100 questions
 FLEX_TIMEOUT = 600  # seconds, because cheap requests can wait in a queue
@@ -151,7 +155,8 @@ def write(
                 "sources": each.sources,
                 "outcome": each.calls[-1].outcome.value if each.calls else "not made",
             }
-            | ({"reason": each.reason} if each.reason else {}),
+            | ({"reason": each.reason} if each.reason else {})
+            | ({"warnings": each.warnings} if each.warnings else {}),
             ensure_ascii=False,
         )
         for each in predictions
@@ -169,11 +174,15 @@ def build(name: str, model: Gateway, pages: dict[str, Page], settings: Settings)
                 model, asked.question, asked.document_id, pages[asked.document_id].evidence, budget
             )
         )
+    labels = load_labels(RAW, "dev") if name == "missing" else {}
     engine = create_db_engine(settings)
     searcher = Searcher(engine, model, settings.question_budget_usd, Reranker())
 
     def graph(asked: Question, budget: Budget) -> Answer:
         def find() -> Found:
+            if name == "missing":
+                page = pages[asked.document_id].evidence
+                return Found({asked.document_id: without(page, labels[asked.key].gold_inds)})
             if name == "graph":
                 return Found({asked.document_id: pages[asked.document_id].evidence})
             return find_pages(engine, searcher, asked.question, Scope(), budget)
@@ -229,7 +238,7 @@ def show(summary: dict[str, Any]) -> None:
         f"\nAnswer match: {match['correct']} of {match['questions']} = {match['share']:.1%} "
         f"(95% interval {low:.1%} to {high:.1%})"
     )
-    for name in ("categories", "by_steps", "by_evidence"):
+    for name in ("categories", "with_a_warning", "by_steps", "by_evidence"):
         print(f"{name}: {summary[name]}")
     print(f"calls: {calls}")
 

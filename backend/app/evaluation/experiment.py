@@ -1,12 +1,13 @@
 """Runs an experiment on dev questions, scores it, and stores it.
 
-The model gets questions and pages. Labels are used only afterwards, by summarise().
+The model gets questions and pages. Labels are used afterwards, by summarise(), and by without()
+to take evidence away.
 """
 
 import time
 import uuid
 from collections import Counter, defaultdict
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from decimal import Decimal
@@ -22,7 +23,7 @@ from app.evaluation.tables import result
 from app.evaluation.tuning_sample import stratum
 from app.ingestion.finqa import Question
 from app.llm.gateway import EMBEDDING, Budget, BudgetExceeded, CallRecord, ModelUnavailable, Outcome
-from app.normalization.pages import Page
+from app.normalization.pages import EvidenceUnit, Page
 from app.workflow.answer import Answer, Model
 from app.workflow.store import save_query
 from app.workflow.tables import run as run_table
@@ -43,6 +44,7 @@ class Prediction:
     calls: tuple[CallRecord, ...]  # empty if the budget did not allow any
     latency_ms: int
     reason: str | None = None  # why there is no answer
+    warnings: tuple[str, ...] = ()  # the checks that failed
 
 
 class Outcomes(NamedTuple):
@@ -52,6 +54,7 @@ class Outcomes(NamedTuple):
     sources: tuple[str, ...]
     calls: tuple[CallRecord, ...]
     reason: str | None = None
+    warnings: tuple[str, ...] = ()
 
 
 type System = Callable[[Question, Budget], Outcomes]
@@ -86,9 +89,17 @@ def workflow(answer: Callable[[Question, Budget], Answer]) -> System:
         if found.calculation is None:
             return Outcomes(None, (), found.calls, found.reason)
         sources = tuple(each.source_id for each in found.calculation.citations)
-        return Outcomes(found.calculation.value, sources, found.calls)
+        warnings = tuple(check.name for check in found.checks if not check.passed)
+        return Outcomes(found.calculation.value, sources, found.calls, warnings=warnings)
 
     return ask
+
+
+def without(
+    evidence: Iterable[EvidenceUnit], labelled: Mapping[str, str]
+) -> tuple[EvidenceUnit, ...]:
+    """The page without its labelled evidence, so the right reaction is to give no answer."""
+    return tuple(unit for unit in evidence if unit.id.partition("#")[2] not in labelled)
 
 
 def run_questions(
@@ -111,7 +122,13 @@ def run_questions(
         progress()
         latency_ms = round((time.perf_counter() - started) * 1000)
         return Prediction(
-            question, found.value, found.sources, found.calls, latency_ms, found.reason
+            question,
+            found.value,
+            found.sources,
+            found.calls,
+            latency_ms,
+            found.reason,
+            found.warnings,
         )
 
     with ThreadPoolExecutor(PARALLEL) as pool:
@@ -150,6 +167,7 @@ def summarise(
     correct = sum(category is Category.CORRECT for category in categories.values())
     low, high = interval(correct, len(categories))
     counted = Counter(categories.values())
+    warned = Counter(categories[each.question.key].value for each in predictions if each.warnings)
     summary = {
         "answer_match": {
             "correct": correct,
@@ -158,6 +176,7 @@ def summarise(
             "interval_95": [round(low, 4), round(high, 4)],
         },
         "categories": {category.value: counted[category] for category in Category},
+        "with_a_warning": dict(sorted(warned.items())),
         "by_steps": _shares(groups["steps"]),
         "by_evidence": _shares(groups["evidence"]),
         "calls": _calls([each.calls for each in predictions]),

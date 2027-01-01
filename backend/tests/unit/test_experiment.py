@@ -5,9 +5,12 @@ from decimal import Decimal
 from typing import Any
 
 import pytest
+from app.calculation.engine import calculate
+from app.calculation.program import Operand, Program, Step
 from app.evaluation.baseline import DirectReply, value_of
 from app.evaluation.experiment import (
     ApprovalNeeded,
+    Outcomes,
     Prediction,
     against,
     baseline,
@@ -15,6 +18,7 @@ from app.evaluation.experiment import (
     percentile,
     run_questions,
     summarise,
+    without,
     workflow,
 )
 from app.evaluation.labels import Label
@@ -23,7 +27,9 @@ from app.ingestion.finqa import Question, RawPage
 from app.llm.gateway import Budget, CallRecord, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
+from app.verification.checks import Check
 from app.workflow.answer import Answer
+from plans import EVIDENCE
 from pydantic import BaseModel, ValidationError
 
 DOC = "EXMP/2023/page_10.pdf"
@@ -212,6 +218,37 @@ def test_a_workflow_keeps_its_reason_and_a_failed_call_counts() -> None:
         (call, call),
         "calculation_refused",
     )
+
+
+def test_warnings_are_counted_for_right_and_wrong_answers() -> None:
+    def system(question: Question, budget: Budget) -> Outcomes:
+        value = {"dev:first": Decimal(650), "dev:second": Decimal(7)}.get(question.key)
+        return Outcomes(value, (), (), warnings=("years",) if value else ())
+
+    predictions = run_questions(system, QUESTIONS, Budget(Decimal(1)), Decimal(1))
+    summary, _ = summarise(predictions, LABELS)
+
+    assert predictions[0].warnings == ("years",)
+    assert summary["with_a_warning"] == {"correct": 1, "wrong": 1}
+
+
+def test_the_failed_checks_of_an_answer_become_its_warnings() -> None:
+    cells = [("table_1_c1", "650"), ("table_1_c2", "500")]
+    args = [Operand(kind="source", source_id=f"{DOC}#{cell}", raw=raw) for cell, raw in cells]
+    result = calculate(Program(steps=[Step(op="add", args=args)], result_kind="number"), EVIDENCE)
+    checks = (Check("sources", True), Check("years", False, "why"))
+    given = Answer("answered", "1,150", result, None, (), (), checks)
+
+    [found] = run_questions(
+        workflow(lambda *_: given), QUESTIONS[:1], Budget(Decimal(1)), Decimal(1)
+    )
+    assert (found.value, found.warnings) == (Decimal(1150), ("years",))
+
+
+def test_the_labelled_evidence_is_taken_off_the_page_and_nothing_else() -> None:
+    kept = without(EVIDENCE, {"table_1": "", "text_2": ""})
+
+    assert [unit.id.partition("#")[2] for unit in kept] == ["text_0", "table_0", "table_2"]
 
 
 def test_two_systems_are_compared_question_by_question() -> None:

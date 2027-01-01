@@ -70,6 +70,22 @@ def compare(label: Label, page: Page) -> Comparison:
     return Comparison(label.key, Outcome.REFUSED, refusal)
 
 
+def runnable(label: Label, page: Page) -> Program | None:
+    """The gold program for our engine, if it runs and gives FinQA's own result."""
+    steps = parse(label.program)
+    places = [_places(step, text, label, page) for step in steps for text in _texts(step)]
+    expected = execute(steps, page.raw.table) if all(places) else None
+    for reading in islice(product(*places), MOST_READINGS):
+        program = _program(steps, reading)
+        try:
+            result = calculate(program, page.evidence)
+        except CalculationError:
+            continue
+        if expected is not None and _same(result.value, expected):
+            return program
+    return None
+
+
 def _texts(step: BenchmarkStep) -> tuple[str, ...]:
     return (step.first,) if step.op in TABLE_OPERATIONS else (step.first, step.second)
 

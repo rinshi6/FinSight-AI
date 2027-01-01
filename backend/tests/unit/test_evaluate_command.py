@@ -38,7 +38,7 @@ def test_there_is_no_way_to_ask_for_test_questions(monkeypatch: pytest.MonkeyPat
 
 
 def result(run_id: str, category: Category, errors: int = 0) -> tuple[Any, ...]:
-    prediction = Prediction(QUESTIONS[0], Decimal("0.3"), ("table_1",), (), 1)
+    prediction = Prediction(QUESTIONS[0], Decimal("0.3"), ("table_1",), (), 1, warnings=("years",))
     match = {"correct": int(category is Category.CORRECT), "questions": 1}
     calls = {"outcomes": {"error": errors} if errors else {"ok": 1}, "not_made": 0}
     summary = {"run_id": run_id, "answer_match": match, "calls": calls}
@@ -56,6 +56,7 @@ def test_a_stored_result_is_compared_and_never_replaced(tmp_path: Path) -> None:
         "category": "correct",
         "sources": ["table_1"],
         "outcome": "not made",
+        "warnings": ["years"],
     }
 
     assert "the same result" in evaluate.store(path, *result("two", Category.CORRECT))

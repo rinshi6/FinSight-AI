@@ -86,7 +86,7 @@ class CalculationOut(BaseModel):
 @router.post("/calculate")
 def run_calculation(request: Request, body: CalculateIn) -> CalculationOut:
     """Check a calculation, run it with exact decimals, and cite every number it used."""
-    evidence = list(_load_evidence(request, _operands(body)))
+    evidence = list(load_evidence(request, _operands(body)))
     try:
         result = _calculate(body, evidence)
     except CalculationError as error:
@@ -110,7 +110,7 @@ def _operands(body: CalculateIn) -> Iterator[Operand]:
         yield from body.formula.inputs.values()
 
 
-def _load_evidence(request: Request, operands: Iterable[Operand]) -> Iterator[EvidenceUnit]:
+def load_evidence(request: Request, operands: Iterable[Operand]) -> Iterator[EvidenceUnit]:
     """Every cited page. A page that does not exist is reported by the engine."""
     cited = {(operand.source_id or "").partition("#")[0] for operand in operands}
     # PostgreSQL cannot store the character with code zero, so no page has it in its ID.

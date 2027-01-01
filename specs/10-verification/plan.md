@@ -28,7 +28,7 @@
 | `share` | "What percentage of" gives less than 0% or more than 100% |
 | `result_kind` | The question asks for a percentage and the result is not one |
 
-Rules are written with train programs. Dev is only used for the report and the runs.
+Rules are written with train programs and with our stored answers for dev in view, so new questions may show slightly lower rates. The test split stays unseen.
 
 ## Risks
 

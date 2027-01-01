@@ -25,6 +25,7 @@ PYTEST = ["pytest", "-q", "-p", "no:cacheprovider", "-m"]
 # Calculations and scoring must stay tested (NFR-09). The unit tests alone have to reach it.
 COVERAGE = [
     "--cov=app.calculation",
+    "--cov=app.verification",
     "--cov=app.evaluation.benchmark",
     "--cov-report=term-missing:skip-covered",
     "--cov-fail-under=90",

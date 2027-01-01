@@ -6,16 +6,20 @@ number in the model's own words is dropped unless the user or the page said it f
 
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict
 
+from app.calculation import display
 from app.calculation.engine import Calculation, calculate, look_up
 from app.calculation.program import CalculationError, ErrorCode, Operand, Program, ResultKind, Step
+from app.calculation.quantity import CONTEXT, ONE
 from app.llm.gateway import Budget, CallRecord, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt, load_prompt
+from app.normalization.numbers import SCALES
 from app.normalization.pages import EvidenceUnit
+from app.verification.checks import HARD, Check, verify
 from app.workflow.evidence_text import page_text, user_message
 
 PLAN_PROMPT = "plan_program.v1"
@@ -23,6 +27,7 @@ UNVERIFIED = (
     "The arithmetic and the cited numbers are checked. Whether these are the right numbers "
     "for the question has not been verified."
 )
+ASKED_UNIT = re.compile(r"\bin (?:us )?(?:\$ ?)?(thousand|million|billion)s?\b", re.IGNORECASE)
 
 Operation = Literal[
     "add",
@@ -79,6 +84,7 @@ class Answer:
     reason: Literal["evidence_missing", "calculation_refused", "no_usable_reply"] | None
     limitations: tuple[str, ...]
     calls: tuple[CallRecord, ...]
+    checks: tuple[Check, ...] = ()
 
 
 def answer_question(
@@ -114,27 +120,48 @@ def carry_out(
             text = f"{text} Missing: {plan.missing}"
         return Answer("abstained", text, None, "evidence_missing", (), calls)
     try:
-        result = _run(plan, documents, units)
+        program, result = _run(plan, documents, units)
+        result = _in_asked_unit(question, result)
+        checks = verify(question, program, result, units)
+        if failed := [check for check in checks if check.name in HARD and not check.passed]:
+            raise CalculationError(ErrorCode.OPERAND_MISMATCH, failed[0].detail)
     except CalculationError as error:
-        text = f"The planned calculation was refused: {error.message}."
+        text = f"The planned calculation was refused: {error.message.rstrip('.')}."
         return Answer("abstained", text, None, "calculation_refused", (), calls)
     limitations = (*result.limitations, UNVERIFIED)
-    return Answer("answered", result.display, result, None, limitations, calls)
+    return Answer("answered", result.display, result, None, limitations, calls, checks)
 
 
-def _run(plan: PlanReply, documents: Mapping[str, str], units: list[EvidenceUnit]) -> Calculation:
+def _in_asked_unit(question: str, result: Calculation) -> Calculation:
+    """ "In millions" in the question gives a result in millions, if its scale is known."""
+    asked = {name.lower() for name in ASKED_UNIT.findall(question)}
+    scale = result.unit_multiplier
+    if len(asked) != 1 or isinstance(result.value, bool) or scale in (None, ONE):
+        return result
+    assert scale is not None  # noqa: S101 - for mypy
+    wanted = SCALES[asked.pop()]
+    value = CONTEXT.multiply(result.value, CONTEXT.divide(scale, wanted))
+    text = display.as_text(value, "number", result.currency, wanted)
+    return replace(result, value=value, unit_multiplier=wanted, display=text)
+
+
+def _run(
+    plan: PlanReply, documents: Mapping[str, str], units: list[EvidenceUnit]
+) -> tuple[Program, Calculation]:
     if plan.decision == "look_up":
-        return look_up(_operand(plan.value, documents) if plan.value else None, units)
+        found = look_up(_operand(plan.value, documents) if plan.value else None, units)
+        return Program(steps=[], result_kind=found.result_kind), found
     steps = [
         Step(op=step.op, args=[_operand(arg, documents) for arg in step.args[:10]])
         for step in plan.steps[:100]
     ]
-    result = calculate(Program(steps=steps, result_kind=plan.result_kind), units)
+    program = Program(steps=steps, result_kind=plan.result_kind)
+    result = calculate(program, units)
     if len({each.source_id.partition("/")[0] for each in result.citations}) > 1:
         raise CalculationError(
             ErrorCode.OPERAND_MISMATCH, "the numbers come from different companies"
         )
-    return result
+    return program, result
 
 
 def _operand(planned: PlanOperand, documents: Mapping[str, str]) -> Operand:

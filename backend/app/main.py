@@ -5,7 +5,7 @@ import sys
 import uvicorn
 from fastapi import Depends, FastAPI
 
-from app.api import calculate, chat, documents, health, search
+from app.api import calculate, chat, documents, health, search, verify
 from app.api.strict import refuse_unknown_parameters
 from app.core.database import create_db_engine
 from app.core.errors import add_error_handlers
@@ -37,6 +37,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(documents.router, prefix="/api/v1")
     app.include_router(calculate.router, prefix="/api/v1")
+    app.include_router(verify.router, prefix="/api/v1")
     app.include_router(search.router, prefix="/api/v1")
     app.include_router(chat.router, prefix="/api/v1")
     return app

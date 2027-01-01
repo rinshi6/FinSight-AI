@@ -10,6 +10,7 @@ from app.ingestion.finqa import load_finqa
 from app.llm.gateway import Budget, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
+from app.verification.checks import Check
 from app.workflow.answer import PlanReply, answer_question
 from app.workflow.evidence_text import page_text
 from plans import DOC, EVIDENCE, GROWTH, plan, record, source
@@ -57,6 +58,55 @@ def test_a_program_becomes_a_cited_answer() -> None:
     ]
     assert "not been verified" in answer.limitations[-1]
     assert len(answer.calls) == 1
+
+
+def looked_up(question: str, short_id: str = "table_1_c1", raw: str = "$ 650") -> Any:
+    return ask(PlannedModel(plan(decision="look_up", value=source(short_id, raw))), question)
+
+
+def test_the_result_is_given_in_the_unit_that_was_asked_for() -> None:
+    answer = looked_up("what was the revenue in 2023 , in billions?")
+    result = answer.calculation
+
+    assert (result.value, result.unit_multiplier) == (Decimal("0.65"), Decimal(10**9))
+    assert answer.text == "$ 0.65 billion"
+    assert result.citations[0].value == Decimal(650)  # the source stays as printed
+    assert all(check.passed for check in answer.checks)
+
+
+@pytest.mark.parametrize(
+    ("question", "short_id", "raw", "text"),
+    [
+        ("what was the revenue in 2023?", "table_1_c1", "$ 650", "$ 650 million"),
+        ("what was the revenue in millions?", "table_1_c1", "$ 650", "$ 650 million"),
+        ("is it in millions or in billions?", "table_1_c1", "$ 650", "$ 650 million"),
+        ("what was the margin , in millions?", "table_2_c1", "12%", "12%"),
+        ("which note is it , in millions?", "text_2", "14", "14"),  # its scale is not stated
+    ],
+)
+def test_the_unit_stays_if_there_is_nothing_to_convert(
+    question: str, short_id: str, raw: str, text: str
+) -> None:
+    assert looked_up(question, short_id, raw).text == text
+
+
+def test_an_answer_names_its_checks() -> None:
+    good, doubtful = ask(PlannedModel(GROWTH)), looked_up("what was the revenue in 2010?")
+
+    assert [check.name for check in good.checks][:2] == ["sources", "recalculation"]
+    assert all(check.passed for check in good.checks)
+    assert doubtful.status == "answered"  # a hint is not proof, so the answer stays
+    assert [check.name for check in doubtful.checks if not check.passed] == ["years"]
+
+
+def test_a_failed_hard_check_is_a_refusal(monkeypatch: pytest.MonkeyPatch) -> None:
+    failed = (Check("recalculation", False, "A second calculation gives a different result."),)
+    monkeypatch.setattr("app.workflow.answer.verify", lambda *_: failed)
+    answer = ask(PlannedModel(GROWTH))
+
+    assert (answer.status, answer.reason) == ("abstained", "calculation_refused")
+    assert answer.text.endswith("A second calculation gives a different result.")
+    assert answer.calculation is None
 
 
 def test_a_single_number_can_be_looked_up() -> None:

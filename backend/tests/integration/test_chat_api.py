@@ -114,7 +114,21 @@ def test_an_answer_comes_with_its_calculation_and_sources(app: FastAPI) -> None:
         f"{ID}#table_1_c2",
     ]
     assert "not been verified" in body["limitations"][-1]
+    assert [check["name"] for check in body["checks"]] == [
+        "sources", "recalculation", "years", "direction", "share", "result_kind",
+    ]  # fmt: skip
+    assert all(check == check | {"passed": True, "detail": ""} for check in body["checks"])
     assert body["cost_usd"] == "0.0004321"
+
+
+def test_an_answer_that_does_not_fit_the_question_comes_with_a_warning(app: FastAPI) -> None:
+    question = QUESTION | {"question": "How much did revenue grow from 2010 to 2011?"}
+    body = send(app, PlannedModel(GROWTH), question).json()
+
+    assert body["status"] == "answered"
+    [warning] = [check for check in body["checks"] if not check["passed"]]
+    assert warning["name"] == "years"
+    assert "2010, 2011" in warning["detail"]
 
 
 def test_the_question_and_its_call_are_recorded(app: FastAPI, database: Engine) -> None:
