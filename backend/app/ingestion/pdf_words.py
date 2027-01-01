@@ -10,6 +10,7 @@ import pypdfium2.raw as raw
 
 # Within a word, letters nearly touch. In font sizes.
 LETTER_GAP = 0.2
+NO_GAP = 0.05  # some programs write a space without width after each letter
 
 LINE_HYPHEN = "\x02"  # how pdfium reports a hyphen at the end of a line
 
@@ -44,7 +45,7 @@ def open_pdf(content: bytes) -> Iterator[pdfium.PdfDocument]:
 
 def rules_of(page: pdfium.PdfPage) -> list[Rule]:
     """The thin lines of a page. Many programs draw one line as several pieces that touch."""
-    boxes = [o.get_bounds() for o in page.get_objects([raw.FPDF_PAGEOBJ_PATH], max_depth=3)]
+    boxes = [_box_on_page(o) for o in page.get_objects([raw.FPDF_PAGEOBJ_PATH], max_depth=3)]
     pieces = sorted((round(y0), x0, x1) for x0, y0, x1, y1 in boxes if y1 - y0 < 4)
     rules: list[Rule] = []
     for y, x0, x1 in pieces:
@@ -55,6 +56,14 @@ def rules_of(page: pdfium.PdfPage) -> list[Rule]:
     return [rule for rule in rules if rule.x1 - rule.x0 > 15]
 
 
+def _box_on_page(item: pdfium.PdfObject) -> tuple[float, float, float, float]:
+    """An embedded drawing has its own scale and place."""
+    box, drawing = item.get_bounds(), item.container
+    while drawing is not None:
+        box, drawing = drawing.get_matrix().on_rect(*box), drawing.container
+    return box
+
+
 def words_of(page: pdfium.PdfPage) -> list[Word]:
     text = page.get_textpage()
     x, y = ctypes.c_double(), ctypes.c_double()
@@ -62,11 +71,11 @@ def words_of(page: pdfium.PdfPage) -> list[Word]:
     box = raw.FS_RECTF()
     matrix = raw.FS_MATRIX()
     words: list[Word] = []
-    open_word = False
+    open_word = space = False
     for i in range(text.count_chars()):
         letter = chr(raw.FPDFText_GetUnicode(text.raw, i)).replace(LINE_HYPHEN, "-")
         if letter.isspace() or not letter.isprintable():
-            open_word = False
+            space = True
             continue
         raw.FPDFText_GetLooseCharBox(text.raw, i, box)
         raw.FPDFText_GetCharOrigin(text.raw, i, x, y)
@@ -80,10 +89,12 @@ def words_of(page: pdfium.PdfPage) -> list[Word]:
             last is None
             or abs(last.y - y.value) > 0.1 * size
             or not -size < box.left - last.x1 < LETTER_GAP * size
+            or (space and not -0.15 * size < box.left - last.x1 < NO_GAP * size)
         ):
             last = Word("", box.left, box.right, y.value, size, box.right)
             words.append(last)
             open_word = True
+        space = False
         last.text += letter
         last.x1 = max(last.x1, box.right)
         if letter not in ")%":

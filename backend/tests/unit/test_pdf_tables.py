@@ -221,3 +221,92 @@ def test_titles_in_the_middle_of_the_page_are_no_second_text_column() -> None:
     ]  # fmt: skip
     (table,) = layout(*titles, *rows).tables
     assert [line[0] for line in table[1:]] == names
+
+
+def test_words_between_label_and_numbers_are_a_column() -> None:
+    names = [
+        Put(200, 700, "Interest"),
+        *(Put(x, 700, y) for x, y in ((378, "2026"), (458, "2025"))),
+    ]
+    notes = [
+        put
+        for i, paid in enumerate(("Quarterly", "Yearly", "%"))
+        for put in (
+            *row(685 - 15 * i, f"Notes {chr(65 + i)}", "3", "8"),
+            Put(200, 685 - 15 * i, paid),
+        )
+    ]
+    # A word of this label starts right at the place of the column.
+    label = "Total in all parts, payable until July"
+    total = [*row(640, "", "9", "24"), Put(98, 640, label)]
+    assert layout(*names, *notes, *total).tables == (
+        (
+            ("", "Interest", "2026", "2025"),
+            ("Notes A", "Quarterly", "3", "8"),
+            ("Notes B", "Yearly", "3", "8"),
+            ("Notes C", "%", "3", "8"),
+            (label, "", "9", "24"),
+        ),
+    )
+
+
+def test_years_beside_a_title_of_two_lines_are_found() -> None:
+    title = [Put(50, 729, "Well costs"), Put(50, 723, "(millions of dollars)", size=6.5)]
+    years = [Put(378, 727, "2024", size=6.5), Put(458, 727, "2023", size=6.5)]
+    rows = [p for i in range(3) for p in row(700 - 12 * i, f"Plan {i}", "3", "8")]
+    assert layout(*title, *years, *rows).tables[0][0][1:] == ("2024", "2023")
+
+
+def test_a_number_beside_large_text_is_no_note_mark() -> None:
+    large = Put(20, 667, "S", size=30)
+    assert layout(large, *row(672, "Sales", "(70)", "(21)"), *STATEMENT[6:]).tables[0][1][1:] == (
+        "(70)",
+        "(21)",
+    )
+
+
+def test_a_label_above_and_below_its_numbers_is_one_label() -> None:
+    last = [Put(50, 613, "Production"), *row(610, "", "7", "8"), Put(50, 607, "(barrels)", size=7)]
+    assert layout(*STATEMENT, *last).tables[0][-1] == ("Production (barrels)", "7", "8")
+
+
+def test_lines_in_an_embedded_drawing_are_at_their_place_on_the_page() -> None:
+    with open_pdf(make_pdf([Draw(360, 404, 708)], in_form=True)) as pdf:
+        (rule,) = rules_of(pdf[0])
+    assert (round(rule.x0), round(rule.x1), rule.y) == (360, 404, 708)
+
+
+def test_the_page_number_is_no_row() -> None:
+    foot = [Put(50, 595, "See the notes."), Put(260, 585, "58")]
+    (table,) = layout(*STATEMENT, *foot).tables
+    assert table[-1] == ("Total assets", "364,980", "352,583")
+
+
+def test_spaces_without_width_do_not_cut_a_number() -> None:
+    spaced = [Put(50, 610, "W e l l s", space=-2.5), Put(385, 610, "5 3 3", space=-3.1)]
+    assert layout(*STATEMENT, *spaced, right(480, 610, "4")).tables[0][-1] == ("Wells", "533", "4")
+
+
+def test_several_headers_far_above_the_first_section_are_found() -> None:
+    names = [Put(380, 725, "Gross", size=6.5), Put(460, 725, "Net", size=6.5)]
+    rows = [p for i in range(3) for p in row(690 - 12 * i, f"Plan {i}", "3", "8")]
+    (table,) = layout(*names, Put(50, 702, "Subsidiaries"), *rows).tables
+    assert table[:2] == (("", "Gross", "Net"), ("Subsidiaries", "", ""))
+
+
+def test_a_range_of_years_is_a_header() -> None:
+    years = [Put(378, 700, "2030"), Put(438, 700, "2031-2035")]
+    rows = [p for i in range(3) for p in row(685 - 15 * i, f"Plan {i}", "30", "88")]
+    (table,) = layout(*years, *rows).tables
+    assert table[:2] == (("", "2030", "2031-2035"), ("Plan 0", "30", "88"))
+
+
+def test_a_header_that_touches_the_next_one_does_not_hide_the_others() -> None:
+    names = [Put(300, 700, "Shares"), Put(390, 700, "Treasury shares, Total")]
+    rows = [
+        put
+        for i in range(3)
+        for put in (*row(685 - 15 * i, f"Plan {i}", "3", "8"), right(325, 685 - 15 * i, "4"))
+    ]
+    (table,) = layout(*names, *rows, Draw(50, 482, 682)).tables
+    assert table[0][1] == "Shares"

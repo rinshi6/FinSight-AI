@@ -16,7 +16,7 @@ NUMBER = r"[($€£+-]*(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?[)%]*"
 DASH = r"[—\u2013-]+%?"
 VALUE = re.compile(f"(?:{NUMBER}|{DASH})(?:[\u2013-]{NUMBER})?|N/?[AM]", re.IGNORECASE)
 THOUSANDS = re.compile(r"\(?-?\d{1,3}(?: \d{3})+\)?")  # 1 234, as some Europeans write it
-YEAR = re.compile(r"(?:19|20)\d\d")
+YEAR = re.compile(r"(?:19|20)\d\d(?:[\u2013-](?:19|20)\d\d)?")
 OPENING = {"$", "€", "£", "(", "$(", "-"}
 CLOSING = {")", "%", ")%"}
 DASHES = {"-", "\u2013", "—"}
@@ -86,6 +86,7 @@ class Row:
     line: Line
     label: list[Word]
     values: list[Value] = field(default_factory=list)
+    words: dict[int, str] = field(default_factory=dict)  # cells of the columns without numbers
 
 
 @dataclass
@@ -125,7 +126,10 @@ def _lines(words: list[Word]) -> list[Line]:
 def _is_raised(word: Word, below: list[Word]) -> bool:
     """A small mark such as (a), which points to a note."""
     return bool(NOTE_MARK.fullmatch(word.text)) and any(
-        word.size < 0.75 * w.size and word.y - w.y < 0.7 * w.size for w in below
+        word.size < 0.75 * w.size
+        and word.y - w.y < 0.7 * w.size
+        and max(word.x0 - w.x1, w.x0 - word.x1) < 2 * w.size
+        for w in below
     )
 
 
@@ -227,6 +231,8 @@ def _row(line: Line) -> Row:
         k = len(label) - [w.text for w in reversed(label)].index("$") - 1
         if all(_is_value(w) for w in label[k:]):
             label, numbers = label[:k], [label[k:], *numbers]
+    while numbers and [w.text for w in numbers[0]] == ["%"]:
+        label, numbers = [*label, *numbers[0]], numbers[1:]  # a column with units
     row = Row(line, label)
     opening: Word | None = None
     for part in numbers:
@@ -290,12 +296,13 @@ def _read_region(rows: list[Row], rules: Sequence[Rule]) -> list[Line | Table]:
         start, end = found
         while start < end and (_is_year_row(rows[start], 1) or _is_scale_note(rows[start])):
             start += 1
-        columns = _columns(rows[start:end])
+        words = _word_columns(rows[start:end])
+        columns = [*words, *_columns(rows[start:end])]
         top = _header_start(rows[done:end], start - done, columns, rules) + done
         blocks += [row.line for row in rows[done:top]]
         while start > top and _is_section(rows[start - 1], columns):
             start -= 1
-        blocks.append(_table(rows[top:start], rows[start:end], columns, rules))
+        blocks.append(_table(rows[top:start], rows[start:end], columns, len(words), rules))
         done = end
     return blocks + [row.line for row in rows[done:]]
 
@@ -310,6 +317,11 @@ def _next_table(rows: list[Row], start: int) -> tuple[int, int] | None:
             end += 1
             if rows[end - 1].values:
                 last = end
+        if _is_page_number(rows[last - 1], rows[start : last - 1]):
+            last = max((i + 1 for i in range(start, last - 1) if rows[i].values), default=start + 1)
+        # The end of a label can stand a little lower than its numbers.
+        while last < len(rows) and not rows[last].values and _is_close(rows[last - 1], rows[last]):
+            last += 1
         counts = [len(row.values) for row in rows[start:last] if not _is_year_row(row, 1)]
         counts = [count for count in counts if count]
         under_years = len(counts) == 1 and _is_year_row(rows[start]) and counts[0] >= 2
@@ -317,6 +329,48 @@ def _next_table(rows: list[Row], start: int) -> tuple[int, int] | None:
             return start, last
         start = last
     return None
+
+
+def _word_columns(rows: list[Row]) -> list[Column]:
+    """Move words between the labels and the numbers, such as "Semi-annually", into own columns."""
+    full = [row for row in rows if row.values and not _is_year_row(row)]
+    starts: list[float] = []
+    for row in full:
+        parts = _segments(row.label)
+        named = (any(len(w.text) > 2 for w in part) for part in parts)  # not only a number or dot
+        starts += [
+            part[0].x0 for part in parts[next((i + 1 for i, n in enumerate(named) if n), 1) :]
+        ]
+    places: list[float] = []
+    for x in sorted(starts):
+        alike = sum(0 <= other - x <= 3 for other in starts)
+        if alike >= max(2, 0.3 * len(full)) and (not places or x - places[-1] > 3):
+            places.append(x)
+    columns = [Column(x, x) for x in places]
+    for k in reversed(range(len(columns))):
+        column = columns[k]
+        for row in full:
+            cells = [part[0] for part in _segments(row.label)[1:]]
+            cut = next((row.label.index(w) for w in cells if -1 < w.x0 - column.x0 <= 3), None)
+            if cut:
+                row.words[k] = join(w.text for w in row.label[cut:])
+                column.edge = max(column.edge, row.label[-1].x1)
+                row.label = row.label[:cut]
+    return columns
+
+
+def _is_page_number(row: Row, others: list[Row]) -> bool:
+    edges = [value.edge for other in others for value in other.values]
+    return (
+        len(row.values) == 1
+        and bool(re.fullmatch(r"\d{1,3}", row.values[0].text))
+        and bool(edges)
+        and all(abs(row.values[0].edge - edge) > 6 for edge in edges)
+    )
+
+
+def _is_close(above: Row, below: Row) -> bool:
+    return above.line.y - below.line.y < 0.6 * below.line.size
 
 
 def _continues(rows: list[Row], start: int, last: int, end: int) -> bool:
@@ -376,20 +430,29 @@ def _header_start(rows: list[Row], start: int, columns: list[Column], rules: Seq
         line = rows[i].line
         parts = _segments(line.words)
         above = [part for part in parts if _is_over_numbers(part, columns)]
-        gap = (line.y - rows[i + 1].line.y) / line.size
-        clear = bool(above) and all(
-            YEAR.search(part[-1].text) or _rules_under(part, columns, rules) for part in above
-        )
+        gap = (line.y - rows[i + 1].line.y) / max(line.size, rows[i + 1].line.size)
+        # A title of two lines can stand beside the years.
+        beside = [r.line for r in rows[max(0, i - 1) : i + 1] if r.line.y - line.y < line.size]
+        clear = any(_is_clear_header(other, columns, rules) for other in beside)
+        clear = clear or (len(above) > 1 and top == start)  # the first line with several headers
         if gap > (HEADER_DISTANCE if clear else HEADER_GAP_BELOW):
             break
         if any(p[0].x0 < numbers - 20 and p[-1].x1 > columns[0].edge + 15 for p in parts):
             break
         narrow = _segments(line.words, HEADER_GAP)
-        if not _is_scale_note(rows[i]) and any(_is_title(p, columns, rules) for p in narrow):
+        alone = [part for part in narrow if _is_over_numbers(part, columns)]
+        if len(alone) == 1 and not _is_scale_note(rows[i]) and _is_title(alone[0], columns, rules):
             break
         if above or _is_scale_note(rows[i]):
             top = i
     return top
+
+
+def _is_clear_header(line: Line, columns: list[Column], rules: Sequence[Rule]) -> bool:
+    above = [part for part in _segments(line.words) if _is_over_numbers(part, columns)]
+    return bool(above) and all(
+        YEAR.search(part[-1].text) or _rules_under(part, columns, rules) for part in above
+    )
 
 
 def _is_title(part: list[Word], columns: list[Column], rules: Sequence[Rule]) -> bool:
@@ -427,7 +490,11 @@ def _is_section(row: Row, columns: list[Column]) -> bool:
 
 
 def _table(
-    headers: list[Row], body: list[Row], columns: list[Column], rules: Sequence[Rule]
+    headers: list[Row],
+    body: list[Row],
+    columns: list[Column],
+    first: int,  # the first column with numbers
+    rules: Sequence[Rule],
 ) -> Table:
     title: list[str] = []
     names: list[list[str]] = [[] for _ in columns]
@@ -462,9 +529,9 @@ def _table(
             else:
                 waiting.append(label)
             continue
-        cells = ["" for _ in columns]
+        cells = [row.words.get(k, "") for k in range(len(columns))]
         for value in row.values:
-            k = _nearest(value, columns)
+            k = first + _nearest(value, columns[first:])
             cells[k] = f"{cells[k]} {value.text}".strip()
         rows.append((join([*waiting, label]), *cells))
         waiting = []

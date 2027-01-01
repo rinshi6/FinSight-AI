@@ -14,6 +14,7 @@ class Put:
     y: float  # from the bottom, like in a PDF
     text: str
     size: float = 9
+    space: float = 0  # added to the width of each space
 
 
 @dataclass(frozen=True)
@@ -31,16 +32,26 @@ def right(edge: float, y: float, text: str, size: float = 9) -> Put:
     return Put(edge - sum(WIDTHS[c] for c in digits) * size / 1000, y, text, size)
 
 
-def make_pdf(*pages: Sequence[Put | Draw]) -> bytes:
+def make_pdf(*pages: Sequence[Put | Draw], in_form: bool = False) -> bytes:
+    """With in_form, each page is one embedded drawing at half its size, as some programs do."""
     objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b""]
     objects.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
     kids = []
     for page in pages:
-        stream = b"\n".join(_show(put) for put in page)
+        stream, form = b"\n".join(_show(put) for put in page), b""
+        if in_form:
+            stream = b"2 0 0 2 0 0 cm\n" + stream
+            objects.append(
+                b"<< /Type /XObject /Subtype /Form /BBox [0 0 1224 1584] /Length %d"
+                b" /Resources << /Font << /F1 3 0 R >> >> >>\nstream\n%s\nendstream"
+                % (len(stream), stream)
+            )
+            form = b" /XObject << /X1 %d 0 R >>" % len(objects)
+            stream = b"q 0.5 0 0 0.5 0 0 cm /X1 Do Q"
         objects.append(b"<< /Length %d >>\nstream\n%s\nendstream" % (len(stream), stream))
         objects.append(
             b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents %d 0 R"
-            b" /Resources << /Font << /F1 3 0 R >> >> >>" % len(objects)
+            b" /Resources << /Font << /F1 3 0 R >>%s >> >>" % (len(objects), form)
         )
         kids.append(b"%d 0 R" % len(objects))
     objects[1] = b"<< /Type /Pages /Kids [%s] /Count %d >>" % (b" ".join(kids), len(kids))
@@ -59,4 +70,10 @@ def _show(put: Put | Draw) -> bytes:
     if isinstance(put, Draw):
         return b"%g %g %g 0.5 re f" % (put.x0, put.y, put.x1 - put.x0)
     text = put.text.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)")
-    return b"BT /F1 %g Tf %g %g Td (%s) Tj ET" % (put.size, put.x, put.y, text.encode("latin-1"))
+    return b"BT /F1 %g Tf %g Tw %g %g Td (%s) Tj ET" % (
+        put.size,
+        put.space,
+        put.x,
+        put.y,
+        text.encode("latin-1"),
+    )
