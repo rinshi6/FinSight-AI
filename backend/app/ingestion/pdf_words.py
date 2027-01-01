@@ -58,7 +58,8 @@ def rules_of(page: pdfium.PdfPage) -> list[Rule]:
 
 def _box_on_page(item: pdfium.PdfObject) -> tuple[float, float, float, float]:
     """An embedded drawing has its own scale and place."""
-    box, drawing = item.get_bounds(), item.container
+    box: tuple[float, float, float, float] = item.get_bounds()
+    drawing = item.container
     while drawing is not None:
         box, drawing = drawing.get_matrix().on_rect(*box), drawing.container
     return box
