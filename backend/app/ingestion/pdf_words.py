@@ -1,0 +1,81 @@
+"""Reads the words of a PDF page with their places."""
+
+import ctypes
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
+
+import pypdfium2 as pdfium
+import pypdfium2.raw as raw
+
+# Within a word, letters nearly touch. In font sizes.
+LETTER_GAP = 0.2
+
+
+@dataclass
+class Word:
+    text: str
+    x0: float
+    x1: float
+    y: float  # the baseline, from the bottom of the page
+    size: float
+    edge: float  # where its last digit ends, because a closing bracket or % hangs over
+
+
+@dataclass(frozen=True)
+class Rule:
+    """A thin line drawn across the page."""
+
+    x0: float
+    x1: float
+    y: float
+
+
+@contextmanager
+def open_pdf(content: bytes) -> Iterator[pdfium.PdfDocument]:
+    pdf = pdfium.PdfDocument(content)
+    try:
+        yield pdf
+    finally:
+        pdf.close()
+
+
+def rules_of(page: pdfium.PdfPage) -> list[Rule]:
+    boxes = (o.get_bounds() for o in page.get_objects(filter=[raw.FPDF_PAGEOBJ_PATH], max_depth=3))
+    return [Rule(x0, x1, y0) for x0, y0, x1, y1 in boxes if y1 - y0 < 3 and x1 - x0 > 15]
+
+
+def words_of(page: pdfium.PdfPage) -> list[Word]:
+    text = page.get_textpage()
+    x, y = ctypes.c_double(), ctypes.c_double()
+    # The box with the space around a letter. Without it, a narrow 1 seems to stand alone.
+    box = raw.FS_RECTF()
+    matrix = raw.FS_MATRIX()
+    words: list[Word] = []
+    open_word = False
+    for i in range(text.count_chars()):
+        letter = chr(raw.FPDFText_GetUnicode(text.raw, i))
+        if letter.isspace() or not letter.isprintable():
+            open_word = False
+            continue
+        raw.FPDFText_GetLooseCharBox(text.raw, i, box)
+        raw.FPDFText_GetCharOrigin(text.raw, i, x, y)
+        raw.FPDFText_GetMatrix(text.raw, i, matrix)
+        if abs(matrix.b) > abs(matrix.a):  # text that runs up or down the margin
+            open_word = False
+            continue
+        size = raw.FPDFText_GetFontSize(text.raw, i) * (abs(matrix.d) or 1)
+        last = words[-1] if open_word else None
+        if (
+            last is None
+            or abs(last.y - y.value) > 0.1 * size
+            or not -size < box.left - last.x1 < LETTER_GAP * size
+        ):
+            last = Word("", box.left, box.right, y.value, size, box.right)
+            words.append(last)
+            open_word = True
+        last.text += letter
+        last.x1 = max(last.x1, box.right)
+        if letter not in ")%":
+            last.edge = box.right
+    return words

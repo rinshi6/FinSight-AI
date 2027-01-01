@@ -1,6 +1,6 @@
 # Tasks: Phase 11
 
-- [ ] **T1: Words and tables from a page.** `pdf_words.py`, `pdf_tables.py`. First test: a table without lines, written by the test, comes back cell by cell. AC-1
+- [x] **T1: Words and tables from a page.** `pdf_words.py`, `pdf_tables.py`. First test: a table without lines, written by the test, comes back cell by cell. AC-1
 - [ ] **T2: Tables checked by hand.** Ten for development, then at least ten from other companies, measured once. AC-1, AC-2
 - [ ] **T3: PDF to evidence.** FinQA's notation, limits, and a process of its own. First test: each refused kind of file gets its own error. AC-3, AC-4, AC-5
 - [ ] **T4: Uploads in the database.** Migration, permissions, save, process again, delete. First test: the API's login cannot delete a FinQA page. AC-7, AC-8
