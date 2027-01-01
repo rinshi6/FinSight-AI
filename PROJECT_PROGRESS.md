@@ -13,7 +13,7 @@
 | 7. Embeddings and vector retrieval | Done, owner's review of the plan open | [verification](specs/07-retrieval/verification.md) |
 | 8. Hybrid retrieval and reranking | Done, owner's review open | [verification](specs/08-hybrid/verification.md) |
 | 9. LangGraph workflow | Done, owner's review open | [verification](specs/09-workflow/verification.md) |
-| 10. Verification and citations | Not started | |
+| 10. Verification and citations | In progress | [spec](specs/10-verification/spec.md) |
 | 11. PDFs and SEC data | Not started | |
 | 12. Frontend | Not started | |
 | 13. Evaluation and error analysis | Not started | |
