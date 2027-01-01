@@ -1,0 +1,516 @@
+{"key": "dev:DVN/2007/page_58.pdf-2", "cause": "scale"}
+{"key": "dev:ETR/2011/page_341.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ETR/2004/page_213.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:PM/2017/page_38.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:JPM/2008/page_85.pdf-3", "cause": "wrong abstention"}
+{"key": "dev:PNC/2013/page_207.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:PNC/2013/page_62.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AAPL/2004/page_36.pdf-2", "cause": "other"}
+{"key": "dev:PKG/2009/page_65.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:AOS/2004/page_11.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MSI/2006/page_61.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2006/page_75.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AMAT/2013/page_18.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:SPGI/2018/page_74.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:ZBH/2003/page_58.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AMT/2005/page_105.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ETR/2015/page_131.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:PNC/2009/page_46.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:PM/2017/page_38.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:HOLX/2015/page_98.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AES/2016/page_191.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AON/2010/page_28.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:CB/2010/page_200.pdf-4", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "We added the Bermuda and the U.S. companies. The label uses Bermuda only, which the question does not say. The table header calls all columns Bermuda."}
+{"key": "dev:PM/2015/page_85.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:ZBH/2003/page_40.pdf-1", "cause": "scale"}
+{"key": "dev:LMT/2012/page_47.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MAS/2018/page_35.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:AMT/2010/page_34.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:PM/2015/page_127.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:SNPS/2006/page_69.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:GIS/2019/page_37.pdf-3", "cause": "annotation problem", "found_by_code": "wrong operation", "note": "Our answer is right, and it equals the printed answer of -3.2%. The label's program stops after the subtraction."}
+{"key": "dev:STT/2008/page_83.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CDNS/2012/page_30.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:AMAT/2014/page_35.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:LMT/2006/page_90.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MO/2012/page_44.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:EW/2016/page_79.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:SLB/2012/page_44.pdf-3", "cause": "wrong operation"}
+{"key": "dev:GS/2017/page_143.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2009/page_88.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:CDNS/2018/page_31.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:L/2015/page_59.pdf-4", "cause": "sign"}
+{"key": "dev:ILMN/2007/page_78.pdf-4", "cause": "annotation problem", "found_by_code": "other", "note": "Our answer is right: $50 million for 5,154,639 shares is $9.70. The label's result ignores 'million' and is rounded to 0.00001."}
+{"key": "dev:ADI/2011/page_81.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:AMT/2012/page_125.pdf-2", "cause": "wrong abstention"}
+{"key": "dev:AMT/2005/page_54.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AON/2009/page_48.pdf-4", "cause": "wrong abstention"}
+{"key": "dev:CDNS/2006/page_30.pdf-1", "cause": "wrong operation"}
+{"key": "dev:ALXN/2007/page_104.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AES/2016/page_191.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CB/2010/page_200.pdf-3", "cause": "wrong operation"}
+{"key": "dev:IP/2012/page_93.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:GS/2017/page_143.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:BLK/2013/page_124.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:HOLX/2007/page_129.pdf-1", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "Our answer is right: the stock was valued at $106,500 thousand. The label gives the value per share, which was not asked."}
+{"key": "dev:GPN/2009/page_70.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:LMT/2006/page_37.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2009/page_56.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:DISH/2013/page_138.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:PM/2018/page_24.pdf-2", "cause": "sign"}
+{"key": "dev:LMT/2013/page_74.pdf-1", "cause": "wrong operation"}
+{"key": "dev:AMT/2008/page_32.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:TROW/2010/page_22.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:APD/2016/page_57.pdf-2", "cause": "wrong operation"}
+{"key": "dev:GIS/2012/page_64.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:IPG/2009/page_85.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:INTC/2013/page_29.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:APD/2019/page_48.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:UNP/2015/page_24.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:ETR/2008/page_355.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:IPG/2008/page_62.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:JPM/2005/page_37.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:BLK/2014/page_119.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:ETR/2017/page_26.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:PNC/2009/page_46.pdf-4", "cause": "scale"}
+{"key": "dev:ZBH/2017/page_53.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MRO/2004/page_36.pdf-2", "cause": "other"}
+{"key": "dev:AON/2014/page_47.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MAS/2018/page_60.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ETR/2017/page_316.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:CME/2017/page_97.pdf-4", "cause": "scale"}
+{"key": "dev:AMAT/2014/page_18.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:APD/2013/page_36.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MRO/2017/page_111.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:PNC/2009/page_46.pdf-3", "cause": "other"}
+{"key": "dev:IP/2005/page_35.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:BLL/2010/page_28.pdf-3", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "The label's end value is from 2009, so it covers four years and not five. We used a later report, because the question names no year."}
+{"key": "dev:KHC/2016/page_23.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AON/2009/page_46.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:LMT/2015/page_56.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:DVN/2007/page_58.pdf-3", "cause": "scale"}
+{"key": "dev:INTC/2013/page_33.pdf-2", "cause": "wrong abstention", "found_by_code": "wrong abstention", "note": "The page has both numbers. The charge includes restructuring, and the table header calls the full-year column 'three months'."}
+{"key": "dev:ETR/2017/page_316.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:FRT/2005/page_117.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MRO/2007/page_149.pdf-1", "cause": "annotation problem", "found_by_code": "wrong operation", "note": "This is a table row and not a question."}
+{"key": "dev:AES/2016/page_191.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:STZ/2006/page_68.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:GPN/2017/page_77.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:HII/2017/page_104.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:SWKS/2006/page_81.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:FBHS/2017/page_23.pdf-1", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "The page gives this share for two segments and not for the company. The label applies one of them to all sales, and we applied the other."}
+{"key": "dev:HOLX/2008/page_84.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MRO/2015/page_18.pdf-3", "cause": "other"}
+{"key": "dev:ALXN/2007/page_104.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AES/2015/page_117.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:PPG/2011/page_70.pdf-1", "cause": "wrong operation", "found_by_code": "wrong operation", "note": "Two fair readings of 'the same trend': we repeated the change in dollars, and the label repeats the ratio."}
+{"key": "dev:BLK/2013/page_125.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:VLO/2018/page_25.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:C/2008/page_102.pdf-3", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "The question names no company. We took the change of JPMorgan, and the label is about Citigroup."}
+{"key": "dev:ETFC/2013/page_26.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:DRE/2002/page_40.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:ETR/2008/page_355.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AON/2014/page_47.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:ETR/2008/page_377.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CDNS/2006/page_30.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:UA/2015/page_71.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:RSG/2015/page_126.pdf-2", "cause": "wrong operand order"}
+{"key": "dev:GIS/2019/page_37.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ADBE/2018/page_86.pdf-2", "cause": "annotation problem", "found_by_code": "invalid program", "note": "The settlements belong to the unrecognized tax benefits, not to the valuation allowance. The label also reads a dash as zero, and our engine refuses to calculate with a dash."}
+{"key": "dev:DRE/2013/page_39.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:UNP/2006/page_37.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AES/2017/page_157.pdf-2", "cause": "wrong abstention"}
+{"key": "dev:AMT/2004/page_81.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company. The label is wrong too: it uses the amounts for 2005 and 2006, not for 2008 and 2009."}
+{"key": "dev:MS/2014/page_292.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:PPG/2011/page_70.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:PNC/2013/page_112.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:HOLX/2008/page_144.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:C/2017/page_328.pdf-3", "cause": "scale"}
+{"key": "dev:PNC/2009/page_46.pdf-1", "cause": "invalid program"}
+{"key": "dev:ETR/2011/page_324.pdf-4", "cause": "wrong evidence"}
+{"key": "dev:PM/2015/page_85.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MSI/2006/page_61.pdf-4", "cause": "wrong operation"}
+{"key": "dev:CDNS/2018/page_31.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HWM/2016/page_40.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ETR/2017/page_26.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:BDX/2019/page_45.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:UNP/2013/page_54.pdf-2", "cause": "other"}
+{"key": "dev:AWK/2013/page_132.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:MRO/2009/page_56.pdf-2", "cause": "wrong abstention"}
+{"key": "dev:IP/2006/page_32.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:LMT/2005/page_40.pdf-3", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "Our answer is the better one: the page says that letters of credit and surety bonds are to be renewed, and we divided both by the total. The label leaves the bonds out."}
+{"key": "dev:IPG/2015/page_48.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:JPM/2008/page_85.pdf-4", "cause": "invalid program"}
+{"key": "dev:DRE/2009/page_72.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:APTV/2014/page_49.pdf-2", "cause": "annotation problem", "found_by_code": "wrong abstention", "note": "The chart starts in November 2011, so it covers three years and not five. The model refused for that reason."}
+{"key": "dev:ILMN/2007/page_78.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BLK/2012/page_160.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:EW/2017/page_82.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:JPM/2008/page_85.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:APD/2018/page_59.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:UNP/2011/page_76.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:GPN/2009/page_70.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ANSS/2013/page_55.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MRO/2008/page_69.pdf-1", "cause": "invalid program"}
+{"key": "dev:ETR/2017/page_316.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HII/2017/page_47.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:RE/2015/page_33.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:GPN/2009/page_70.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:CAG/2008/page_75.pdf-1", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "The question names no company. The 2007 report and the 2008 report give different inventories for 2007, and we used the earlier one."}
+{"key": "dev:K/2013/page_62.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:UAA/2016/page_52.pdf-2", "cause": "invalid program"}
+{"key": "dev:DISCA/2012/page_39.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:ILMN/2007/page_78.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company, only the date, which is joined as 'december 302007'."}
+{"key": "dev:ETR/2016/page_418.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CDNS/2018/page_31.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:STZ/2006/page_68.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:LMT/2015/page_54.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:RSG/2015/page_126.pdf-1", "cause": "sign"}
+{"key": "dev:KHC/2016/page_23.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:IPG/2008/page_21.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:BLL/2007/page_35.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:ZBH/2017/page_71.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:FIS/2007/page_94.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HUM/2017/page_133.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:PKG/2009/page_65.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MRO/2017/page_111.pdf-1", "cause": "invalid program", "found_by_code": "invalid program", "note": "The page has both numbers. The model quoted only one, and our engine refused it because of the unit 'mmboe'."}
+{"key": "dev:LLY/2018/page_63.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:APD/2013/page_32.pdf-1", "cause": "wrong operation"}
+{"key": "dev:RSG/2017/page_138.pdf-1", "cause": "scale", "found_by_code": "scale", "note": "The table prints 70% and then 30 without a percent sign, so we divided 0.70 by 30."}
+{"key": "dev:HII/2017/page_47.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MS/2014/page_267.pdf-1", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "A mistake in reading the table: we took the shares at the beginning of 2013 in place of the end."}
+{"key": "dev:AMT/2008/page_32.pdf-2", "cause": "wrong operation"}
+{"key": "dev:MRO/2008/page_69.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:CDNS/2018/page_31.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:V/2013/page_41.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:HOLX/2008/page_142.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:JPM/2005/page_37.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ETFC/2014/page_26.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:JPM/2009/page_133.pdf-2", "cause": "sign"}
+{"key": "dev:MRO/2007/page_134.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:C/2008/page_211.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AES/2003/page_52.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:STZ/2006/page_68.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:NKE/2016/page_37.pdf-2", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company or year of the report."}
+{"key": "dev:PNC/2011/page_87.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:GS/2012/page_165.pdf-3", "cause": "invalid program"}
+{"key": "dev:JPM/2018/page_110.pdf-1", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "The page has a row with averages and a row with year-end values. We averaged the first, and the label the second."}
+{"key": "dev:PNC/2011/page_78.pdf-3", "cause": "sign"}
+{"key": "dev:ILMN/2007/page_78.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:HWM/2016/page_40.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:IP/2005/page_35.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AAL/2015/page_118.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CME/2010/page_42.pdf-1", "cause": "invalid program"}
+{"key": "dev:ETFC/2013/page_26.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:FRT/2005/page_117.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HII/2014/page_69.pdf-2", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "The question gives no year or company. We used the 2018 report, and the label uses the 2013 column of the 2014 report."}
+{"key": "dev:VTR/2007/page_47.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:AAL/2015/page_118.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company. The label is right for the page."}
+{"key": "dev:JPM/2005/page_37.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:EW/2016/page_79.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:EW/2016/page_79.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:DISH/2013/page_138.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:UNP/2011/page_21.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:C/2008/page_102.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:IPG/2015/page_48.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MRO/2011/page_73.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:IPG/2015/page_37.pdf-1", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "No row is called 'total cash flow'. We used the cash from operating activities, and the label uses adjusted net income."}
+{"key": "dev:STT/2009/page_73.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MRO/2017/page_111.pdf-3", "cause": "wrong abstention"}
+{"key": "dev:DRE/2007/page_59.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AMT/2005/page_85.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CDNS/2012/page_30.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:ETR/2011/page_324.pdf-2", "cause": "annotation problem", "found_by_code": "wrong abstention", "note": "The label divides thousands by millions. The amount is in brackets, so it is a debt and not a receivable."}
+{"key": "dev:BLK/2014/page_119.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BLL/2007/page_47.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:MS/2014/page_292.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:UNP/2011/page_21.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:ETR/2011/page_341.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:C/2017/page_328.pdf-2", "cause": "wrong operation"}
+{"key": "dev:APD/2014/page_39.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:JPM/2008/page_85.pdf-2", "cause": "wrong abstention", "found_by_code": "wrong abstention", "note": "The page has both numbers, but not the finished ratio. The model did not see that it can be calculated."}
+{"key": "dev:GPN/2009/page_70.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:JPM/2007/page_147.pdf-2", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "'How much' asks for an amount, and we gave it: $19,636 million. The label gives a share of the total."}
+{"key": "dev:ETR/2008/page_355.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MRO/2006/page_33.pdf-2", "cause": "invalid program"}
+{"key": "dev:ETR/2002/page_24.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2009/page_88.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HII/2017/page_124.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:ETR/2013/page_118.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:HOLX/2008/page_142.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:IPG/2008/page_93.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:BLL/2007/page_47.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:HUM/2017/page_133.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:IPG/2008/page_93.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:EW/2016/page_94.pdf-4", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "We mixed two reports. The 2014 report gives 23.50 and the 2016 report 11.75 for the same year, exactly half."}
+{"key": "dev:APD/2014/page_44.pdf-2", "cause": "wrong operation", "found_by_code": "wrong operation", "note": "Two fair readings of 'how bigger': we gave the difference in dollars, and the label gives a percentage."}
+{"key": "dev:BLK/2017/page_122.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:INTC/2013/page_29.pdf-4", "cause": "wrong evidence"}
+{"key": "dev:KHC/2016/page_23.pdf-2", "cause": "wrong abstention"}
+{"key": "dev:BLL/2007/page_35.pdf-3", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company, only November 2007."}
+{"key": "dev:MRO/2011/page_73.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:UNP/2009/page_65.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AES/2017/page_175.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:BLL/2007/page_47.pdf-1", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "Our answer is right: 2008 through 2012 are five years. The label counts four."}
+{"key": "dev:AWK/2013/page_132.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MRO/2007/page_134.pdf-1", "cause": "wrong operation"}
+{"key": "dev:MAS/2018/page_35.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:ETR/2015/page_131.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:VNO/2012/page_84.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:VTR/2007/page_47.pdf-3", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "The question names no company. We took the repurchases of Advance Auto Parts."}
+{"key": "dev:HII/2017/page_124.pdf-2", "cause": "wrong operation", "found_by_code": "wrong evidence", "note": "The question asks for a portion. We quoted the number of shares and did not divide."}
+{"key": "dev:AES/2003/page_52.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MAS/2012/page_70.pdf-2", "cause": "wrong abstention"}
+{"key": "dev:AON/2011/page_134.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:DRE/2009/page_56.pdf-1", "cause": "sign"}
+{"key": "dev:AAL/2015/page_118.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:LMT/2012/page_47.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:AAPL/2005/page_83.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:PM/2014/page_67.pdf-3", "cause": "invalid program"}
+{"key": "dev:ETR/2013/page_118.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HOLX/2007/page_128.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:GIS/2019/page_37.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:IPG/2009/page_85.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:JPM/2018/page_110.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:MRO/2009/page_139.pdf-4", "cause": "invalid program"}
+{"key": "dev:UNP/2014/page_35.pdf-2", "cause": "scale", "found_by_code": "scale", "note": "We gave 0.4545 in millions of dollars. The label gives the same amount in dollars, 454,545."}
+{"key": "dev:RSG/2017/page_142.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:NWS/2016/page_61.pdf-1", "cause": "wrong operation"}
+{"key": "dev:JPM/2014/page_65.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AMT/2004/page_81.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AES/2016/page_185.pdf-3", "cause": "scale"}
+{"key": "dev:ETR/2015/page_131.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:IPG/2008/page_21.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MRO/2008/page_69.pdf-2", "cause": "sign", "found_by_code": "sign", "note": "The price fell, so we gave -111.42. The label gives the size of the change without a sign."}
+{"key": "dev:JPM/2013/page_209.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AON/2010/page_115.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AMT/2005/page_105.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:IPG/2015/page_37.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:PM/2017/page_38.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2004/page_26.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AES/2017/page_175.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HOLX/2007/page_128.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:AON/2010/page_115.pdf-1", "cause": "wrong operation"}
+{"key": "dev:MRO/2011/page_73.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:JKHY/2014/page_30.pdf-2", "cause": "scale"}
+{"key": "dev:ABMD/2007/page_52.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:PKG/2009/page_65.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:UPS/2006/page_32.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:CDNS/2006/page_30.pdf-4", "cause": "scale", "found_by_code": "scale", "note": "We gave the difference in points, -55.07. The label divides by 100."}
+{"key": "dev:ABMD/2004/page_26.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:UNP/2014/page_25.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ADI/2011/page_81.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AWK/2013/page_132.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AAL/2013/page_15.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:AMT/2012/page_125.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:EW/2016/page_79.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MRO/2011/page_73.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:ETR/2004/page_213.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:PNC/2009/page_41.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:AMT/2010/page_34.pdf-4", "cause": "annotation problem", "found_by_code": "other", "note": "From the highest to the lowest price is a fall of 16.1%. The label divides by the lowest price. Our answer leaves out the minus sign."}
+{"key": "dev:AON/2011/page_134.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:ETR/2016/page_418.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:GS/2016/page_70.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:TSCO/2018/page_34.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:GS/2016/page_70.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:UA/2015/page_71.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:RE/2015/page_33.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:V/2008/page_17.pdf-2", "cause": "wrong evidence", "found_by_code": "wrong evidence", "note": "The question gives no year. We used the same table from the 2010 report, and the label uses the one from 2008."}
+{"key": "dev:AON/2009/page_48.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:DRE/2002/page_40.pdf-2", "cause": "scale"}
+{"key": "dev:APD/2016/page_96.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:SLB/2012/page_44.pdf-2", "cause": "wrong operation"}
+{"key": "dev:UNP/2013/page_44.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:DVN/2014/page_85.pdf-2", "cause": "wrong abstention"}
+{"key": "dev:APD/2014/page_39.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:JPM/2007/page_157.pdf-1", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "The label's program multiplies in place of subtracting, so its result is 8,632, while the printed answer is 14%. We used the row 'total change in fair value', which leaves out new rights."}
+{"key": "dev:CAT/2017/page_85.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names Cat, but pages of Ralph Lauren and Discovery were read. The label is doubtful too: it adds 1 to the 192 countries on the page."}
+{"key": "dev:DISCA/2012/page_39.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AOS/2004/page_11.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:RE/2015/page_33.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:IPG/2015/page_48.pdf-1", "cause": "scale"}
+{"key": "dev:ETR/2016/page_418.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company. Its terms are typical of Entergy, and three other Entergy pages were read."}
+{"key": "dev:MRO/2009/page_139.pdf-3", "cause": "wrong operation"}
+{"key": "dev:APD/2018/page_59.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CME/2017/page_97.pdf-3", "cause": "invalid program", "found_by_code": "invalid program", "note": "The page writes the numbers as words ('three', 'two'). Our engine accepts digits only."}
+{"key": "dev:MRO/2009/page_56.pdf-1", "cause": "sign"}
+{"key": "dev:EW/2016/page_94.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:CB/2010/page_88.pdf-1", "cause": "wrong operand order"}
+{"key": "dev:GPN/2017/page_77.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:VTR/2007/page_47.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AMAT/2013/page_18.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:ETR/2011/page_376.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HII/2017/page_124.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ETR/2013/page_118.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:BLK/2012/page_160.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BDX/2018/page_82.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:FIS/2007/page_94.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MA/2008/page_126.pdf-2", "cause": "scale"}
+{"key": "dev:AES/2016/page_185.pdf-1", "cause": "wrong operation", "found_by_code": "wrong evidence", "note": "The question asks for a rate. We quoted the dividend of $3 million and did not divide it by the $60 million of stock."}
+{"key": "dev:OKE/2012/page_52.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:LKQ/2016/page_26.pdf-2", "cause": "scale"}
+{"key": "dev:ETR/2011/page_324.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ETR/2008/page_355.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:INTC/2013/page_33.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2014/page_35.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:JPM/2014/page_65.pdf-4", "cause": "wrong evidence"}
+{"key": "dev:SWKS/2006/page_81.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:PNC/2013/page_112.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:UNP/2015/page_35.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AMT/2008/page_32.pdf-4", "cause": "annotation problem", "found_by_code": "wrong operand order", "note": "Our answer is right: the price fell from 37.28 to 28.85, which is -22.6%. The label swaps start and end."}
+{"key": "dev:PKG/2009/page_65.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:PNC/2011/page_78.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:IPG/2008/page_62.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:TSCO/2017/page_31.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BLL/2007/page_47.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:UNP/2014/page_25.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:AES/2001/page_44.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:MSI/2006/page_61.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BLK/2013/page_124.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:SNA/2012/page_33.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:TROW/2010/page_22.pdf-3", "cause": "wrong operation"}
+{"key": "dev:AES/2017/page_157.pdf-3", "cause": "wrong abstention", "found_by_code": "wrong abstention", "note": "The page has both numbers. The model refused because the question says 'net revenue' and the page says 'total revenue'."}
+{"key": "dev:FIS/2007/page_91.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company. We answered for Zimmer, whose page has the same kind of table."}
+{"key": "dev:UNP/2009/page_65.pdf-1", "cause": "invalid program"}
+{"key": "dev:ETR/2008/page_377.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names Entergy Texas and 2007. Search found the page before it (376), and the table is on 377."}
+{"key": "dev:TROW/2010/page_22.pdf-1", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "Our answer is right: from 5.6 to 2.0 is -64.3%. The label uses 2.9, which is the company's equity in billions."}
+{"key": "dev:ETR/2011/page_376.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AES/2002/page_46.pdf-1", "cause": "invalid program"}
+{"key": "dev:AON/2014/page_47.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:BLL/2007/page_35.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:GPN/2017/page_77.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:DRE/2007/page_59.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:JPM/2007/page_147.pdf-3", "cause": "wrong operation"}
+{"key": "dev:AAL/2013/page_15.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:ALLE/2016/page_43.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:HUM/2017/page_133.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:FIS/2007/page_91.pdf-2", "cause": "wrong abstention"}
+{"key": "dev:HIG/2008/page_318.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MRO/2009/page_56.pdf-3", "cause": "sign"}
+{"key": "dev:MSI/2006/page_61.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:PNC/2011/page_87.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:SNA/2012/page_33.pdf-1", "cause": "annotation problem", "found_by_code": "wrong abstention", "note": "The page has no share price, only a return that includes dividends. The model refused for a good reason."}
+{"key": "dev:NKE/2016/page_37.pdf-1", "cause": "wrong abstention", "found_by_code": "wrong abstention", "note": "The page has both numbers, for cash with short-term investments. The question names no company and leaves the investments out."}
+{"key": "dev:SLB/2012/page_44.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:MRO/2006/page_33.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ETR/2016/page_418.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ETR/2008/page_377.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:RE/2017/page_159.pdf-1", "cause": "wrong operation"}
+{"key": "dev:HII/2017/page_124.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:PNC/2011/page_78.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:JPM/2009/page_133.pdf-1", "cause": "sign"}
+{"key": "dev:LMT/2006/page_90.pdf-2", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company. We answered correctly for Sysco, whose page has the same sentence."}
+{"key": "dev:AMT/2005/page_105.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:DISCA/2012/page_39.pdf-2", "cause": "wrong abstention", "found_by_code": "wrong abstention", "note": "The number 246 is in the table's header row, and our engine does not accept header cells as values."}
+{"key": "dev:MRO/2008/page_69.pdf-3", "cause": "wrong abstention"}
+{"key": "dev:MRO/2009/page_139.pdf-1", "cause": "wrong operation"}
+{"key": "dev:SPGI/2015/page_57.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:FBHS/2017/page_76.pdf-2", "cause": "wrong operation"}
+{"key": "dev:STT/2009/page_73.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MRO/2017/page_111.pdf-4", "cause": "wrong operation"}
+{"key": "dev:ABMD/2007/page_52.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:GPN/2017/page_77.pdf-4", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question says 'this acquisition' and names no company. We quoted another Global Payments page. The label is doubtful: the page does not say that the intangible assets are deductible."}
+{"key": "dev:SLB/2012/page_44.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:APD/2013/page_36.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ZBH/2017/page_71.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:HOLX/2008/page_84.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:GS/2016/page_77.pdf-2", "cause": "wrong operation"}
+{"key": "dev:SNPS/2006/page_69.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:STT/2008/page_83.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AAPL/2014/page_38.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AAL/2013/page_15.pdf-4", "cause": "wrong evidence"}
+{"key": "dev:ETR/2011/page_341.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:JPM/2014/page_65.pdf-5", "cause": "wrong evidence"}
+{"key": "dev:BKR/2017/page_103.pdf-2", "cause": "wrong evidence"}
+{"key": "dev:LMT/2016/page_48.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AON/2009/page_46.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company or year. We averaged the segments of FIS."}
+{"key": "dev:TROW/2010/page_22.pdf-4", "cause": "wrong abstention"}
+{"key": "dev:ETR/2011/page_376.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:VTR/2007/page_47.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:BLK/2016/page_119.pdf-2", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company. The label counts nine yearly payments of one note only."}
+{"key": "dev:BLK/2016/page_119.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AMT/2004/page_81.pdf-2", "cause": "sign", "found_by_code": "sign", "note": "The question asks for the decrease. We gave 3.4%, and the label gives -3.4%."}
+{"key": "dev:BLL/2007/page_35.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:TFX/2015/page_70.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:LMT/2010/page_42.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:JPM/2007/page_147.pdf-1", "cause": "scale"}
+{"key": "dev:IPG/2008/page_21.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:GS/2016/page_77.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:MAS/2018/page_60.pdf-1", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names the acquired firm, Kichler, but not Masco. Pages on other acquisitions were read."}
+{"key": "dev:MRO/2007/page_134.pdf-4", "cause": "wrong operation"}
+{"key": "dev:JPM/2008/page_85.pdf-5", "cause": "missed retrieval"}
+{"key": "dev:TFX/2015/page_70.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AWK/2013/page_132.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:HWM/2017/page_41.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:AMAT/2014/page_18.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:JKHY/2014/page_30.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:AAPL/2004/page_36.pdf-1", "cause": "wrong evidence"}
+{"key": "dev:PNC/2009/page_41.pdf-4", "cause": "wrong evidence"}
+{"key": "dev:DRE/2007/page_59.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:ETR/2017/page_26.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:ETR/2015/page_131.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:IPG/2008/page_21.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:VNO/2012/page_84.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:ETR/2011/page_376.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:CMCSA/2015/page_64.pdf-3", "cause": "wrong operation"}
+{"key": "dev:IP/2007/page_31.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2009/page_56.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:CAT/2017/page_85.pdf-3", "cause": "wrong abstention"}
+{"key": "dev:AAP/2012/page_12.pdf-3", "cause": "annotation problem", "found_by_code": "wrong evidence", "note": "Our answer is right and equals the printed answer, 101 stores a year. The label's program averages only the first and the last year."}
+{"key": "dev:UNP/2015/page_24.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BDX/2018/page_82.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:IP/2012/page_93.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:PPG/2011/page_70.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:ABMD/2006/page_75.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2011/page_76.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2009/page_88.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:IP/2012/page_93.pdf-4", "cause": "wrong operation"}
+{"key": "dev:ABMD/2009/page_56.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2007/page_65.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:IP/2009/page_37.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2013/page_54.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:IP/2005/page_19.pdf-3", "cause": "wrong operation"}
+{"key": "dev:UNP/2008/page_79.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BLK/2012/page_160.pdf-3", "cause": "wrong operation", "found_by_code": "wrong evidence", "note": "The question asks for a portion. We quoted the $226 million and did not divide."}
+{"key": "dev:IP/2007/page_75.pdf-3", "cause": "invalid program"}
+{"key": "dev:ANSS/2013/page_55.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:BLK/2017/page_122.pdf-1", "cause": "wrong abstention"}
+{"key": "dev:UNP/2015/page_35.pdf-2", "cause": "missed retrieval"}
+{"key": "dev:ANSS/2013/page_55.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2009/page_88.pdf-4", "cause": "invalid program"}
+{"key": "dev:ABMD/2007/page_52.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2015/page_24.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:BLK/2014/page_119.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:LKQ/2010/page_84.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:UNP/2011/page_21.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:BLK/2012/page_37.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:BLK/2013/page_124.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:APTV/2014/page_49.pdf-1", "cause": "missed retrieval"}
+{"key": "dev:IP/2005/page_35.pdf-3", "cause": "invalid program"}
+{"key": "dev:BLK/2014/page_119.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:TFX/2015/page_70.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2011/page_21.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:SNPS/2006/page_69.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:AAP/2011/page_28.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:BLK/2016/page_119.pdf-4", "cause": "wrong evidence"}
+{"key": "dev:MO/2012/page_44.pdf-4", "cause": "wrong evidence"}
+{"key": "dev:IP/2006/page_32.pdf-3", "cause": "sign"}
+{"key": "dev:ABMD/2004/page_26.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:IP/2005/page_35.pdf-4", "cause": "wrong operation"}
+{"key": "dev:VLO/2018/page_25.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2011/page_76.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:BLK/2013/page_124.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2004/page_26.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:UNP/2008/page_79.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:UNP/2013/page_54.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:UNP/2013/page_44.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:IP/2007/page_31.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:BLK/2017/page_122.pdf-3", "cause": "wrong abstention"}
+{"key": "dev:BLK/2012/page_160.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:SNPS/2006/page_69.pdf-4", "cause": "wrong abstention"}
+{"key": "dev:VRTX/2003/page_71.pdf-3", "cause": "wrong evidence"}
+{"key": "dev:APTV/2014/page_49.pdf-3", "cause": "missed retrieval"}
+{"key": "dev:ABMD/2007/page_52.pdf-4", "cause": "missed retrieval", "found_by_code": "missed retrieval", "note": "The question names no company, only the date March 31, 2007."}
+{"key": "dev:ABMD/2006/page_75.pdf-4", "cause": "missed retrieval"}
+{"key": "dev:ADI/2011/page_50.pdf-3", "cause": "wrong abstention"}
+{"key": "dev:UNP/2007/page_65.pdf-3", "cause": "missed retrieval"}

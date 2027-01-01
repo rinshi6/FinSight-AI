@@ -1,0 +1,60 @@
+{"key": "dev:CAT/2017/page_85.pdf-1", "cause": "missed retrieval", "note": "The question names Cat, but pages of Ralph Lauren and Discovery were read. The label is doubtful too: it adds 1 to the 192 countries on the page."}
+{"key": "dev:AAL/2015/page_118.pdf-1", "cause": "missed retrieval", "note": "The question names no company. The label is right for the page."}
+{"key": "dev:LMT/2006/page_90.pdf-2", "cause": "missed retrieval", "note": "The question names no company. We answered correctly for Sysco, whose page has the same sentence."}
+{"key": "dev:NKE/2016/page_37.pdf-2", "cause": "missed retrieval", "note": "The question names no company or year of the report."}
+{"key": "dev:GPN/2017/page_77.pdf-4", "cause": "missed retrieval", "note": "The question says 'this acquisition' and names no company. We quoted another Global Payments page. The label is doubtful: the page does not say that the intangible assets are deductible."}
+{"key": "dev:ETR/2008/page_377.pdf-1", "cause": "missed retrieval", "note": "The question names Entergy Texas and 2007. Search found the page before it (376), and the table is on 377."}
+{"key": "dev:AON/2009/page_46.pdf-1", "cause": "missed retrieval", "note": "The question names no company or year. We averaged the segments of FIS."}
+{"key": "dev:ABMD/2007/page_52.pdf-4", "cause": "missed retrieval", "note": "The question names no company, only the date March 31, 2007."}
+{"key": "dev:AMT/2004/page_81.pdf-1", "cause": "missed retrieval", "note": "The question names no company. The label is wrong too: it uses the amounts for 2005 and 2006, not for 2008 and 2009."}
+{"key": "dev:BLL/2007/page_35.pdf-3", "cause": "missed retrieval", "note": "The question names no company, only November 2007."}
+{"key": "dev:MAS/2018/page_60.pdf-1", "cause": "missed retrieval", "note": "The question names the acquired firm, Kichler, but not Masco. Pages on other acquisitions were read."}
+{"key": "dev:ETR/2016/page_418.pdf-1", "cause": "missed retrieval", "note": "The question names no company. Its terms are typical of Entergy, and three other Entergy pages were read."}
+{"key": "dev:ILMN/2007/page_78.pdf-1", "cause": "missed retrieval", "note": "The question names no company, only the date, which is joined as 'december 302007'."}
+{"key": "dev:BLK/2016/page_119.pdf-2", "cause": "missed retrieval", "note": "The question names no company. The label counts nine yearly payments of one note only."}
+{"key": "dev:FIS/2007/page_91.pdf-1", "cause": "missed retrieval", "note": "The question names no company. We answered for Zimmer, whose page has the same kind of table."}
+{"key": "dev:PPG/2011/page_70.pdf-1", "cause": "wrong operation", "note": "Two fair readings of 'the same trend': we repeated the change in dollars, and the label repeats the ratio."}
+{"key": "dev:CB/2010/page_200.pdf-4", "cause": "wrong evidence", "note": "We added the Bermuda and the U.S. companies. The label uses Bermuda only, which the question does not say. The table header calls all columns Bermuda."}
+{"key": "dev:V/2008/page_17.pdf-2", "cause": "wrong evidence", "note": "The question gives no year. We used the same table from the 2010 report, and the label uses the one from 2008."}
+{"key": "dev:ADBE/2018/page_86.pdf-2", "cause": "annotation problem", "note": "The settlements belong to the unrecognized tax benefits, not to the valuation allowance. The label also reads a dash as zero, and our engine refuses to calculate with a dash."}
+{"key": "dev:INTC/2013/page_33.pdf-2", "cause": "wrong abstention", "note": "The page has both numbers. The charge includes restructuring, and the table header calls the full-year column 'three months'."}
+{"key": "dev:JPM/2007/page_147.pdf-2", "cause": "annotation problem", "note": "'How much' asks for an amount, and we gave it: $19,636 million. The label gives a share of the total."}
+{"key": "dev:VTR/2007/page_47.pdf-3", "cause": "wrong evidence", "note": "The question names no company. We took the repurchases of Advance Auto Parts."}
+{"key": "dev:RSG/2017/page_138.pdf-1", "cause": "scale", "note": "The table prints 70% and then 30 without a percent sign, so we divided 0.70 by 30."}
+{"key": "dev:C/2008/page_102.pdf-3", "cause": "wrong evidence", "note": "The question names no company. We took the change of JPMorgan, and the label is about Citigroup."}
+{"key": "dev:AES/2017/page_157.pdf-3", "cause": "wrong abstention", "note": "The page has both numbers. The model refused because the question says 'net revenue' and the page says 'total revenue'."}
+{"key": "dev:HII/2017/page_124.pdf-2", "cause": "wrong operation", "note": "The question asks for a portion. We quoted the number of shares and did not divide."}
+{"key": "dev:LMT/2005/page_40.pdf-3", "cause": "annotation problem", "note": "Our answer is the better one: the page says that letters of credit and surety bonds are to be renewed, and we divided both by the total. The label leaves the bonds out."}
+{"key": "dev:SNA/2012/page_33.pdf-1", "cause": "annotation problem", "note": "The page has no share price, only a return that includes dividends. The model refused for a good reason."}
+{"key": "dev:AMT/2008/page_32.pdf-4", "cause": "annotation problem", "note": "Our answer is right: the price fell from 37.28 to 28.85, which is -22.6%. The label swaps start and end."}
+{"key": "dev:JPM/2008/page_85.pdf-2", "cause": "wrong abstention", "note": "The page has both numbers, but not the finished ratio. The model did not see that it can be calculated."}
+{"key": "dev:TROW/2010/page_22.pdf-1", "cause": "annotation problem", "note": "Our answer is right: from 5.6 to 2.0 is -64.3%. The label uses 2.9, which is the company's equity in billions."}
+{"key": "dev:MRO/2017/page_111.pdf-1", "cause": "invalid program", "note": "The page has both numbers. The model quoted only one, and our engine refused it because of the unit 'mmboe'."}
+{"key": "dev:NKE/2016/page_37.pdf-1", "cause": "wrong abstention", "note": "The page has both numbers, for cash with short-term investments. The question names no company and leaves the investments out."}
+{"key": "dev:EW/2016/page_94.pdf-4", "cause": "wrong evidence", "note": "We mixed two reports. The 2014 report gives 23.50 and the 2016 report 11.75 for the same year, exactly half."}
+{"key": "dev:APD/2014/page_44.pdf-2", "cause": "wrong operation", "note": "Two fair readings of 'how bigger': we gave the difference in dollars, and the label gives a percentage."}
+{"key": "dev:BLL/2007/page_47.pdf-1", "cause": "annotation problem", "note": "Our answer is right: 2008 through 2012 are five years. The label counts four."}
+{"key": "dev:UNP/2014/page_35.pdf-2", "cause": "scale", "note": "We gave 0.4545 in millions of dollars. The label gives the same amount in dollars, 454,545."}
+{"key": "dev:GIS/2019/page_37.pdf-3", "cause": "annotation problem", "note": "Our answer is right, and it equals the printed answer of -3.2%. The label's program stops after the subtraction."}
+{"key": "dev:ETR/2011/page_324.pdf-2", "cause": "annotation problem", "note": "The label divides thousands by millions. The amount is in brackets, so it is a debt and not a receivable."}
+{"key": "dev:BLL/2010/page_28.pdf-3", "cause": "annotation problem", "note": "The label's end value is from 2009, so it covers four years and not five. We used a later report, because the question names no year."}
+{"key": "dev:CDNS/2006/page_30.pdf-4", "cause": "scale", "note": "We gave the difference in points, -55.07. The label divides by 100."}
+{"key": "dev:DISCA/2012/page_39.pdf-2", "cause": "wrong abstention", "note": "The number 246 is in the table's header row, and our engine does not accept header cells as values."}
+{"key": "dev:AMT/2004/page_81.pdf-2", "cause": "sign", "note": "The question asks for the decrease. We gave 3.4%, and the label gives -3.4%."}
+{"key": "dev:JPM/2018/page_110.pdf-1", "cause": "wrong evidence", "note": "The page has a row with averages and a row with year-end values. We averaged the first, and the label the second."}
+{"key": "dev:CAG/2008/page_75.pdf-1", "cause": "wrong evidence", "note": "The question names no company. The 2007 report and the 2008 report give different inventories for 2007, and we used the earlier one."}
+{"key": "dev:ILMN/2007/page_78.pdf-4", "cause": "annotation problem", "note": "Our answer is right: $50 million for 5,154,639 shares is $9.70. The label's result ignores 'million' and is rounded to 0.00001."}
+{"key": "dev:APTV/2014/page_49.pdf-2", "cause": "annotation problem", "note": "The chart starts in November 2011, so it covers three years and not five. The model refused for that reason."}
+{"key": "dev:AES/2016/page_185.pdf-1", "cause": "wrong operation", "note": "The question asks for a rate. We quoted the dividend of $3 million and did not divide it by the $60 million of stock."}
+{"key": "dev:MS/2014/page_267.pdf-1", "cause": "wrong evidence", "note": "A mistake in reading the table: we took the shares at the beginning of 2013 in place of the end."}
+{"key": "dev:BLK/2012/page_160.pdf-3", "cause": "wrong operation", "note": "The question asks for a portion. We quoted the $226 million and did not divide."}
+{"key": "dev:IPG/2015/page_37.pdf-1", "cause": "annotation problem", "note": "No row is called 'total cash flow'. We used the cash from operating activities, and the label uses adjusted net income."}
+{"key": "dev:CME/2017/page_97.pdf-3", "cause": "invalid program", "note": "The page writes the numbers as words ('three', 'two'). Our engine accepts digits only."}
+{"key": "dev:AMT/2010/page_34.pdf-4", "cause": "annotation problem", "note": "From the highest to the lowest price is a fall of 16.1%. The label divides by the lowest price. Our answer leaves out the minus sign."}
+{"key": "dev:FBHS/2017/page_23.pdf-1", "cause": "annotation problem", "note": "The page gives this share for two segments and not for the company. The label applies one of them to all sales, and we applied the other."}
+{"key": "dev:AAP/2012/page_12.pdf-3", "cause": "annotation problem", "note": "Our answer is right and equals the printed answer, 101 stores a year. The label's program averages only the first and the last year."}
+{"key": "dev:HOLX/2007/page_129.pdf-1", "cause": "annotation problem", "note": "Our answer is right: the stock was valued at $106,500 thousand. The label gives the value per share, which was not asked."}
+{"key": "dev:MRO/2008/page_69.pdf-2", "cause": "sign", "note": "The price fell, so we gave -111.42. The label gives the size of the change without a sign."}
+{"key": "dev:MRO/2007/page_149.pdf-1", "cause": "annotation problem", "note": "This is a table row and not a question."}
+{"key": "dev:JPM/2007/page_157.pdf-1", "cause": "annotation problem", "note": "The label's program multiplies in place of subtracting, so its result is 8,632, while the printed answer is 14%. We used the row 'total change in fair value', which leaves out new rights."}
+{"key": "dev:HII/2014/page_69.pdf-2", "cause": "wrong evidence", "note": "The question gives no year or company. We used the 2018 report, and the label uses the 2013 column of the 2014 report."}
