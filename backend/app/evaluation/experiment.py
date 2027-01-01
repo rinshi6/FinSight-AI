@@ -23,8 +23,9 @@ from app.evaluation.tables import result
 from app.evaluation.tuning_sample import stratum
 from app.ingestion.finqa import Question
 from app.llm.gateway import EMBEDDING, Budget, BudgetExceeded, CallRecord, ModelUnavailable, Outcome
-from app.normalization.pages import EvidenceUnit, Page
+from app.normalization.pages import EvidenceUnit
 from app.workflow.answer import Answer, Model
+from app.workflow.graph import Found
 from app.workflow.store import save_query
 from app.workflow.tables import run as run_table
 
@@ -45,6 +46,7 @@ class Prediction:
     latency_ms: int
     reason: str | None = None  # why there is no answer
     warnings: tuple[str, ...] = ()  # the checks that failed
+    answer: Answer | None = None  # of a system that writes programs
 
 
 class Outcomes(NamedTuple):
@@ -55,6 +57,7 @@ class Outcomes(NamedTuple):
     calls: tuple[CallRecord, ...]
     reason: str | None = None
     warnings: tuple[str, ...] = ()
+    answer: Answer | None = None
 
 
 type System = Callable[[Question, Budget], Outcomes]
@@ -71,12 +74,14 @@ def check_price(estimate: Decimal, approved: Decimal | None) -> Decimal:
     return limit
 
 
-def baseline(model: Model, pages: Mapping[str, Page]) -> System:
+def baseline(model: Model, find: Callable[[Question], Found]) -> System:
     def ask(question: Question, budget: Budget) -> Outcomes:
-        evidence = pages[question.document_id].evidence
-        reply = ask_directly(model, question.question, evidence, budget)
+        found = find(question)
+        reply = ask_directly(model, question.question, found, budget)
+        if reply.record.outcome is Outcome.ERROR:
+            raise ModelUnavailable(reply.record)
         sources = tuple(reply.value.sources) if reply.value else ()
-        return Outcomes(value_of(reply.value), sources, (reply.record,))
+        return Outcomes(value_of(reply.value), sources, (*found.calls, reply.record))
 
     return ask
 
@@ -87,10 +92,10 @@ def workflow(answer: Callable[[Question, Budget], Answer]) -> System:
     def ask(question: Question, budget: Budget) -> Outcomes:
         found = answer(question, budget)
         if found.calculation is None:
-            return Outcomes(None, (), found.calls, found.reason)
+            return Outcomes(None, (), found.calls, found.reason, answer=found)
         sources = tuple(each.source_id for each in found.calculation.citations)
         warnings = tuple(check.name for check in found.checks if not check.passed)
-        return Outcomes(found.calculation.value, sources, found.calls, warnings=warnings)
+        return Outcomes(found.calculation.value, sources, found.calls, None, warnings, found)
 
     return ask
 
@@ -108,7 +113,6 @@ def run_questions(
     budget: Budget,
     question_budget: Decimal,
     progress: Callable[[], None] = lambda: None,
-    parallel: int = PARALLEL,
 ) -> list[Prediction]:
     """One prediction for each question, in the same order, whatever happens (rule 8)."""
 
@@ -130,9 +134,10 @@ def run_questions(
             latency_ms,
             found.reason,
             found.warnings,
+            found.answer,
         )
 
-    with ThreadPoolExecutor(parallel) as pool:
+    with ThreadPoolExecutor(PARALLEL) as pool:
         return list(pool.map(predict, questions))
 
 

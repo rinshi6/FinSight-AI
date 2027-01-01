@@ -29,6 +29,7 @@ from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
 from app.verification.checks import Check
 from app.workflow.answer import Answer
+from app.workflow.graph import Found
 from plans import EVIDENCE
 from pydantic import BaseModel, ValidationError
 
@@ -120,7 +121,8 @@ LABELS = {
 def run(limit: str = "1", question_limit: str = "1") -> list[Prediction]:
     budget = Budget(Decimal(limit))
     model = ScriptedModel(REPLIES)
-    return run_questions(baseline(model, PAGES), QUESTIONS, budget, Decimal(question_limit))
+    system = baseline(model, lambda _: Found({DOC: PAGES[DOC].evidence}))
+    return run_questions(system, QUESTIONS, budget, Decimal(question_limit))
 
 
 def test_every_question_gets_one_prediction_in_order_also_a_failed_one() -> None:
@@ -134,6 +136,28 @@ def test_every_question_gets_one_prediction_in_order_also_a_failed_one() -> None
         None,
         None,
     ]
+
+
+def test_the_model_alone_can_also_read_several_pages() -> None:
+    sent: list[tuple[str, str]] = []
+
+    class Listening(ScriptedModel):
+        def ask[T: BaseModel](
+            self, prompt: Prompt, user_text: str, reply: type[T], budget: Budget
+        ) -> Reply[T]:
+            sent.append((prompt.version, user_text))
+            return super().ask(prompt, user_text, reply, budget)
+
+    page, search = PAGES[DOC].evidence, run()[0].calls[0]
+    found = Found({DOC: page, "OTHR/2023/page_1.pdf": page}, searched=True, calls=(search,))
+    system = baseline(Listening(REPLIES), lambda _: found)
+    [first] = run_questions(system, QUESTIONS[:1], Budget(Decimal(1)), Decimal(1))
+
+    [(prompt, message)] = sent
+    assert prompt == "baseline_pages.v1"
+    assert "[p2] OTHR/2023/page_1.pdf" in message
+    assert first.value == Decimal(650)
+    assert len(first.calls) == 2 and first.calls[0] is search
 
 
 def test_a_question_that_cannot_be_paid_still_counts() -> None:

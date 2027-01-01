@@ -1,22 +1,22 @@
-"""Experiment 1, the baseline: the model sees the page and calculates by itself.
+"""Experiments 1 to 3: the model sees the page, or three pages, and calculates by itself.
 
 This breaks rule 1 on purpose, to measure what the calculation engine is worth. Its values
 are only scored and never shown to a user.
 """
 
-from collections.abc import Iterable
 from decimal import Decimal
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
 from app.llm.gateway import Budget, Reply
-from app.llm.prompts import load_prompt
-from app.normalization.pages import EvidenceUnit
+from app.llm.prompts import Prompt, load_prompt
 from app.workflow.answer import Model
-from app.workflow.evidence_text import user_message
+from app.workflow.evidence_text import in_blocks, pages_text, user_message
+from app.workflow.graph import Found
 
 BASELINE_PROMPT = "baseline_answer.v1"
+BASELINE_PAGES_PROMPT = "baseline_pages.v1"
 
 
 class DirectReply(BaseModel):
@@ -28,11 +28,15 @@ class DirectReply(BaseModel):
     sources: list[str]
 
 
-def ask_directly(
-    model: Model, question: str, evidence: Iterable[EvidenceUnit], budget: Budget
-) -> Reply[DirectReply]:
-    prompt = load_prompt(BASELINE_PROMPT)
-    return model.ask(prompt, user_message(question, evidence), DirectReply, budget)
+def direct_request(question: str, found: Found) -> tuple[Prompt, str]:
+    if found.searched:
+        return load_prompt(BASELINE_PAGES_PROMPT), in_blocks(question, pages_text(found.pages))
+    [page] = found.pages.values()
+    return load_prompt(BASELINE_PROMPT), user_message(question, page)
+
+
+def ask_directly(model: Model, question: str, found: Found, budget: Budget) -> Reply[DirectReply]:
+    return model.ask(*direct_request(question, found), DirectReply, budget)
 
 
 def value_of(reply: DirectReply | None) -> Decimal | bool | None:

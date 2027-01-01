@@ -8,11 +8,12 @@ from typing import Any, cast
 import evaluate
 import pytest
 from app.evaluation.experiment import Prediction
+from app.evaluation.finqa_format import NO_PROGRAM
 from app.evaluation.labels import Label
 from app.evaluation.metrics import Category
-from app.ingestion.finqa import Question, RawPage
-from app.normalization.pages import build_page
-from plans import DOC, TABLE
+from app.ingestion.finqa import DatasetError, FinQA, Question, RawPage
+from app.llm.gateway import ModelUnavailable, Outcome
+from plans import DOC, TABLE, record
 
 SAMPLE: list[str] = json.loads(evaluate.SAMPLE.read_text(encoding="utf-8"))
 QUESTIONS = [Question(key, "dev", "D", "?") for key in SAMPLE] + [
@@ -44,9 +45,9 @@ def test_the_page_without_its_evidence_is_also_what_is_priced(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     label = Label("dev:q", "add(1, 2)", 3.0, {"table_1": ""}, "")
-    monkeypatch.setattr(evaluate, "dev_labels", lambda: {"dev:q": label})
+    monkeypatch.setattr(evaluate, "labels_of", lambda _: {"dev:q": label})
     question = Question("dev:q", "dev", DOC, "?")
-    pages = {DOC: build_page(RawPage(DOC, ("rent",), (), TABLE, TABLE))}
+    finqa = FinQA({}, {DOC: RawPage(DOC, ("rent",), (), TABLE, TABLE)})
     sent: list[str] = []
 
     class Priced:
@@ -55,8 +56,48 @@ def test_the_page_without_its_evidence_is_also_what_is_priced(
             return Decimal(1)
 
     for system in ("graph", "missing"):
-        evaluate.estimate(cast(Any, Priced()), system, [question], pages)
+        find = evaluate.Pages(finqa, system, {}).find
+        evaluate.estimate(cast(Any, Priced()), system, [question], find)
     assert ["revenue" in message for message in sent] == [True, False]
+
+
+def test_a_searching_system_reads_what_was_found_and_keeps_it() -> None:
+    other = "OTHR/2023/page_1.pdf"
+    raw = {each: RawPage(each, (), (), TABLE, TABLE) for each in (DOC, other)}
+    question = Question("dev:q", "dev", DOC, "?")
+    failed = record(Outcome.ERROR)
+    ranked = {"dev:q": evaluate.Ranked((other, DOC), (record(),))}
+    pages = evaluate.Pages(FinQA({}, raw), "plain-hybrid", ranked)
+
+    assert list(pages.find(question).pages) == [other, DOC]
+    assert pages.find(question).searched
+    prediction = Prediction(question, None, (), (), 1)
+    details = evaluate.describe_answers("plain-hybrid", [prediction], pages)
+    assert details == {"dev:q": {"pages": (other, DOC), "program": NO_PROGRAM}}
+
+    broken = evaluate.Pages(FinQA({}, raw), "search", {"dev:q": ModelUnavailable(failed)})
+    with pytest.raises(ModelUnavailable):
+        broken.find(question)
+
+
+def test_each_searching_experiment_changes_one_thing() -> None:
+    order = ["model-semantic", "model-hybrid", "plain-hybrid", "graph-hybrid", "search"]
+    setups = [evaluate.SYSTEMS[name] for name in order]
+
+    for before, now, name in zip(setups, setups[1:], order, strict=False):
+        assert now.compared_with == name
+        assert (now.search != before.search) + (now.plans != before.plans) == 1
+
+
+def test_a_complete_test_run_is_never_repeated(tmp_path: Path) -> None:
+    path = tmp_path / "run.json"
+    evaluate.refuse_second_test(path)
+    evaluate.store(path, *result("one", Category.WRONG, errors=1))
+    evaluate.refuse_second_test(path)  # the missing reply may be asked for again
+    evaluate.store(path, *result("two", Category.WRONG))
+
+    with pytest.raises(DatasetError, match="done"):
+        evaluate.refuse_second_test(path)
 
 
 def result(run_id: str, category: Category, errors: int = 0) -> tuple[Any, ...]:
@@ -64,7 +105,7 @@ def result(run_id: str, category: Category, errors: int = 0) -> tuple[Any, ...]:
     match = {"correct": int(category is Category.CORRECT), "questions": 1}
     calls = {"outcomes": {"error": errors} if errors else {"ok": 1}, "not_made": 0}
     summary = {"run_id": run_id, "answer_match": match, "calls": calls}
-    return summary, [prediction], {QUESTIONS[0].key: category}
+    return summary, [prediction], {QUESTIONS[0].key: category}, {}
 
 
 def test_a_stored_result_is_compared_and_never_replaced(tmp_path: Path) -> None:

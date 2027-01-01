@@ -17,7 +17,7 @@ from app.llm.gateway import Budget, BudgetExceeded, CallRecord, ModelUnavailable
 from app.llm.prompts import Prompt, load_prompt
 from app.normalization.pages import EvidenceUnit
 from app.workflow.answer import PLAN_PROMPT, Answer, Model, PlanReply, carry_out
-from app.workflow.evidence_text import in_blocks, page_text, pages_text, without_tags
+from app.workflow.evidence_text import in_blocks, pages_text, user_message, without_tags
 
 PAGES_PROMPT = "plan_from_pages.v1"
 REPLAN_PROMPT = "replan.v1"  # added to the prompt of the first plan
@@ -40,6 +40,7 @@ class Tools:
     find: Callable[[], Found]
     budget: Budget
     now: Callable[[], float] = time.monotonic
+    most_plans: int = MOST_PLANS  # an experiment measures what the second one is worth
 
 
 class State(TypedDict, total=False):
@@ -72,12 +73,17 @@ def _find(state: State, runtime: Runtime[Tools]) -> State:
     }
 
 
+def plan_request(question: str, found: Found) -> tuple[Prompt, str]:
+    """The prompt and the message for the first plan."""
+    if found.searched:
+        return load_prompt(PAGES_PROMPT), in_blocks(question, pages_text(found.pages))
+    [page] = found.pages.values()
+    return load_prompt(PLAN_PROMPT), user_message(question, page)
+
+
 def _plan(state: State, runtime: Runtime[Tools]) -> State:
-    found, refused = state["found"], state.get("answer")
-    pages = {name: list(units) for name, units in found.pages.items()}
-    prompt = load_prompt(PAGES_PROMPT if found.searched else PLAN_PROMPT)
-    text = pages_text(pages) if found.searched else page_text(next(iter(pages.values())))
-    message = in_blocks(state["question"], text)
+    refused = state.get("answer")
+    prompt, message = plan_request(state["question"], state["found"])
     if refused:
         again = load_prompt(REPLAN_PROMPT)
         prompt = Prompt(f"{prompt.version}+{again.version}", f"{prompt.text}\n\n{again.text}")
@@ -113,7 +119,10 @@ def _after_finding(state: State) -> Literal["plan", "__end__"]:
 
 
 def _after_calculating(state: State, runtime: Runtime[Tools]) -> Literal["plan", "__end__"]:
-    refused = state["answer"].reason == "calculation_refused" and state["plans"] < MOST_PLANS
+    refused = (
+        state["answer"].reason == "calculation_refused"
+        and state["plans"] < runtime.context.most_plans
+    )
     in_time = runtime.context.now() - state["started"] < REPLAN_WITHIN_SECONDS
     return "plan" if refused and in_time else "__end__"
 

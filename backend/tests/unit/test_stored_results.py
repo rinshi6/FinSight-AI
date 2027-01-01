@@ -41,6 +41,16 @@ def test_totals_follow_from_the_predictions(path: Path) -> None:
 
 
 @pytest.mark.parametrize("path", RUNS, ids=lambda path: path.stem)
+def test_official_scores_stand_apart_and_cover_every_question(path: Path) -> None:
+    summary, predictions = read(path)
+    if official := summary.get("official"):
+        assert official.keys() == {"execution_accuracy", "program_accuracy"}
+        assert all(row["program"][-1] == "EOF" for row in predictions)
+        for each in official.values():
+            assert each["share"] == round(each["correct"] / len(predictions), 4)
+
+
+@pytest.mark.parametrize("path", RUNS, ids=lambda path: path.stem)
 def test_a_result_names_what_produced_it(path: Path) -> None:
     summary, _ = read(path)
 

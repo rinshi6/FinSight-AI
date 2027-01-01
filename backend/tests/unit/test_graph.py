@@ -8,7 +8,7 @@ from app.ingestion.finqa import RawPage
 from app.llm.gateway import Budget, BudgetExceeded, CallRecord, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
-from app.workflow.answer import answer_question
+from app.workflow.evidence_text import user_message
 from app.workflow.graph import REPLAN_WITHIN_SECONDS, Found, Tools, run_graph
 from langsmith.utils import get_env_var, tracing_is_enabled
 from plans import DOC, EVIDENCE, GROWTH, plan, record, source
@@ -49,13 +49,12 @@ def run(model: PlannedModel, found: Found | None = None, seconds: float = 0) -> 
     return run_graph(QUESTION, tools)
 
 
-def test_a_good_plan_is_one_call_and_the_same_as_the_plain_pipeline() -> None:
-    graph, plain = PlannedModel(GROWTH), PlannedModel(GROWTH)
-    answer = run(graph)
+def test_a_good_plan_is_one_call() -> None:
+    model = PlannedModel(GROWTH)
 
-    assert answer == answer_question(plain, QUESTION, DOC, EVIDENCE, Budget(Decimal(1)))
-    assert answer.text == "30%"
-    assert graph.sent == plain.sent  # so the cache of one serves the other
+    assert run(model).text == "30%"
+    [(prompt, message)] = model.sent
+    assert (prompt.version, message) == ("plan_program.v1", user_message(QUESTION, EVIDENCE))
 
 
 def test_a_refused_plan_is_corrected_with_the_reason() -> None:
@@ -69,6 +68,21 @@ def test_a_refused_plan_is_corrected_with_the_reason() -> None:
     assert "<refused_plan>" in message
     assert "999" in message.partition("<refused_plan>")[2]
     assert "was refused" in message
+
+
+def test_a_system_with_one_plan_never_asks_twice() -> None:
+    model = PlannedModel(REFUSED, GROWTH)
+    tools = Tools(model, lambda: Found({DOC: EVIDENCE}), Budget(Decimal(1)), most_plans=1)
+    answer = run_graph(QUESTION, tools)
+
+    assert (answer.reason, len(model.sent)) == ("calculation_refused", 1)
+
+
+def test_an_answer_keeps_its_program() -> None:
+    answer = run(PlannedModel(GROWTH))
+
+    assert [step.op for step in answer.program.steps] == ["subtract", "divide"]
+    assert run(PlannedModel(REFUSED, REFUSED)).program is None
 
 
 def test_there_is_never_a_third_plan() -> None:

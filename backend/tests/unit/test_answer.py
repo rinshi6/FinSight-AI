@@ -11,8 +11,9 @@ from app.llm.gateway import Budget, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
 from app.verification.checks import Check
-from app.workflow.answer import PlanReply, answer_question
+from app.workflow.answer import PlanReply
 from app.workflow.evidence_text import page_text
+from app.workflow.graph import Found, Tools, run_graph
 from plans import DOC, EVIDENCE, GROWTH, plan, record, source
 from pydantic import BaseModel
 
@@ -33,8 +34,11 @@ class PlannedModel:
         return Reply(value, record(self.outcome))
 
 
-def ask(model: PlannedModel, question: str = "How much did revenue grow?") -> Any:
-    return answer_question(model, question, DOC, EVIDENCE, Budget(Decimal(1)))
+def ask(
+    model: PlannedModel, question: str = "How much did revenue grow?", page: Any = EVIDENCE
+) -> Any:
+    tools = Tools(model, lambda: Found({DOC: page}), Budget(Decimal(1)), most_plans=1)
+    return run_graph(question, tools)
 
 
 def test_the_page_as_the_model_sees_it() -> None:
@@ -209,7 +213,7 @@ def test_no_label_reaches_the_model(tmp_path: Path) -> None:
     question = finqa.questions[f"dev:{DOC}-1"]
     model = PlannedModel(GROWTH)
     evidence = build_page(finqa.pages[question.document_id]).evidence
-    answer_question(model, question.question, DOC, evidence, Budget(Decimal(1)))
+    ask(model, question.question, evidence)
 
     [(prompt, text)] = model.sent
     assert "what was revenue?" in text

@@ -5,7 +5,7 @@ number in the model's own words is dropped unless the user or the page said it f
 """
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from typing import Literal, Protocol
 
@@ -15,12 +15,12 @@ from app.calculation import display
 from app.calculation.engine import Calculation, calculate, look_up
 from app.calculation.program import CalculationError, ErrorCode, Operand, Program, ResultKind, Step
 from app.calculation.quantity import CONTEXT, ONE
-from app.llm.gateway import Budget, CallRecord, ModelUnavailable, Outcome, Reply
-from app.llm.prompts import Prompt, load_prompt
+from app.llm.gateway import Budget, CallRecord, Reply
+from app.llm.prompts import Prompt
 from app.normalization.numbers import SCALES
 from app.normalization.pages import EvidenceUnit
 from app.verification.checks import HARD, Check, verify
-from app.workflow.evidence_text import page_text, user_message
+from app.workflow.evidence_text import page_text
 
 PLAN_PROMPT = "plan_program.v1"
 UNVERIFIED = (
@@ -85,21 +85,7 @@ class Answer:
     limitations: tuple[str, ...]
     calls: tuple[CallRecord, ...]
     checks: tuple[Check, ...] = ()
-
-
-def answer_question(
-    model: Model,
-    question: str,
-    document_id: str,
-    evidence: Iterable[EvidenceUnit],
-    budget: Budget,
-) -> Answer:
-    """The plain pipeline: one plan. The graph in graph.py can also search and plan again."""
-    units = list(evidence)
-    reply = model.ask(load_prompt(PLAN_PROMPT), user_message(question, units), PlanReply, budget)
-    if reply.record.outcome is Outcome.ERROR:
-        raise ModelUnavailable(reply.record)
-    return carry_out(reply.value, question, {"": document_id}, units, (reply.record,))
+    program: Program | None = None  # without steps for a looked-up number
 
 
 def carry_out(
@@ -129,7 +115,7 @@ def carry_out(
         text = f"The planned calculation was refused: {error.message.rstrip('.')}."
         return Answer("abstained", text, None, "calculation_refused", (), calls)
     limitations = (*result.limitations, UNVERIFIED)
-    return Answer("answered", result.display, result, None, limitations, calls, checks)
+    return Answer("answered", result.display, result, None, limitations, calls, checks, program)
 
 
 def _in_asked_unit(question: str, result: Calculation) -> Calculation:
