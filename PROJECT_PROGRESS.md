@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 13 done, next 11 · **Updated:** 1 January 2027
+**Current phase:** 11 · **Updated:** 1 January 2027
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | 8. Hybrid retrieval and reranking | Done, owner's review open | [verification](specs/08-hybrid/verification.md) |
 | 9. LangGraph workflow | Done, owner's review open | [verification](specs/09-workflow/verification.md) |
 | 10. Verification and citations | Done, owner's review open | [verification](specs/10-verification/verification.md) |
-| 11. PDFs and SEC data | Not started | |
+| 11. PDFs and SEC data | In progress | [spec](specs/11-pdf-sec/spec.md) |
 | 12. Frontend | Not started | |
 | 13. Evaluation and error analysis | Done, owner's review of the plan and of 10 notes open | [verification](specs/13-evaluation/verification.md), [report](docs/evaluation-report.md) |
 | 14. Databricks (optional) | Not started | |

@@ -76,6 +76,9 @@ Plan, second plan and reranked search stay as they are. **Instead of:** a simple
 
 Experiments run with `scripts/evaluate.py`. **Instead of:** the planned endpoints under `/evaluations`. **Because:** the API's login may not read the labels, and a web request should not be able to start a paid run. **Cost:** there is no page for starting experiments.
 
+## 25. Our own table reader on pypdfium2
+Words, lines and columns are rebuilt from the positions of the letters. **Instead of:** `pdfplumber` and Docling, as decision 9 said. **Because:** both table methods of `pdfplumber` failed on the balance sheets of Apple and Coca-Cola, and it needs about three minutes for a report that `pypdfium2` reads in 9 seconds. Docling needs `torch`. **Cost:** we maintain the rules ourselves, and they know only tables whose numbers are aligned on the right. Docling comes back if they fail the tables checked by hand.
+
 ## Technology choices
 
 Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.
