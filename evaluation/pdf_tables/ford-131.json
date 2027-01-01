@@ -1,0 +1,27 @@
+{
+  "group": "held-out",
+  "report": "ford",
+  "page": 131,
+  "rows": [
+    ["", "2023", "2024"],
+    ["Deferred tax assets", "", ""],
+    ["Net operating loss carryforwards", "$ 7,262", "$ 7,458"],
+    ["Tax credit carryforwards", "8,944", "7,993"],
+    ["Research expenditures", "3,799", "4,873"],
+    ["Dealer and dealers’ customer allowances and claims", "2,752", "3,498"],
+    ["Employee benefit plans", "2,470", "2,010"],
+    ["Other foreign deferred tax assets", "3,456", "2,691"],
+    ["All other", "2,299", "1,995"],
+    ["Total gross deferred tax assets", "30,982", "30,518"],
+    ["Less: Valuation allowances", "(4,187)", "(3,856)"],
+    ["Total net deferred tax assets", "26,795", "26,662"],
+    ["Deferred tax liabilities", "", ""],
+    ["Leasing transactions", "3,253", "3,523"],
+    ["Depreciation and amortization (excluding leasing transactions)", "3,389", "3,590"],
+    ["Finance receivables", "699", "524"],
+    ["Other foreign deferred tax liabilities", "1,255", "1,381"],
+    ["All other", "2,219", "2,343"],
+    ["Total deferred tax liabilities", "10,815", "11,361"],
+    ["Net deferred tax assets/(liabilities)", "$ 15,980", "$ 15,301"]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "group": "held-out",
+  "report": "eqnr",
+  "page": 276,
+  "rows": [
+    ["(in USD million)", "At 31 December 2024", "At 31 December 2023"],
+    ["Interest-bearing financial receivables and accrued interest", "585", "736"],
+    ["Collateral receivables", "1,974", "2,120"],
+    ["Total current financial receivables", "2,558", "2,856"],
+    ["Prepayments and other non-financial receivables", "417", "180"],
+    ["Prepayments and financial receivables", "2,975", "3,036"]
+  ]
+}

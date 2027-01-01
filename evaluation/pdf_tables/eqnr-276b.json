@@ -1,0 +1,13 @@
+{
+  "group": "held-out",
+  "report": "eqnr",
+  "page": 276,
+  "rows": [
+    ["(in USD million)", "At 31 December 2024", "At 31 December 2023"],
+    ["Public Sector", "1,107", "1,405"],
+    ["Banks", "2,104", "5,820"],
+    ["Credit undertakings", "925", "593"],
+    ["Private Sector - Other", "1,113", "3,065"],
+    ["Total interest-bearing securities", "5,249", "10,884"]
+  ]
+}

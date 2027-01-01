@@ -94,5 +94,23 @@
     "company": "Novo Nordisk",
     "url": "https://annualreport.novonordisk.com/2024/_assets/downloads/novo-nordisk-annual-report-2024.pdf",
     "sha256": "eb904fe0ee0d98e458b1e55fc1b8cb1558ed833df9881bea31d3759487d7e4cb"
+  },
+  {
+    "name": "mrk",
+    "company": "Merck",
+    "url": "https://www.merck.com/wp-content/uploads/sites/124/2025/02/0001628280-25-007732.pdf",
+    "sha256": "18a827327430f6d84ed6d14f260e8e6a74e7a114dc3c8a291d1755a784a201dd"
+  },
+  {
+    "name": "eqnr",
+    "company": "Equinor",
+    "url": "https://cdn.equinor.com/files/h61q9gi9/global/16ccbc5a098c3b971979118420c4f83ddee18fb4.pdf",
+    "sha256": "2ac6b90b7b44c11fd87a7bbf7b72fa518297d38495c98b2ef086f787ba8d392a"
+  },
+  {
+    "name": "ford",
+    "company": "Ford",
+    "url": "https://s205.q4cdn.com/882619693/files/doc_financials/2024/q4/Ford-Motor-Company-2024-10-K-Report.pdf",
+    "sha256": "8b18266087f88048ea32f3707beaa0f7db3aeadcd953ef7acdee31af7b98bdaf"
   }
 ]

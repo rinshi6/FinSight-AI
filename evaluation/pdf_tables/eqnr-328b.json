@@ -1,0 +1,21 @@
+{
+  "group": "held-out",
+  "report": "eqnr",
+  "page": 328,
+  "rows": [
+    ["Items impacting net operating income/(loss) in the full year of 2023 (in USD million)", "Equinor group", "E&P Norway", "E&P International", "E&P USA", "MMP", "REN", "Other"],
+    ["Depreciation, amortisation and net impairments", "(10,634)", "(5,017)", "(2,433)", "(1,489)", "(1,239)", "(312)", "(143)"],
+    ["Adjusting items", "1,259", "588", "310", "(290)", "343", "300", "9"],
+    ["Impairment", "1,550", "588", "310", "–", "343", "300", "9"],
+    ["Reversal of impairment", "(290)", "–", "–", "(290)", "–", "–", "–"],
+    ["Adjusted depreciation, amortisation and net impairments", "(9,374)", "(4,429)", "(2,123)", "(1,779)", "(897)", "(12)", "(134)"],
+    ["Exploration expenses", "(795)", "(476)", "(20)", "(299)", "–", "–", "–"],
+    ["Adjusting items", "61", "–", "36", "25", "–", "–", "–"],
+    ["Impairment", "61", "–", "36", "25", "–", "–", "–"],
+    ["Adjusted exploration expenses", "(734)", "(476)", "16", "(274)", "–", "–", "–"],
+    ["Sum of adjusting items", "433", "496", "508", "(277)", "(742)", "303", "145"],
+    ["Adjusted operating income/(loss)", "36,203", "29,583", "2,840", "1,076", "3,242", "(454)", "(84)"],
+    ["Tax on adjusted operating income", "(25,855)", "(23,088)", "(1,214)", "(304)", "(1,364)", "63", "51"],
+    ["Adjusted operating income/(loss) after tax", "10,348", "6,495", "1,626", "773", "1,877", "(391)", "(33)"]
+  ]
+}

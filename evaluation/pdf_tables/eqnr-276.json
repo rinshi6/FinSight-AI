@@ -1,0 +1,11 @@
+{
+  "group": "held-out",
+  "report": "eqnr",
+  "page": 276,
+  "rows": [
+    ["(in USD million)", "At 31 December 2024", "At 31 December 2023"],
+    ["Time deposits", "9,485", "17,822"],
+    ["Interest-bearing securities", "5,249", "10,884"],
+    ["Financial investments", "14,734", "28,706"]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "group": "held-out",
+  "report": "mrk",
+  "page": 102,
+  "rows": [
+    ["", "Fair Value Measurements Using Level 1 2024", "Fair Value Measurements Using Level 2 2024", "Fair Value Measurements Using Level 3 2024", "Fair Value Measurements Using Total 2024", "Fair Value Measurements Using Level 1 2023", "Fair Value Measurements Using Level 2 2023", "Fair Value Measurements Using Level 3 2023", "Fair Value Measurements Using Total 2023"],
+    ["Assets", "", "", "", "", "", "", "", ""],
+    ["Investments", "", "", "", "", "", "", "", ""],
+    ["Commercial paper", "$ —", "$ 348", "$ —", "$ 348", "$ —", "$ 252", "$ —", "$ 252"],
+    ["U.S. government and agency securities", "—", "99", "—", "99", "—", "—", "—", "—"],
+    ["Publicly traded equity securities", "463", "—", "—", "463", "252", "—", "—", "252"],
+    ["", "463", "447", "—", "910", "252", "252", "—", "504"],
+    ["Other assets", "", "", "", "", "", "", "", ""],
+    ["U.S. government and agency securities", "89", "—", "—", "89", "72", "—", "—", "72"],
+    ["Corporate notes and bonds", "—", "—", "—", "—", "13", "—", "—", "13"],
+    ["Publicly traded equity securities", "457", "—", "—", "457", "512", "—", "—", "512"],
+    ["", "546", "—", "—", "546", "597", "—", "—", "597"],
+    ["Derivative assets", "", "", "", "", "", "", "", ""],
+    ["Forward exchange contracts", "—", "499", "—", "499", "—", "202", "—", "202"],
+    ["Purchased currency options", "—", "213", "—", "213", "—", "83", "—", "83"],
+    ["Interest rate swaps", "—", "17", "—", "17", "—", "57", "—", "57"],
+    ["", "—", "729", "—", "729", "—", "342", "—", "342"],
+    ["Total assets", "$ 1,009", "$ 1,176", "$ —", "$ 2,185", "$ 849", "$ 594", "$ —", "$ 1,443"],
+    ["Liabilities", "", "", "", "", "", "", "", ""],
+    ["Other liabilities", "", "", "", "", "", "", "", ""],
+    ["Contingent consideration", "$ —", "$ —", "$ 193", "$ 193", "$ —", "$ —", "$ 354", "$ 354"],
+    ["Derivative liabilities", "", "", "", "", "", "", "", ""],
+    ["Forward exchange contracts", "—", "338", "—", "338", "—", "239", "—", "239"],
+    ["Written currency options", "—", "7", "—", "7", "—", "—", "—", "—"],
+    ["", "—", "345", "—", "345", "—", "239", "—", "239"],
+    ["Total liabilities", "$ —", "$ 345", "$ 193", "$ 538", "$ —", "$ 239", "$ 354", "$ 593"]
+  ]
+}

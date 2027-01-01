@@ -1,0 +1,12 @@
+{
+  "group": "held-out",
+  "report": "ford",
+  "page": 44,
+  "rows": [
+    ["Period", "Total Number of Shares Purchased", "Average Price Paid per Share", "Total Number of Shares Purchased as Part of Publicly-Announced Plans or Programs", "Maximum Number (or Approximate Dollar Value) of Shares that May Yet Be Purchased Under the Plans or Programs"],
+    ["October 1, 2024 through October 31, 2024", "—", "$ —", "—", "30,270,000"],
+    ["November 1, 2024 through November 30, 2024", "13,700,000", "10.91", "13,700,000", "16,570,000"],
+    ["December 1, 2024 through December 31, 2024", "—", "—", "—", "16,570,000"],
+    ["Total / Average", "13,700,000", "$ 10.91", "13,700,000", ""]
+  ]
+}
