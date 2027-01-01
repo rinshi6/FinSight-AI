@@ -1,0 +1,100 @@
+{"key": "dev:AAL/2015/page_118.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:AAP/2012/page_12.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:AAPL/2005/page_83.pdf-1", "prediction": "0.26870951844550830751900872993522951281329203041397", "category": "wrong", "sources": ["AAPL/2005/page_83.pdf#table_7_c1", "AAPL/2005/page_83.pdf#table_1_c1", "AAPL/2005/page_83.pdf#text_0", "AAPL/2005/page_83.pdf#table_7_c2", "AAPL/2005/page_83.pdf#table_1_c2", "AAPL/2005/page_83.pdf#table_7_c3", "AAPL/2005/page_83.pdf#table_1_c3"], "outcome": "ok"}
+{"key": "dev:AAPL/2008/page_78.pdf-2", "prediction": "5.6666666666666666666666666666666666666666666666667", "category": "wrong", "sources": ["AAPL/2008/page_78.pdf#table_1_c1", "AAPL/2008/page_78.pdf#table_1_c2", "AAPL/2008/page_78.pdf#table_1_c3"], "outcome": "ok"}
+{"key": "dev:AAPL/2014/page_38.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ABMD/2006/page_75.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ABMD/2007/page_52.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ABMD/2007/page_52.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ABMD/2009/page_88.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ABMD/2009/page_88.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ADBE/2018/page_86.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:AES/2003/page_52.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:AES/2017/page_157.pdf-3", "prediction": "7301", "category": "wrong scale", "sources": ["AES/2017/page_157.pdf#table_2_c1", "AES/2017/page_157.pdf#table_3_c1", "AES/2017/page_157.pdf#table_4_c1", "AES/2017/page_157.pdf#table_5_c1", "AES/2017/page_157.pdf#table_6_c1", "AES/2017/page_157.pdf#table_7_c1"], "outcome": "ok"}
+{"key": "dev:AMAT/2014/page_35.pdf-1", "prediction": "0.5", "category": "wrong", "sources": [], "outcome": "ok"}
+{"key": "dev:AMT/2004/page_81.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:AMT/2008/page_32.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:AON/2009/page_46.pdf-1", "prediction": "6131.4515379891450979994299575384945108842284342123", "category": "correct", "sources": ["AON/2009/page_46.pdf#table_2_c1", "AON/2009/page_46.pdf#table_3_c1", "AON/2009/page_46.pdf#table_2_c2", "AON/2009/page_46.pdf#table_3_c2", "AON/2009/page_46.pdf#table_2_c3", "AON/2009/page_46.pdf#table_3_c3"], "outcome": "ok"}
+{"key": "dev:AON/2009/page_46.pdf-3", "prediction": "0.019193572385061746763874423448891533997916976640378", "category": "wrong", "sources": ["AON/2009/page_46.pdf#table_2_c1", "AON/2009/page_46.pdf#table_3_c1", "AON/2009/page_46.pdf#table_2_c2", "AON/2009/page_46.pdf#table_3_c2"], "outcome": "ok"}
+{"key": "dev:AON/2014/page_47.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:AOS/2004/page_11.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:APD/2013/page_36.pdf-1", "prediction": "6.8870229007633587786259541984732824427480916030534", "category": "correct", "sources": ["APD/2013/page_36.pdf#text_2", "APD/2013/page_36.pdf#text_3"], "outcome": "ok"}
+{"key": "dev:APD/2014/page_44.pdf-1", "prediction": "202.9", "category": "correct", "sources": ["APD/2014/page_44.pdf#text_25", "APD/2014/page_44.pdf#text_9"], "outcome": "ok"}
+{"key": "dev:APD/2014/page_44.pdf-2", "prediction": "218.5", "category": "wrong", "sources": ["APD/2014/page_44.pdf#table_5_c3", "APD/2014/page_44.pdf#table_6_c3"], "outcome": "ok"}
+{"key": "dev:BDX/2018/page_82.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:BLK/2013/page_125.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:BLK/2016/page_119.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "calculation_refused"}
+{"key": "dev:BLK/2017/page_122.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:BLL/2007/page_35.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:BLL/2010/page_28.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:C/2008/page_102.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:C/2008/page_211.pdf-3", "prediction": "-0.37532667179093005380476556495003843197540353574174", "category": "correct", "sources": ["C/2008/page_211.pdf#text_10", "C/2008/page_211.pdf#text_10"], "outcome": "ok", "warnings": ["share"]}
+{"key": "dev:CAT/2017/page_85.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:CB/2010/page_200.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:CDNS/2006/page_30.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:CDNS/2012/page_30.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:CME/2017/page_97.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:DRE/2009/page_72.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ETFC/2011/page_82.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ETFC/2014/page_26.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ETFC/2014/page_26.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ETR/2002/page_86.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ETR/2008/page_377.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ETR/2011/page_324.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ETR/2016/page_418.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:EW/2016/page_94.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:EW/2016/page_94.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:EW/2016/page_94.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:FIS/2007/page_91.pdf-1", "prediction": "11918", "category": "correct", "sources": ["FIS/2007/page_91.pdf#table_4_c1", "FIS/2007/page_91.pdf#table_1_c1"], "outcome": "ok"}
+{"key": "dev:GIS/2019/page_37.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:GPN/2017/page_77.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "calculation_refused"}
+{"key": "dev:GPN/2017/page_77.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:GS/2012/page_165.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:GS/2014/page_136.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:HIG/2008/page_318.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:HII/2017/page_124.pdf-2", "prediction": "0.90105492273026064897499055427971588331482398335613", "category": "correct", "sources": ["HII/2017/page_124.pdf#table_3_c1", "HII/2017/page_124.pdf#table_3_c3"], "outcome": "ok"}
+{"key": "dev:HOLX/2007/page_129.pdf-2", "prediction": "0.73760580411124546553808948004836759371221281741233", "category": "wrong", "sources": ["HOLX/2007/page_129.pdf#table_0_c1", "HOLX/2007/page_129.pdf#table_1_c1", "HOLX/2007/page_129.pdf#table_2_c1", "HOLX/2007/page_129.pdf#table_3_c1", "HOLX/2007/page_129.pdf#table_4_c1", "HOLX/2007/page_129.pdf#table_5_c1", "HOLX/2007/page_129.pdf#text_18"], "outcome": "ok"}
+{"key": "dev:HUM/2017/page_133.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:HWM/2016/page_40.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ILMN/2007/page_78.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:INTC/2013/page_33.pdf-1", "prediction": "-0.01", "category": "wrong", "sources": ["INTC/2013/page_33.pdf#text_19"], "outcome": "ok"}
+{"key": "dev:INTC/2013/page_33.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:IP/2007/page_75.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:IP/2009/page_37.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:IPG/2008/page_93.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:JPM/2007/page_147.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:JPM/2008/page_85.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:JPM/2018/page_110.pdf-2", "prediction": "28434", "category": "correct", "sources": ["JPM/2018/page_110.pdf#text_14", "JPM/2018/page_110.pdf#text_14"], "outcome": "ok"}
+{"key": "dev:LLY/2018/page_63.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:LMT/2005/page_40.pdf-3", "prediction": "0.81702544031311154598825831702544031311154598825832", "category": "wrong", "sources": ["LMT/2005/page_40.pdf#table_4_c2", "LMT/2005/page_40.pdf#table_4_c1"], "outcome": "ok"}
+{"key": "dev:LMT/2006/page_90.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:LMT/2013/page_74.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:LMT/2013/page_74.pdf-4", "prediction": "-1.9", "category": "correct", "sources": ["LMT/2013/page_74.pdf#table_1_c1", "LMT/2013/page_74.pdf#table_2_c1", "LMT/2013/page_74.pdf#table_1_c2", "LMT/2013/page_74.pdf#table_2_c2"], "outcome": "ok"}
+{"key": "dev:LMT/2016/page_48.pdf-3", "prediction": "0.111", "category": "correct", "sources": ["LMT/2016/page_48.pdf#table_3_c3"], "outcome": "ok"}
+{"key": "dev:MAS/2018/page_60.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:MRO/2007/page_134.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:MRO/2011/page_73.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:MRO/2015/page_18.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:MRO/2017/page_111.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:NKE/2016/page_37.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:NKE/2016/page_37.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:PKG/2009/page_65.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:PM/2014/page_67.pdf-1", "prediction": "2000", "category": "correct", "sources": ["PM/2014/page_67.pdf#text_1", "PM/2014/page_67.pdf#text_2", "PM/2014/page_67.pdf#text_3"], "outcome": "ok"}
+{"key": "dev:PM/2015/page_85.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:PPG/2011/page_70.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:RE/2015/page_33.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:RE/2015/page_33.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:RSG/2017/page_138.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:SNA/2012/page_33.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:STZ/2006/page_68.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "calculation_refused"}
+{"key": "dev:TROW/2010/page_22.pdf-1", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:UNP/2008/page_79.pdf-1", "prediction": "-0.084925690021231422505307855626326963906581740976645", "category": "correct", "sources": ["UNP/2008/page_79.pdf#text_15", "UNP/2008/page_79.pdf#text_12", "UNP/2008/page_79.pdf#text_15", "UNP/2008/page_79.pdf#text_12"], "outcome": "ok", "warnings": ["share"]}
+{"key": "dev:UNP/2011/page_21.pdf-4", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:UNP/2011/page_76.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:UNP/2014/page_75.pdf-1", "prediction": "0.070317563188593648736228127025275437459494491250810", "category": "correct", "sources": ["UNP/2014/page_75.pdf#table_1_c1", "UNP/2014/page_75.pdf#table_2_c1", "UNP/2014/page_75.pdf#table_3_c1", "UNP/2014/page_75.pdf#table_4_c1", "UNP/2014/page_75.pdf#table_5_c1", "UNP/2014/page_75.pdf#table_6_c1", "UNP/2014/page_75.pdf#table_7_c1", "UNP/2014/page_75.pdf#table_8_c1", "UNP/2014/page_75.pdf#table_1_c2", "UNP/2014/page_75.pdf#table_2_c2", "UNP/2014/page_75.pdf#table_3_c2", "UNP/2014/page_75.pdf#table_4_c2", "UNP/2014/page_75.pdf#table_5_c2", "UNP/2014/page_75.pdf#table_6_c2", "UNP/2014/page_75.pdf#table_7_c2", "UNP/2014/page_75.pdf#table_8_c2"], "outcome": "ok"}
+{"key": "dev:UNP/2014/page_75.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:UPS/2006/page_32.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:V/2008/page_17.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:VNO/2012/page_84.pdf-2", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:VTR/2007/page_47.pdf-3", "prediction": null, "category": "no answer", "sources": [], "outcome": "ok", "reason": "evidence_missing"}
+{"key": "dev:ZBH/2003/page_58.pdf-1", "prediction": "1.0485248447204968944099378881987577639751552795031", "category": "correct", "sources": ["ZBH/2003/page_58.pdf#text_23", "ZBH/2003/page_58.pdf#text_23"], "outcome": "ok"}
