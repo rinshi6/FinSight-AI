@@ -84,6 +84,16 @@ def test_each_experiment_is_compared_with_the_one_before(system: str, before: st
     assert stored == against(categories(before), categories(system))
 
 
+def test_only_the_steps_that_change_the_search_read_other_pages() -> None:
+    semantic, hybrid, engine, second_plan, reranked = (
+        [row["pages"] for row in read(RESULTS / f"{name}.v4-gpt-6-luna-low-883.json")[1]]
+        for name in ("model-semantic", "model-hybrid", "plain-hybrid", "graph-hybrid", "search")
+    )
+    assert hybrid == engine == second_plan
+    assert semantic != hybrid
+    assert reranked != hybrid
+
+
 @pytest.mark.parametrize("simpler", ["plain-hybrid.v4", "graph-hybrid.v4"])
 def test_no_simpler_system_is_clearly_better_than_the_chosen_one(simpler: str) -> None:
     difference = against(categories("search.v4"), categories(simpler))

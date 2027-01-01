@@ -7,6 +7,7 @@ from typing import Any, cast
 
 import evaluate
 import pytest
+from app.core.settings import Settings
 from app.evaluation.experiment import Prediction
 from app.evaluation.finqa_format import NO_PROGRAM
 from app.evaluation.labels import Label
@@ -14,6 +15,7 @@ from app.evaluation.metrics import Category
 from app.ingestion.finqa import DatasetError, FinQA, Question, RawPage
 from app.llm.gateway import ModelUnavailable, Outcome
 from plans import DOC, TABLE, record
+from pydantic import SecretStr
 
 SAMPLE: list[str] = json.loads(evaluate.SAMPLE.read_text(encoding="utf-8"))
 QUESTIONS = [Question(key, "dev", "D", "?") for key in SAMPLE] + [
@@ -98,6 +100,22 @@ def test_a_complete_test_run_is_never_repeated(tmp_path: Path) -> None:
 
     with pytest.raises(DatasetError, match="done"):
         evaluate.refuse_second_test(path)
+
+
+@pytest.mark.parametrize("amount", [["--final-test"], ["--questions", "883"]])
+def test_a_full_run_needs_committed_code(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], amount: list[str]
+) -> None:
+    secret = SecretStr("x")
+    settings = Settings(_env_file=None, db_app_password=secret, openai_api_key=secret)
+    monkeypatch.setattr(evaluate, "configure_logging", lambda level: None)
+    monkeypatch.setattr(evaluate, "load_settings", lambda: settings)
+    monkeypatch.setattr(evaluate, "git", lambda *arguments: " M changed.py")
+    monkeypatch.setattr(evaluate, "load_finqa", lambda folder: pytest.fail("it went on"))
+    monkeypatch.setattr("sys.argv", ["evaluate.py", *amount])
+
+    assert evaluate.main() == 1
+    assert "Commit your changes first" in capsys.readouterr().err
 
 
 def result(run_id: str, category: Category, errors: int = 0) -> tuple[Any, ...]:
