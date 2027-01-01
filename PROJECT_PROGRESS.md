@@ -41,9 +41,11 @@ Answer match is our own metric: the value is within 0.5% of FinQA's result. It i
 | 1. Baseline: `gpt-6-luna` answers directly from the right page | 883 dev questions | 69.7% | 66.5% to 72.6% | $0.10 | [summary](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json) |
 | Plain: one plan, calculated by our engine, right page given | 883 dev questions | 66.0% | 62.8% to 69.1% | $0.11 | [summary](evaluation/results/plain.v3-gpt-6-luna-low-883.json) |
 | Graph: as plain, and a refused plan may be corrected once | 883 dev questions | 67.2% | 64.0% to 70.2% | $0.01 more | [summary](evaluation/results/graph.v3-gpt-6-luna-low-883.json) |
-| Search: as graph, but the system has to find the page | 100 dev questions | 39% | 30.0% to 48.8% | $0.03 | [summary](evaluation/results/search.v3-gpt-6-luna-low-100.json) |
+| Search: as graph, but the system has to find the page | 883 dev questions | 41.6% | 38.4% to 44.8% | $0.23 | [summary](evaluation/results/search.v3-gpt-6-luna-low-883.json) |
 
 The graph is 2.5 points below the baseline (95% interval 0.6 to 4.4). [Why, and what it means](specs/09-workflow/verification.md#results-on-dev).
+
+With search, the page decides. By the [stored rankings](evaluation/results/retrieval/all_pages-four-methods.json), the question's own page is among the three that are read for 563 questions, and 361 of them (64%) are answered correctly. For the other 320 it is 6, and 166 get a wrong number instead of no answer.
 
 Answers without a warning are right in 75% of the cases, and those with one in 35%. When the evidence is taken off the page, the system gives no answer to 78 of 100 questions ([details](specs/10-verification/verification.md)).
 

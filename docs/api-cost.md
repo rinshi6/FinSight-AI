@@ -38,9 +38,9 @@ With `gpt-6-luna` at low effort and the Flex price:
 | --- | --- | --- | --- |
 | [Plain](../evaluation/results/plain.v2-gpt-6-luna-low-883.json) | 2,120 | 159 | $0.13 |
 | [Graph](../evaluation/results/graph.v2-gpt-6-luna-low-883.json) | 2,249 | 177 | $0.14 |
-| [Search, 100 questions](../evaluation/results/search.v2-gpt-6-luna-low-100.json) | 4,961 | 144 | about $0.25 |
+| [Search](../evaluation/results/search.v3-gpt-6-luna-low-883.json), measured after Phase 10 | 4,960 | 165 | $0.26 |
 
-These prices leave out our cache. With it, Phase 9 really cost $0.17 and Phase 10 $0.02. The project has cost $0.34 so far.
+These prices leave out our cache. With it, Phase 9 really cost $0.17, Phase 10 $0.02, and the full search run $0.23. The project has cost $0.57 so far.
 
 ## Assumptions
 
