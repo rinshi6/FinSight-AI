@@ -4,7 +4,7 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. It answers a question from a page that you name, or searches 2,789 pages for it, and shows its calculation and sources. It does not check whether the model chose the right numbers. With the right page given, it answers 66.6% of 883 FinQA dev questions correctly by our own metric ([stored run](evaluation/results/graph.v2-gpt-6-luna-low-883.json)). The model alone, without our calculator, reaches 69.7% ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)), but shows no checkable calculation. See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. It answers a question from a page that you name, or searches 2,789 pages for it, and shows its calculation and sources. It checks the sources and the arithmetic twice, and warns if an answer does not seem to fit the question. With the right page given, it answers 67.2% of 883 FinQA dev questions correctly by our own metric ([stored run](evaluation/results/graph.v3-gpt-6-luna-low-883.json)). The model alone, without our calculator, reaches 69.7% ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)), but shows no checkable calculation. See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 
@@ -157,11 +157,36 @@ Leave out `document_ids` to let the system search for the page, after the two co
 
 The model only chooses the numbers and the operations. The calculation engine produces the answer, and `citations` shows the cells it used. If the page lacks a number, the status is `abstained`, with a reason. The same question asked twice is answered from `data/cache/` at no cost.
 
+`checks` lists what was checked. A failed check is a warning, and its `detail` says why, for example because the question names a year that was not used. Passing all of them does not prove that the right line was chosen ([how well the checks work](docs/verification-report.md)).
+
+### Check a number from a report
+
+`POST /api/v1/verify` needs no key. Send a program, and the number that the report claims:
+
+```json
+{
+  "program": {
+    "steps": [
+      {"op": "subtract", "args": [
+        {"kind": "source", "source_id": "CNC/2003/page_41.pdf#table_1_c1", "raw": "567048"},
+        {"kind": "source", "source_id": "CNC/2003/page_41.pdf#table_1_c2", "raw": "395155"}]},
+      {"op": "divide", "args": [
+        {"kind": "step", "raw": "#0"},
+        {"kind": "source", "source_id": "CNC/2003/page_41.pdf#table_1_c2", "raw": "395155"}]}
+    ],
+    "result_kind": "ratio"
+  },
+  "claimed": "45%"
+}
+```
+
+The reply has `"passed": false` and explains: `The sources give 43.5% and not 45%.`
+
 Press Ctrl+C to stop the service. `docker compose down` stops the database and keeps its data.
 
 ### Run the experiments
 
-`uv run python scripts/evaluate.py --system graph --questions 10` asks our system ten FinQA questions, scores the answers and costs about $0.003. `--system baseline` lets the model calculate by itself, `plain` leaves out the second plan, and `search` has to find the page first. Use `100` or `883` for more, and add `--tier flex` for half the price. The command prints the expected price first and stops if it is above $0.25. `--estimate-only` shows the price without asking anything.
+`uv run python scripts/evaluate.py --system graph --questions 10` asks our system ten FinQA questions, scores the answers and costs about $0.003. `--system baseline` lets the model calculate by itself, `plain` leaves out the second plan, `search` has to find the page first, and `missing` takes the evidence away to see if the system admits it. Use `100` or `883` for more, and add `--tier flex` for half the price. The command prints the expected price first and stops if it is above $0.25. `--estimate-only` shows the price without asking anything.
 
 `uv run python scripts/evaluate_retrieval.py` measures all four kinds of search on the 883 dev questions for less than $0.001. It takes about 20 minutes.
 

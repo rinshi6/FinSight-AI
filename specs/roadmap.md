@@ -74,9 +74,9 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] The graph matches or beats the plain pipeline on dev, or the report explains why not
 
 ### Phase 10: Verification and citations
-- [ ] Every cited value is re-read from its source and matches
-- [ ] A seeded-error test set (wrong year, sign, scale, unit, citation) is built, and the detection rate is reported for each type
-- [ ] Abstention precision is reported, along with how many correct answers verification wrongly rejects
+- [x] Every cited value is re-read from its source and matches
+- [x] A seeded-error test set (wrong year, sign, scale, unit, citation) is built, and the detection rate is reported for each type
+- [x] Abstention precision is reported, along with how many correct answers verification wrongly rejects
 
 ### Phase 11: PDFs and SEC data
 - [ ] Extraction accuracy is measured on at least 20 hand-checked tables

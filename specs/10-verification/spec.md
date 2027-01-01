@@ -1,6 +1,6 @@
 # Phase 10: Verification and citations
 
-**Status:** Approved in advance by the owner on 31 December 2026, not yet reviewed · **Requirements:** FR-08, NFR-02, NFR-09, `POST /verify` of FR-11 · **Constitution:** 1 to 10, 15
+**Status:** Done on 1 January 2027. Approved in advance by the owner, not yet reviewed · **Requirements:** FR-08, NFR-02, NFR-09, `POST /verify` of FR-11 · **Constitution:** 1 to 10, 15
 
 ## Why
 

@@ -87,7 +87,8 @@ classDiagram
     class Answer {
         value: Decimal or bool or null
         display: str
-        status: answered or abstained; verified from Phase 10
+        status: answered or abstained
+        checks: list of Check
         citations: list of str
         limitations: list of str
     }
@@ -149,7 +150,7 @@ flowchart TD
     val -- yes --> exe["Execute in Python"]
     val -- no --> budget{"Retry left and within budget?"}
     exe --> ver{"Verified against source?"}
-    ver -- yes --> fmt["Format answer and citations"]
+    ver -- yes --> fmt["Format answer, citations and warnings"]
     ver -- no --> budget
     budget -- "yes, with the error" --> plan
     budget -- no --> abs["Abstain and say what is missing"]
@@ -190,7 +191,7 @@ sequenceDiagram
     W->>C: validate and execute
     C-->>W: result and step trace
     W->>V: program, result, evidence
-    V-->>W: verified
+    V-->>W: passed, perhaps with warnings
     W-->>A: answer, citations, trace
     A-->>U: 200 response
 ```
@@ -261,7 +262,7 @@ The result is `0.30`, displayed as `30%`. The brief adds a third step, `multiply
 
 **Two executors, one program.** The product engine uses `Decimal` and checks units and currency. The benchmark adapter reproduces the official script exactly: binary floats, as-printed numbers, rounding to five places, strict equality. Keeping them apart stops benchmark quirks from leaking into the product.
 
-**Verification checks, in order:** the program matches the schema; every source ID exists and was in the evidence given to the model; the raw value matches the source again; units, currency and periods are compatible; the recalculated result matches; the result kind fits the question. These prove the arithmetic and the sourcing. They cannot prove that the model picked the *right* row, which is why the evaluation measures that separately.
+**Checks, in order:** the program matches the schema; every source ID exists and was in the evidence given to the model; units and currency are compatible; the raw value matches the source again; a second calculation gives the same result. If one fails, there is no answer. Then the years, the direction of a change, the size of a share and the kind of result are compared with the question, and a failure is a warning. [How well this works](docs/verification-report.md) is measured with damaged programs. The checks prove the arithmetic and the sourcing. They cannot prove that the model picked the *right* row, which is why the evaluation measures that separately.
 
 ## 6. Data
 
@@ -277,10 +278,6 @@ erDiagram
     EVIDENCE_UNIT ||--o{ RETRIEVED_EVIDENCE : "appears in"
     QUERY ||--o{ LLM_CALL : made
     PROMPT_VERSION ||--o{ LLM_CALL : used
-    QUERY ||--o| ANSWER : produced
-    ANSWER ||--o{ CALCULATION_STEP : "computed by"
-    ANSWER ||--o{ CITATION : cites
-    EVIDENCE_UNIT ||--o{ CITATION : "cited in"
     QUERY ||--o| EVAL_RESULT : "scored as"
     EVAL_LABEL ||--o{ EVAL_RESULT : "scored against"
 ```
@@ -294,13 +291,11 @@ erDiagram
 | `run` | id, config, git_commit, dataset_checksum, started_at | (started_at) |
 | `query` | id, run_id, question, document_id, status, answer, latency_ms, cost_usd, created_at | (run_id, status) |
 | `llm_call` | id, query_id, model, prompt_version, outcome, attempts, from_cache, token counts, cost_usd, latency_ms, error, response, created_at | (query_id) |
-| `answer` (Phase 10; until then JSON in `query`) | id, query_id, value, display, status, limitations | unique (query_id) |
-| `calculation_step` (Phase 10) | answer_id, position, op, args, result | (answer_id, position) |
 | `eval.question` | key, split, document_id, question | separate schema |
 | `eval.label` | question_key, program, exe_ans, gold_inds, answer; no test labels before the final run | separate schema |
 | `eval.result` | query_id, question_key, prediction, category | (category) |
 
-Each table is created in the phase that first fills it. The application connects with a role that reads documents, adds rows to `query` and `llm_call`, and has no rights on the `eval` schema. An accidental join to the labels fails with a permission error.
+Each table is created in the phase that first fills it. The answer with its steps, citations and checks is JSON in `query` ([decision 22](docs/decisions.md)). The application connects with a role that reads documents, adds rows to `query` and `llm_call`, and has no rights on the `eval` schema. An accidental join to the labels fails with a permission error.
 
 **Later tables:** company, page and section (Phase 11); user, organisation, project, conversation, message, report, feedback and audit log (Phase 12). They are left out now because unused tables still have to be migrated and maintained.
 
@@ -354,6 +349,7 @@ All routes sit under `/api/v1`. Errors have the form `{"error": {"code", "messag
    "citations": [
      {"source_id": "EXMP/2023/page_10.pdf#table_1_c1", "label": "revenue, 2023", "raw": "$ 650"},
      {"source_id": "EXMP/2023/page_10.pdf#table_1_c2", "label": "revenue, 2022", "raw": "$ 500"}]},
+ "checks": [{"name": "years", "passed": true, "detail": ""}, "..."],
  "limitations": ["Whether these are the right numbers for the question has not been verified."],
  "cost_usd": "0.0004"}
 ```

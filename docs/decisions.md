@@ -65,6 +65,9 @@ Keyword and semantic rankings are combined by position, and a small local model 
 ## 21. A division within one column shares its scale
 If one cell of a table column states its scale and another cell of the same column does not, a division may use the known scale for both, and the answer says so. Words such as "approximately" around a cited number are ignored. **Instead of:** refusing both, as decision 17 did. **Because:** on 883 dev questions these refusals were often our own fault. Relaxing them made 15 more answers right and none wrong in the plain pipeline. Sums, other columns and sentences stay strict. **Cost:** a column that really mixes scales would give a wrong ratio, with only the note as a warning. The rule was found by reading dev failures, so the gain on dev may be a little too high.
 
+## 22. Checks explain themselves, and no answer is called verified
+Cited numbers are read again and the result is calculated twice. If that fails, there is no answer. Checks on the question, such as the year, only add a warning. **Instead of:** the status `verified`, rejecting every flagged answer, and separate tables for answers, steps and citations. **Because:** a quarter of the answers that pass every check are still wrong, 8 of 23 flagged ones are right, and the whole answer is already stored as JSON in `query`. **Cost:** the user has to read the warning, and a query over all citations has to look into the JSON.
+
 ## Technology choices
 
 Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.

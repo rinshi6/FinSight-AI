@@ -40,7 +40,7 @@ With `gpt-6-luna` at low effort and the Flex price:
 | [Graph](../evaluation/results/graph.v2-gpt-6-luna-low-883.json) | 2,249 | 177 | $0.14 |
 | [Search, 100 questions](../evaluation/results/search.v2-gpt-6-luna-low-100.json) | 4,961 | 144 | about $0.25 |
 
-These prices leave out our cache. With it, Phase 9 really cost $0.17, and the project $0.33 so far.
+These prices leave out our cache. With it, Phase 9 really cost $0.17 and Phase 10 $0.02. The project has cost $0.34 so far.
 
 ## Assumptions
 
