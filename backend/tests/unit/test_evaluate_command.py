@@ -3,13 +3,16 @@
 import json
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import evaluate
 import pytest
 from app.evaluation.experiment import Prediction
+from app.evaluation.labels import Label
 from app.evaluation.metrics import Category
-from app.ingestion.finqa import Question
+from app.ingestion.finqa import Question, RawPage
+from app.normalization.pages import build_page
+from plans import DOC, TABLE
 
 SAMPLE: list[str] = json.loads(evaluate.SAMPLE.read_text(encoding="utf-8"))
 QUESTIONS = [Question(key, "dev", "D", "?") for key in SAMPLE] + [
@@ -35,6 +38,25 @@ def test_there_is_no_way_to_ask_for_test_questions(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr("sys.argv", ["evaluate.py", "--questions", "10", "--split", "test"])
     with pytest.raises(SystemExit):
         evaluate.main()
+
+
+def test_the_page_without_its_evidence_is_also_what_is_priced(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    label = Label("dev:q", "add(1, 2)", 3.0, {"table_1": ""}, "")
+    monkeypatch.setattr(evaluate, "dev_labels", lambda: {"dev:q": label})
+    question = Question("dev:q", "dev", DOC, "?")
+    pages = {DOC: build_page(RawPage(DOC, ("rent",), (), TABLE, TABLE))}
+    sent: list[str] = []
+
+    class Priced:
+        def expected_cost(self, prompt: Any, message: str, *_: Any) -> Decimal:
+            sent.append(message)
+            return Decimal(1)
+
+    for system in ("graph", "missing"):
+        evaluate.estimate(cast(Any, Priced()), system, [question], pages)
+    assert ["revenue" in message for message in sent] == [True, False]
 
 
 def result(run_id: str, category: Category, errors: int = 0) -> tuple[Any, ...]:

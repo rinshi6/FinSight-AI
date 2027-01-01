@@ -19,6 +19,7 @@ import json
 import subprocess
 import sys
 from decimal import Decimal
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -42,14 +43,14 @@ from app.evaluation.experiment import (
     without,
     workflow,
 )
-from app.evaluation.labels import load_labels
+from app.evaluation.labels import Label, load_labels
 from app.evaluation.metrics import TOLERANCE, Category
 from app.ingestion.download import COMMIT, FINQA_FILES
 from app.ingestion.finqa import DatasetError, Question, load_finqa
 from app.llm.gateway import Budget, Gateway
 from app.llm.prices import UnknownModel, price_of
 from app.llm.prompts import load_prompt
-from app.normalization.pages import Page, build_page
+from app.normalization.pages import EvidenceUnit, Page, build_page
 from app.retrieval.keyword import IndexNotReady, Scope
 from app.retrieval.rerank import Reranker, RerankerNotReady
 from app.retrieval.search import DEFAULT_METHOD, Searcher
@@ -99,6 +100,17 @@ def git(*arguments: str) -> str:
     return done.stdout.strip()
 
 
+def page_for(system: str, question: Question, pages: dict[str, Page]) -> tuple[EvidenceUnit, ...]:
+    """What the model may read when the page is given."""
+    page = pages[question.document_id].evidence
+    return without(page, dev_labels()[question.key].gold_inds) if system == "missing" else page
+
+
+@cache
+def dev_labels() -> dict[str, Label]:
+    return load_labels(RAW, "dev")
+
+
 def estimate(
     model: Gateway, system: str, questions: list[Question], pages: dict[str, Page]
 ) -> tuple[Decimal, int]:
@@ -113,7 +125,7 @@ def estimate(
     prices = [
         model.expected_cost(
             prompt,
-            user_message(question.question, pages[question.document_id].evidence * copies),
+            user_message(question.question, page_for(system, question, pages) * copies),
             reply,
             OUTPUT_TOKENS,
         )
@@ -174,17 +186,13 @@ def build(name: str, model: Gateway, pages: dict[str, Page], settings: Settings)
                 model, asked.question, asked.document_id, pages[asked.document_id].evidence, budget
             )
         )
-    labels = load_labels(RAW, "dev") if name == "missing" else {}
     engine = create_db_engine(settings)
     searcher = Searcher(engine, model, settings.question_budget_usd, Reranker())
 
     def graph(asked: Question, budget: Budget) -> Answer:
         def find() -> Found:
-            if name == "missing":
-                page = pages[asked.document_id].evidence
-                return Found({asked.document_id: without(page, labels[asked.key].gold_inds)})
-            if name == "graph":
-                return Found({asked.document_id: pages[asked.document_id].evidence})
+            if name != "search":
+                return Found({asked.document_id: page_for(name, asked, pages)})
             return find_pages(engine, searcher, asked.question, Scope(), budget)
 
         return run_graph(asked.question, Tools(model, find, budget))
@@ -301,7 +309,7 @@ def evaluate(options: argparse.Namespace) -> int:
     predictions = run_questions(
         system, questions, Budget(limit), settings.question_budget_usd, progress
     )
-    scores, categories = summarise(predictions, load_labels(RAW, "dev"))
+    scores, categories = summarise(predictions, dev_labels())
     config = describe(settings, options.system, len(questions))
     commit = git("rev-parse", "HEAD") + (" with uncommitted changes" if changes else "")
     checksum = next(file.sha256 for file in FINQA_FILES if file.name == "dev.json")
