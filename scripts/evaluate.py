@@ -69,6 +69,8 @@ SYSTEMS = {
     "search": f"as graph, with the best {PAGES} pages from {DEFAULT_METHOD} search",
 }
 COMPARED_WITH = {"graph": "plain", "search": "graph"}
+# Raised when our code changes what it answers, so that older results stay and can be compared.
+VERSION = "v2"  # v2: same scale within a column, and words around a cited number
 ALL = 883
 OUTPUT_TOKENS = 150  # for the estimate, reasoning included; 106 measured on 100 questions
 FLEX_TIMEOUT = 600  # seconds, because cheap requests can wait in a queue
@@ -126,6 +128,7 @@ def describe(settings: Settings, system: str, count: int) -> dict[str, Any]:
         "effort": settings.llm_effort,
         "service_tier": settings.llm_service_tier,
         "max_output_tokens": settings.llm_max_output_tokens,
+        "system_version": VERSION,
         "prompt_version": {"baseline": BASELINE_PROMPT, "search": PAGES_PROMPT}.get(
             system, PLAN_PROMPT
         ),
@@ -302,7 +305,7 @@ def evaluate(options: argparse.Namespace) -> int:
             predictions=predictions,
             categories=categories,
         )
-    prefix = BASELINE_PROMPT if options.system == "baseline" else options.system
+    prefix = BASELINE_PROMPT if options.system == "baseline" else f"{options.system}.{VERSION}"
     tail = f"{settings.llm_model}-{settings.llm_effort}-{len(questions)}"
     summary = {
         "run_id": str(run_id),
@@ -313,7 +316,7 @@ def evaluate(options: argparse.Namespace) -> int:
         "caveat": CAVEAT,
     }
     other = COMPARED_WITH.get(options.system)
-    if other and (stored := RESULTS / f"{other}-{tail}.jsonl").exists():
+    if other and (stored := RESULTS / f"{other}.{VERSION}-{tail}.jsonl").exists():
         summary[f"minus_{other}"] = against(stored_categories(stored), categories)
         print(f"minus {other}: {summary[f'minus_{other}']}")
     show(summary)

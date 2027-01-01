@@ -3,7 +3,7 @@
 from decimal import Decimal
 
 import pytest
-from app.calculation.engine import Calculation, calculate
+from app.calculation.engine import Calculation, calculate, look_up
 from app.calculation.program import CalculationError, ErrorCode, Operand, Program, ResultKind, Step
 from app.ingestion.finqa import RawPage
 from app.normalization.pages import build_page
@@ -235,3 +235,58 @@ def test_the_whole_program_is_checked_before_the_first_step_runs() -> None:
 
 def test_the_same_number_twice_in_a_sentence_is_fine_when_its_unit_is_the_same() -> None:
     assert run(("subtract", [text(1, "40"), text(1, "12")])).value == 28
+
+
+LEASES = (
+    ("", "total ( in millions )", "other"),
+    ("buildings", "1953", "7"),
+    ("total", "$ 2089 million", "$ 9 million"),
+)
+LEASE_PAGE = build_page(
+    RawPage(
+        DOC, (), ("it paid about 40 cents in 3.5 years .", "a fee of $ 5 million ."), LEASES, LEASES
+    )
+)
+
+
+def divided(a: Operand, b: Operand) -> Calculation:
+    step = Step(op="divide", args=[a, b])
+    return calculate(Program(steps=[step], result_kind="ratio"), LEASE_PAGE.evidence)
+
+
+def test_a_share_within_one_column_takes_the_scale_of_the_other_cell() -> None:
+    result = divided(cell(1, 1, "1953"), cell(2, 1, "$ 2089 million"))
+
+    assert (result.display, result.currency) == ("93.49%", None)
+    assert "Both sides of a division were assumed to have the same scale." in result.limitations
+
+
+@pytest.mark.parametrize(
+    "other",
+    [cell(2, 2, "$ 9 million"), text(1, "$ 5 million")],
+    ids=["another column", "a sentence"],
+)
+def test_the_scale_is_never_taken_from_anywhere_else(other: Operand) -> None:
+    with pytest.raises(CalculationError) as caught:
+        divided(cell(1, 1, "1953"), other)
+    assert caught.value.code is ErrorCode.WRONG_RESULT_KIND
+
+
+def test_a_sum_in_one_column_stays_strict() -> None:
+    step = Step(op="add", args=[cell(1, 1, "1953"), cell(2, 1, "$ 2089 million")])
+    with pytest.raises(CalculationError) as caught:
+        calculate(Program(steps=[step], result_kind="number"), LEASE_PAGE.evidence)
+    assert caught.value.code is ErrorCode.UNIT_MISMATCH
+
+
+@pytest.mark.parametrize("raw", ["3.5 years", "approximately 3.5", "about 3.5 years"])
+def test_harmless_words_around_a_number_are_ignored(raw: str) -> None:
+    found = look_up(text(0, raw), LEASE_PAGE.evidence)
+    assert (found.value, found.citations[0].raw) == (Decimal("3.5"), "3.5")
+
+
+@pytest.mark.parametrize("raw", ["40 cents", "40 mmboe", "3.5 or 40", "years"])
+def test_words_that_change_a_number_are_refused(raw: str) -> None:
+    with pytest.raises(CalculationError) as caught:
+        look_up(text(0, raw), LEASE_PAGE.evidence)
+    assert caught.value.code is ErrorCode.OPERAND_MISMATCH

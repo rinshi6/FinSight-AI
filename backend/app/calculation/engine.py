@@ -2,7 +2,7 @@
 
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal, DecimalException, DivisionByZero, InvalidOperation
 
 from app.calculation import display, quantity
@@ -30,6 +30,10 @@ ARITHMETIC = {
     "exp": quantity.power,
 }
 LONGEST_FORMULA = 200
+# Words that models repeat with a number and that do not change it. "cents" would.
+HARMLESS = re.compile(
+    r"\b(?:approximately|about|nearly|loss of|shares?|years?|per share|annually|square feet)\b"
+)
 
 
 @dataclass(frozen=True)
@@ -215,6 +219,8 @@ def _run_step(op: str, args: list[Operand], run: _Run) -> None:
     if op == "greater":
         run.results.append(quantity.is_greater(a, b))
     else:
+        if op == "divide" and _in_one_column(args, run):
+            a, b = _with_scale_of(a, b), _with_scale_of(b, a)
         if op == "divide" and a.scale is None and b.scale is None:
             run.assumed_equal_scales = True
         result = ARITHMETIC[op](a, b)
@@ -223,6 +229,25 @@ def _run_step(op: str, args: list[Operand], run: _Run) -> None:
         run.results.append(result)
     left, right = (_in_formula(o, q, run) for o, q in zip(args, (a, b), strict=True))
     run.formulas.append(f"{left} {SIGNS[op]} {right}")
+
+
+def _in_one_column(args: list[Operand], run: _Run) -> bool:
+    """Whether both are cells of one column, and the page states the scale of only one.
+
+    Tables often print "$" and its scale only in the first and the last row.
+    """
+    cells = [run.cells.get(operand.source_id or "") for operand in args]
+    numbers = [cell.value for cell in cells if cell and cell.value]
+    columns = {(c.id.partition("#")[0], c.id.rpartition("_")[2]) for c in cells if c}
+    scales = [number.unit_multiplier for number in numbers if not number.is_percent]
+    if len(scales) != 2 or len(columns) != 1 or scales.count(None) != 1:
+        return False
+    run.assumed_equal_scales = True
+    return True
+
+
+def _with_scale_of(value: Quantity, other: Quantity) -> Quantity:
+    return value if value.scale is not None else replace(value, scale=other.scale)
 
 
 def _run_on_row(op: str, unit: EvidenceUnit, run: _Run) -> tuple[Quantity, str]:
@@ -272,7 +297,7 @@ def _cell_number(cell: TableCell) -> Number:
 
 def _find(raw: str, numbers: list[Number]) -> Number:
     """The source's number that the operand repeats. Its sign and percent mark must agree."""
-    wanted = read_cell(raw)
+    wanted = read_cell(HARMLESS.sub("", raw))
     if not isinstance(wanted, Number):
         raise CalculationError(ErrorCode.OPERAND_MISMATCH, "The operand is not one number")
     found = {

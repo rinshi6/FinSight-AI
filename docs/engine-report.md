@@ -12,14 +12,14 @@ written out in full.
 
 | Split | Programs | Same result | Same in full units | Different | Refused | Operand not on the page exactly |
 | --- | --- | --- | --- | --- | --- | --- |
-| train | 6251 | 5502 | 34 | 0 | 331 | 384 |
+| train | 6251 | 5504 | 34 | 0 | 329 | 384 |
 | dev | 883 | 782 | 7 | 0 | 52 | 42 |
 
 ## Why programs were refused
 
 | Reason | Programs |
 | --- | --- |
-| `unit_mismatch` | 199 |
+| `unit_mismatch` | 197 |
 | `scale_error` | 182 |
 | `missing_operand` | 1 |
 | `operand_mismatch` | 1 |

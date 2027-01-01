@@ -34,3 +34,12 @@ Today one mistake in the model's plan ends the question, even if the error messa
 ## Not in this phase
 
 Conversations (Phase 12), checking whether the right numbers were chosen (Phase 10), comparing companies (Phase 12).
+
+## Added during the work
+
+The first full run showed refusals that were our own fault, so the spec got two more criteria.
+
+| ID | Criterion | Proof |
+| --- | --- | --- |
+| AC-10 | A division within one column takes a missing scale from the other cell and says so. Sums, other columns and other pages stay strict | Tests, and no different result on 7,134 FinQA programs |
+| AC-11 | Harmless words around a cited number are ignored, and words that change it are refused | Tests |
