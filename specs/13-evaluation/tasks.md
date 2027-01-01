@@ -4,7 +4,7 @@
 - [x] **T2: Official scores.** Our programs in FinQA's form. First test: the gold programs of dev, run through our engine and written back, all score as correct. AC-5
 - [x] **T3: Experiments on dev.** 10, 100, then 883 questions. AC-1, AC-2
 - [x] **T4: Failures.** One cause for each, and 60 read one by one. First test: no failure is missing. AC-3, AC-4
-- [ ] **T5: The test run.** Once, for the chosen system and the baseline. AC-6
-- [ ] **T6: Report and record.** AC-7
+- [x] **T5: The test run.** Once, for the chosen system and the baseline. AC-6
+- [x] **T6: Report and record.** AC-7
 
 **Your exercise, A10:** read 10 of the reviewed failures in `evaluation/failures/` and say for each if you agree with its cause. You are done when you have written down your 10 answers and the ones where you disagree.

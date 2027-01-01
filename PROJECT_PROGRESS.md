@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 13 · **Updated:** 1 January 2027
+**Current phase:** 13 done, next 11 · **Updated:** 1 January 2027
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 | 10. Verification and citations | Done, owner's review open | [verification](specs/10-verification/verification.md) |
 | 11. PDFs and SEC data | Not started | |
 | 12. Frontend | Not started | |
-| 13. Evaluation and error analysis | In progress | [spec](specs/13-evaluation/spec.md) |
+| 13. Evaluation and error analysis | Done, owner's review of the plan and of 10 notes open | [verification](specs/13-evaluation/verification.md), [report](docs/evaluation-report.md) |
 | 14. Databricks (optional) | Not started | |
 | 15. Observability and performance | Not started | |
 | 16. Deployment | Not started | |
@@ -46,6 +46,8 @@ Answer match is our own metric: the value is within 0.5% of FinQA's result. It i
 | 4. As 3, calculated by our engine | 883 dev questions | 39.5% | 36.4% to 42.8% | $0.12 | [summary](evaluation/results/plain-hybrid.v4-gpt-6-luna-low-883.json) |
 | 5. As 4, and a refused plan may be corrected once | 883 dev questions | 40.9% | 37.7% to 44.2% | $0.01 | [summary](evaluation/results/graph-hybrid.v4-gpt-6-luna-low-883.json) |
 | 6. As 5, with reranked search. Our product, and the system that was chosen | 883 dev questions | 41.6% | 38.4% to 44.8% | $0.23, paid by [v3](evaluation/results/search.v3-gpt-6-luna-low-883.json) | [summary](evaluation/results/search.v4-gpt-6-luna-low-883.json) |
+| **Final test run: the chosen system finds the page itself** | 1,147 test questions, once | **42.0%** | 39.2% to 44.9% | $0.33 | [summary](evaluation/results/test/search.v4-gpt-6-luna-low-1147.json) |
+| Baseline, right page given | 1,147 test questions, once | 72.3% | 69.6% to 74.8% | $0.12 | [summary](evaluation/results/test/baseline_answer.v1-gpt-6-luna-low-1147.json) |
 
 The graph is 2.5 points below the baseline (95% interval 0.6 to 4.4). [Why, and what it means](specs/09-workflow/verification.md#results-on-dev).
 

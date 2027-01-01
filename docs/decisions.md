@@ -71,6 +71,11 @@ Cited numbers are read again and the result is calculated twice. If that fails, 
 ## 23. One cent is the limit for a question
 Before each call, the highest possible price must fit into what is left of $0.01. **Instead of:** $0.005, the limit until Phase 10. **Because:** at the normal price, that limit refused 6 of 883 dev questions with three pages, and left no room for a second plan on 89. At the half price of our experiments both numbers were 0, so the product was stricter than what we measured. The pages for this count came from keyword search. **Cost:** a question can cost twice as much in the worst case. A typical one still costs less than a tenth of a cent.
 
+## 24. The full system stays, and experiments run with a command
+Plan, second plan and reranked search stay as they are. **Instead of:** a simpler system without the second plan or without reranking. **Because:** the rule was written down before the experiments, and neither simpler system is clearly better ([report](evaluation-report.md)). On test, the system reaches 42.0%. **Cost:** reranking needs four processor threads for each search, and its gain of 0.7 points on dev is not certain. Phase 15 measures what it costs under load.
+
+Experiments run with `scripts/evaluate.py`. **Instead of:** the planned endpoints under `/evaluations`. **Because:** the API's login may not read the labels, and a web request should not be able to start a paid run. **Cost:** there is no page for starting experiments.
+
 ## Technology choices
 
 Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.
@@ -88,4 +93,4 @@ Versions are the latest on PyPI on 31 December 2026, and all of them support Pyt
 | Tests | pytest, hypothesis | 9.2.0, 6.179.0 | |
 | Lint and types | ruff, mypy | 0.17.8, 2.5.0 | |
 | Tracing | langfuse | 5.4.0 | Phase 15; database rows are enough before that |
-| LLM evaluation | ragas, deepeval | 0.4.4, 4.3.7 | Phase 13, only for metrics that code cannot compute |
+| LLM evaluation | ragas, deepeval | 0.4.4, 4.3.7 | Not used: code computes every metric |

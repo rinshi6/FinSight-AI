@@ -92,10 +92,10 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [ ] Key pages pass an automated accessibility check in light and dark mode
 
 ### Phase 13: Evaluation and error analysis
-- [ ] Six experiments are complete on dev, by question category, with confidence intervals
-- [ ] Every failure is assigned a category, and at least 50 are reviewed by hand
-- [ ] The chosen configuration is run once on test
-- [ ] The report states the contamination caveat and the reference scores
+- [x] Six experiments are complete on dev, by question category, with confidence intervals
+- [x] Every failure is assigned a category, and at least 50 are reviewed by hand (60, read by Claude; the owner's check of 10 is open)
+- [x] The chosen configuration is run once on test
+- [x] The report states the contamination caveat and the reference scores
 
 ### Phase 14: Databricks (optional)
 - [ ] Gold-layer outputs match the local pipeline on row counts and key aggregates

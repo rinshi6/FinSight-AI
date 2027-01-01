@@ -53,7 +53,9 @@ Three pages are read for each question, at the Flex price and without our cache:
 | [Hybrid, our engine](../evaluation/results/plain-hybrid.v4-gpt-6-luna-low-883.json) | 4,626 | 150 | $0.24 |
 | [The same with a second plan](../evaluation/results/graph-hybrid.v4-gpt-6-luna-low-883.json) | 4,962 | 170 | $0.26 |
 
-With our cache, the experiments on dev really cost $0.52, and the project $1.09 so far.
+With our cache, the experiments on dev really cost $0.52, and the project had cost $1.09 by then.
+
+The final run on all 1,147 test questions cost $0.33 for the [chosen system](../evaluation/results/test/search.v4-gpt-6-luna-low-1147.json) and $0.12 for the [baseline](../evaluation/results/test/baseline_answer.v1-gpt-6-luna-low-1147.json). The project has cost $1.54 so far.
 
 ## Assumptions
 

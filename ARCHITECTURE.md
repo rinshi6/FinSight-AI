@@ -329,7 +329,6 @@ All routes sit under `/api/v1`. Errors have the form `{"error": {"code", "messag
 | `POST /chat` | Answer a question | 6 |
 | `POST /search` | Return ranked evidence | 7 |
 | `POST /verify` | Check a program against its sources | 10 |
-| `POST /evaluations/run`, `GET /evaluations/results` | Start and read experiments | 13 |
 | `POST /documents/upload`, `POST /documents/{id}/process`, `DELETE /documents/{id}` | Manage uploads | 11 |
 | `GET /companies`, `/companies/{id}`, `/companies/{id}/financials` | Company data | 11 |
 | `POST /compare`, `/chat/stream`, `/reports/generate`, `/feedback`; `GET /conversations`, `/reports/{id}`, `/analytics` | Dashboard features | 12 |

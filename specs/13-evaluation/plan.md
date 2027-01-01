@@ -30,7 +30,7 @@
 | `prompts/baseline_pages.v1.md`, `evaluation/baseline.py` | The model answers by itself from three pages |
 | `workflow/find.py`, `workflow/graph.py` | The search method and the number of plans can be set. The product keeps its values |
 | `workflow/answer.py` | `Answer.program`, so a run can store it |
-| `evaluation/programs.py` | Writes our program in FinQA's form |
+| `evaluation/finqa_format.py` | Writes our program in FinQA's form |
 | `evaluation/experiment.py`, `scripts/evaluate.py` | The new systems, the pages read and the program of each question, the official scores, and `--final-test` |
 | `evaluation/failures.py`, `scripts/failures.py` | One main cause for each failure, and the notes of the review |
 | `docs/evaluation-report.md` | The result of the phase |

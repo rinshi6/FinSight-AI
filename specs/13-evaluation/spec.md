@@ -1,6 +1,6 @@
 # Phase 13: Evaluation and error analysis
 
-**Status:** Approved, 1 January 2027 · **Requirements:** the six experiments of the MVP · **Constitution:** 2, 7 to 10, 15
+**Status:** Done, approved on 1 January 2027 · **Requirements:** the six experiments of the MVP · **Constitution:** 2, 7 to 10, 15
 
 Phase 13 comes before 11 and 12, because it completes the MVP, and because its results decide what the later phases build on.
 
