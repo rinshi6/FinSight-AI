@@ -1,0 +1,17 @@
+{
+  "group": "held-out",
+  "report": "pfe",
+  "page": 80,
+  "rows": [
+    ["(MILLIONS)", "2024", "2023", "2022"],
+    ["Balance, beginning", "$ (4,802)", "$ (4,494)", "$ (6,068)"],
+    ["Acquisitions", "8", "(46)", "(52)"],
+    ["Increases based on tax positions taken during a prior period", "(934)", "(158)", "(67)"],
+    ["Decreases based on tax positions taken during a prior period", "599", "310", "1,339"],
+    ["Decreases based on settlements for a prior period", "911", "85", "842"],
+    ["Increases based on tax positions taken during the current period", "(433)", "(515)", "(701)"],
+    ["Impact of foreign exchange", "52", "(44)", "90"],
+    ["Other, net", "70", "58", "122"],
+    ["Balance, ending", "$ (4,530)", "$ (4,802)", "$ (4,494)"]
+  ]
+}

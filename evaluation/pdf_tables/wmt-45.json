@@ -1,0 +1,11 @@
+{
+  "group": "held-out",
+  "report": "wmt",
+  "page": 45,
+  "rows": [
+    ["(Amounts in millions, except per share data)", "Fiscal Years Ended January 31, 2025", "Fiscal Years Ended January 31, 2024", "Fiscal Years Ended January 31, 2023"],
+    ["Total number of shares repurchased", "61.9", "54.6", "221.8"],
+    ["Average price paid per share", "$ 72.72", "$ 50.87", "$ 44.72"],
+    ["Total amount paid for share repurchases", "$ 4,494", "$ 2,779", "$ 9,920"]
+  ]
+}

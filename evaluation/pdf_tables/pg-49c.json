@@ -1,0 +1,17 @@
+{
+  "group": "held-out",
+  "report": "pg",
+  "page": 49,
+  "rows": [
+    ["", "Fiscal Year Ended June 30, 2026 Beauty", "Fiscal Year Ended June 30, 2026 Grooming", "Fiscal Year Ended June 30, 2026 Health Care", "Fiscal Year Ended June 30, 2026 Fabric & Home Care", "Fiscal Year Ended June 30, 2026 Baby, Feminine & Family Care", "Fiscal Year Ended June 30, 2026 Corporate", "Fiscal Year Ended June 30, 2026 Total Company"],
+    ["Net sales", "$ 16,023", "$ 6,918", "$ 12,456", "$ 30,314", "$ 20,401", "$ 919", "$ 87,032"],
+    ["Cost of products sold", "(6,397)", "(2,845)", "(5,208)", "(16,428)", "(11,089)", "(1,395)", "(43,362)"],
+    ["Selling, general and administrative expense", "(6,152)", "(2,111)", "(4,087)", "(6,597)", "(4,167)", "(808)", "(23,922)"],
+    ["Other segment items", "—", "3", "2", "—", "—", "623", "629"],
+    ["Earnings/(loss) before income taxes", "3,473", "1,966", "3,163", "7,290", "5,145", "(660)", "20,377"],
+    ["Net earnings/(loss)", "$ 2,672", "$ 1,529", "$ 2,404", "$ 5,632", "$ 3,930", "$ (23)", "$ 16,144"],
+    ["Other segment information", "", "", "", "", "", "", ""],
+    ["Depreciation and amortization", "$ 410", "$ 320", "$ 439", "$ 756", "$ 835", "$ 400", "$ 3,160"],
+    ["Capital expenditures", "$ 415", "$ 540", "$ 592", "$ 1,250", "$ 1,520", "$ 93", "$ 4,409"]
+  ]
+}

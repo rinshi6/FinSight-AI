@@ -34,5 +34,35 @@
     "company": "Coca-Cola",
     "url": "https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0001104659-26-028252/0001104659-26-028252.pdf",
     "sha256": "bc0850ae87750ee78f3960e97cf3099a8b5488264ef5a431843042e7d9b47307"
+  },
+  {
+    "name": "entra",
+    "company": "Entra",
+    "url": "https://www.entra.no/investor-relations/reports-and-presentations/2024/Entra%20ASA%20Annual%20report%202024.pdf",
+    "sha256": "03d76cd78c0066bcb6cd22d8fb51c25176d932fd9f02a97bb438f28df9854292"
+  },
+  {
+    "name": "nvda",
+    "company": "Nvidia",
+    "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2024/ar/2024-annual-report-insert-web-IR-update.pdf",
+    "sha256": "b5751f4bb240eeb63d119211d6cc495e1d623897f1f2af1887e387bad1404c84"
+  },
+  {
+    "name": "pfe",
+    "company": "Pfizer",
+    "url": "https://s206.q4cdn.com/795948973/files/doc_financials/2024/ar/10K_Final.pdf",
+    "sha256": "152c8fe1e5a40805949e1519abb979b086c0268d85cd1c3ed05b64d78acc75bc"
+  },
+  {
+    "name": "pg",
+    "company": "Procter & Gamble",
+    "url": "https://assets.ctfassets.net/oggad6svuzkv/4JHQenYzRCrXokDMBfqJAg/c0361b6cdcb59237821c08392b3cf800/FY2526_10-K_Accessible_final.pdf",
+    "sha256": "ed8313685f1c39ef879b4c3357bef374553a29c6145a817b5e2fae73e054c76a"
+  },
+  {
+    "name": "wmt",
+    "company": "Walmart",
+    "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-25-000021/0000104169-25-000021.pdf",
+    "sha256": "28ef7ff523a1406f149bbf15cb0267825aa3670904f8f9ebec8e412b0944a4a3"
   }
 ]

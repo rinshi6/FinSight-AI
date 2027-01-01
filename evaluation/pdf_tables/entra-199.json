@@ -1,0 +1,14 @@
+{
+  "group": "held-out",
+  "report": "entra",
+  "page": 199,
+  "rows": [
+    ["NOK million", "2024", "2023"],
+    ["Loans to external parties and associated companies", "95", "103"],
+    ["Other long-term receivables", "75", "78"],
+    ["Financial assets at FVTPL", "292", "279"],
+    ["Operating equipment", "8", "15"],
+    ["Other assets", "183", "136"],
+    ["Total other non-current assets", "652", "611"]
+  ]
+}

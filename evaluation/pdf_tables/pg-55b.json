@@ -1,0 +1,22 @@
+{
+  "group": "held-out",
+  "report": "pg",
+  "page": 55,
+  "rows": [
+    ["Fiscal years ended June 30", "2026", "2026", "2025", "2025", "2024", "2024"],
+    ["U.S. federal statutory income tax rate", "$ 4,279", "21.0 %", "$ 4,235", "21.0 %", "$ 3,940", "21.0 %"],
+    ["Effect of cross-border tax laws, net of foreign tax credits", "", "", "", "", "", ""],
+    ["Foreign-derived intangible income", "(235)", "(1.2)%", "(163)", "(0.8)%", "(201)", "(1.1)%"],
+    ["Other", "41", "0.2 %", "(2)", "— %", "64", "0.3 %"],
+    ["Tax credits", "", "", "", "", "", ""],
+    ["Foreign tax credits from foreign withholding taxes", "(222)", "(1.1)%", "(180)", "(0.9)%", "(240)", "(1.3)%"],
+    ["Other", "(42)", "(0.2)%", "(36)", "(0.2)%", "(42)", "(0.2)%"],
+    ["Non-taxable or non-deductible items", "", "", "", "", "", ""],
+    ["Excess tax benefits from the exercise of stock options", "(82)", "(0.4)%", "(189)", "(0.9)%", "(186)", "(1.0)%"],
+    ["Domestic state and local income taxes, net of federal effect", "277", "1.4 %", "334", "1.7 %", "333", "1.8 %"],
+    ["Foreign tax effects", "344", "1.7 %", "137", "0.7 %", "91", "0.5 %"],
+    ["Worldwide changes in unrecognized tax benefits", "(50)", "(0.2)%", "87", "0.4 %", "189", "1.0 %"],
+    ["Other", "(76)", "(0.4)%", "(121)", "(0.6)%", "(160)", "(0.9)%"],
+    ["TOTAL", "$ 4,233", "20.8 %", "$ 4,102", "20.3 %", "$ 3,787", "20.2 %"]
+  ]
+}

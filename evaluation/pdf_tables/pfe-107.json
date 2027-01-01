@@ -1,0 +1,20 @@
+{
+  "group": "held-out",
+  "report": "pfe",
+  "page": 107,
+  "rows": [
+    ["(MILLIONS)", "Year Ended December 31, 2024", "Year Ended December 31, 2023", "Year Ended December 31, 2022"],
+    ["Biopharma reportable segment:", "", "", ""],
+    ["Biopharma total revenues", "$ 62,400", "$ 58,237", "$ 99,826"],
+    ["Less:", "", "", ""],
+    ["Cost of sales", "14,997", "22,666", "32,859"],
+    ["Selling, informational and administrative expenses", "10,040", "10,235", "9,207"],
+    ["Research and development expenses", "9,532", "9,763", "10,324"],
+    ["Acquired in-process research and development expenses", "108", "194", "181"],
+    ["Other (income)/deductions––net", "(416)", "(543)", "(685)"],
+    ["Biopharma earnings", "$ 28,139", "$ 15,923", "$ 47,939"],
+    ["Revenues - Comirnaty", "$ 5,353", "$ 11,220", "$ 37,809"],
+    ["Revenues - Paxlovid", "$ 5,716", "$ 1,279", "$ 18,933"],
+    ["Revenues - excluding Comirnaty and Paxlovid", "$ 51,331", "$ 45,738", "$ 43,084"]
+  ]
+}

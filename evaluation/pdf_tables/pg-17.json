@@ -1,0 +1,12 @@
+{
+  "group": "held-out",
+  "report": "pg",
+  "page": 17,
+  "rows": [
+    ["", "Total Number of Shares Purchased", "Average Price Paid per Share", "Total Number of Shares Purchased as Part of Publicly Announced Plans or Programs", "Approximate Dollar Value of Shares that May Yet Be Purchased Under Our Share Repurchase Program"],
+    ["4/1/2026 - 4/30/2026", "—", "—", "—", ""],
+    ["5/1/2026 - 5/31/2026", "3,116,914", "$144.37", "3,116,914", ""],
+    ["6/1/2026 - 6/30/2026", "2,816,725", "150.88", "2,816,725", ""],
+    ["Total", "5,933,639", "$147.46", "5,933,639", ""]
+  ]
+}

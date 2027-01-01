@@ -1,0 +1,14 @@
+{
+  "group": "held-out",
+  "report": "entra",
+  "page": 201,
+  "rows": [
+    ["NOK million", "2024", "2023"],
+    ["Contract assets", "522", "-"],
+    ["Total", "522", "-"],
+    ["The contract assets relates to:", "", ""],
+    ["Amounts due from reclassification from investment properties", "371", "-"],
+    ["Aggregate costs incurred", "151", "-"],
+    ["Total", "522", "-"]
+  ]
+}

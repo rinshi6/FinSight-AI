@@ -1,0 +1,13 @@
+{
+  "group": "held-out",
+  "report": "pfe",
+  "page": 107,
+  "rows": [
+    ["(MILLIONS)", "Year Ended December 31, 2024", "Year Ended December 31, 2023", "Year Ended December 31, 2022"],
+    ["United States", "$ 38,691", "$ 28,145", "$ 43,317"],
+    ["International:", "", "", ""],
+    ["Developed Markets", "16,057", "20,910", "40,534"],
+    ["Emerging Markets", "8,879", "10,498", "17,324"],
+    ["Total revenues", "$ 63,627", "$ 59,553", "$ 101,175"]
+  ]
+}

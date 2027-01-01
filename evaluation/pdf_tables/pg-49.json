@@ -1,0 +1,20 @@
+{
+  "group": "held-out",
+  "report": "pg",
+  "page": 49,
+  "rows": [
+    ["Fiscal years ended June 30", "2026", "2025", "2024"],
+    ["Fabric Care", "23%", "23%", "24%"],
+    ["Home Care", "12%", "13%", "12%"],
+    ["Baby Care", "9%", "9%", "9%"],
+    ["Hair Care", "9%", "9%", "9%"],
+    ["Family Care", "8%", "9%", "9%"],
+    ["Grooming", "8%", "8%", "8%"],
+    ["Oral Care", "8%", "8%", "8%"],
+    ["Feminine Care", "7%", "6%", "6%"],
+    ["Personal Health Care", "6%", "6%", "6%"],
+    ["Personal Care", "6%", "6%", "5%"],
+    ["Skin Care", "4%", "3%", "4%"],
+    ["TOTAL", "100%", "100%", "100%"]
+  ]
+}

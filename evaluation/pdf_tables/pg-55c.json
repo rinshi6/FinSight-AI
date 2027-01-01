@@ -1,0 +1,16 @@
+{
+  "group": "held-out",
+  "report": "pg",
+  "page": 55,
+  "rows": [
+    ["Fiscal years ended June 30", "2026", "2025", "2024"],
+    ["BEGINNING OF YEAR", "$ 634", "$ 582", "$ 515"],
+    ["Increases in tax positions for prior years", "59", "240", "157"],
+    ["Decreases in tax positions for prior years", "(96)", "(181)", "(133)"],
+    ["Increases in tax positions for current year", "40", "57", "160"],
+    ["Settlements with taxing authorities", "(73)", "(65)", "(100)"],
+    ["Lapse in statute of limitations", "(13)", "(6)", "(9)"],
+    ["Currency translation", "(4)", "7", "(8)"],
+    ["END OF YEAR", "$ 547", "$ 634", "$ 582"]
+  ]
+}

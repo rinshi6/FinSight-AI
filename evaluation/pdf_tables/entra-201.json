@@ -1,0 +1,15 @@
+{
+  "group": "held-out",
+  "report": "entra",
+  "page": 201,
+  "rows": [
+    ["NOK million", "2024", "2023"],
+    ["External loans", "-", "483"],
+    ["Contract assets", "522", "-"],
+    ["Accrued interest", "87", "90"],
+    ["Accrued income", "8", "48"],
+    ["Advance payments and accruals", "46", "77"],
+    ["Other current receivables and assets", "125", "234"],
+    ["Total other current assets", "788", "932"]
+  ]
+}
