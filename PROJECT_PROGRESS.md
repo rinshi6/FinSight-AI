@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 7 done, 8 next · **Updated:** 31 December 2026
+**Current phase:** 9 · **Updated:** 1 January 2027
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -11,8 +11,8 @@
 | 5. Calculation engine | Done, owner's review open | [verification](specs/05-calculation/verification.md) |
 | 6. OpenAI integration and baseline | Done, owner's review open | [verification](specs/06-model/verification.md) |
 | 7. Embeddings and vector retrieval | Done, owner's review of the plan open | [verification](specs/07-retrieval/verification.md) |
-| 8. Hybrid retrieval and reranking | Not started | |
-| 9. LangGraph workflow | Not started | |
+| 8. Hybrid retrieval and reranking | Done, owner's review open | [verification](specs/08-hybrid/verification.md) |
+| 9. LangGraph workflow | In progress | [spec](specs/09-workflow/spec.md) |
 | 10. Verification and citations | Not started | |
 | 11. PDFs and SEC data | Not started | |
 | 12. Frontend | Not started | |
@@ -48,6 +48,10 @@ Share of the labelled evidence that is found, within the page of each of the 883
 | --- | --- | --- | --- | --- | --- |
 | Keyword | 45.2% | 69.5% | 80.4% | 0.741 | [summary](evaluation/results/retrieval/page-text-embedding-3-small.json) |
 | Semantic | 47.2% | 71.8% | 81.1% | 0.765 | the same |
+| Hybrid | 48.3% | 72.5% | 82.3% | 0.777 | [summary](evaluation/results/retrieval/page-four-methods.json) |
+| Reranked, the default | 49.1% | 74.3% | 83.1% | 0.787 | the same |
 | Best possible | 71.1% | 98.9% | 99.8% | 1 | |
+
+Across all 2,789 pages, reranked search has the question's own page among the first five for 71.8% of the questions, and keyword search for 64.7% ([summary](evaluation/results/retrieval/all_pages-four-methods.json)).
 
 FinQA has been public since 2021, so the model may have seen these questions.

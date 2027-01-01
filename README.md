@@ -4,7 +4,7 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. It answers a question about one page that you name, with its calculation and sources. It can also search the pages by words or by meaning. Questions do not use that search yet, and it does not check whether the model chose the right numbers. As a baseline, the model alone answers 69.7% of 883 FinQA dev questions correctly by our own metric, with the right page given ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)). See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. It answers a question from a page that you name, or searches 2,789 pages for it, and shows its calculation and sources. It does not check whether the model chose the right numbers. As a baseline, the model alone answers 69.7% of 883 FinQA dev questions correctly by our own metric, with the right page given ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)). See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 
@@ -130,10 +130,13 @@ Open `POST /api/v1/search` on the same page and send this body. It finds the evi
 }
 ```
 
-Leave out `document_id` to search all 2,789 pages, or use `ticker` and `fiscal_year` to limit the search. With `"method": "semantic"`, it finds similar meanings, even without a common word. That needs an OpenAI key, as described below, and an index, which you build once for about $0.05:
+Leave out `document_id` to search all 2,789 pages, or use `ticker` and `fiscal_year` to limit the search.
+
+Without `method`, the search also finds similar meanings, and a small model on your computer reorders the best results. That needs an OpenAI key, as described below, an index, which you build once for about $0.05, and a free download of 91 MB:
 
 ```
 uv run python scripts/embed.py
+uv run python scripts/download_reranker.py
 ```
 
 ### Ask a question
@@ -150,15 +153,17 @@ This needs an [OpenAI API key](https://platform.openai.com/api-keys) and costs a
    }
    ```
 
+Leave out `document_ids` to let the system search for the page, after the two commands above. `ticker` and `fiscal_year` can limit that search.
+
 The model only chooses the numbers and the operations. The calculation engine produces the answer, and `citations` shows the cells it used. If the page lacks a number, the status is `abstained`, with a reason. The same question asked twice is answered from `data/cache/` at no cost.
 
 Press Ctrl+C to stop the service. `docker compose down` stops the database and keeps its data.
 
-### Run the experiment
+### Run the experiments
 
-`uv run python scripts/evaluate.py --questions 10` asks the model ten FinQA questions, scores the answers and costs about $0.002. Use `100` or `883` for more, and add `--tier flex` for half the price. The command prints the expected price first and stops if it is above $0.25. `--estimate-only` shows the price without asking anything.
+`uv run python scripts/evaluate.py --system graph --questions 10` asks our system ten FinQA questions, scores the answers and costs about $0.003. `--system baseline` lets the model calculate by itself, `plain` leaves out the second plan, and `search` has to find the page first. Use `100` or `883` for more, and add `--tier flex` for half the price. The command prints the expected price first and stops if it is above $0.25. `--estimate-only` shows the price without asking anything.
 
-`uv run python scripts/evaluate_retrieval.py` measures both kinds of search on the 883 dev questions for less than $0.001.
+`uv run python scripts/evaluate_retrieval.py` measures all four kinds of search on the 883 dev questions for less than $0.001. It takes about 20 minutes.
 
 ### Update an older copy
 

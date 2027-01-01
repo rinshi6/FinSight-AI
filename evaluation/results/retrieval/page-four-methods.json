@@ -1,0 +1,307 @@
+{
+  "git_commit": "ef2b5a72028869d4c1d7a43467df304dcb856ec6",
+  "dataset_checksum": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "embedding_model": "text-embedding-3-small",
+  "keyword": "BM25, corpus-wide word statistics, no stemming",
+  "hybrid": "Reciprocal Rank Fusion with 60",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2 at 233902d25c440f23af6f7d6e94d2946bac0bee0a, on the best 30, as a third vote",
+  "default_by_the_rule": "reranked",
+  "calls": {
+    "made": 0,
+    "from_cache": 5298,
+    "failed": 0,
+    "cost_usd": "0"
+  },
+  "methods": {
+    "keyword": {
+      "questions": 883,
+      "recall": {
+        "1": 0.4519,
+        "3": 0.6945,
+        "5": 0.8039
+      },
+      "all_found_at_5": 0.6908,
+      "mrr": 0.7409,
+      "by_evidence": {
+        "both": {
+          "questions": 143,
+          "recall_3": 0.5255,
+          "recall_5": 0.6503
+        },
+        "table": {
+          "questions": 542,
+          "recall_3": 0.6868,
+          "recall_5": 0.8101
+        },
+        "text": {
+          "questions": 198,
+          "recall_3": 0.8375,
+          "recall_5": 0.8977
+        }
+      }
+    },
+    "semantic": {
+      "questions": 883,
+      "recall": {
+        "1": 0.4716,
+        "3": 0.7184,
+        "5": 0.8109
+      },
+      "all_found_at_5": 0.6908,
+      "mrr": 0.7652,
+      "by_evidence": {
+        "both": {
+          "questions": 143,
+          "recall_3": 0.5527,
+          "recall_5": 0.6793
+        },
+        "table": {
+          "questions": 542,
+          "recall_3": 0.7097,
+          "recall_5": 0.807
+        },
+        "text": {
+          "questions": 198,
+          "recall_3": 0.862,
+          "recall_5": 0.9167
+        }
+      }
+    },
+    "hybrid": {
+      "questions": 883,
+      "recall": {
+        "1": 0.4832,
+        "3": 0.7249,
+        "5": 0.823
+      },
+      "all_found_at_5": 0.7078,
+      "mrr": 0.7769,
+      "by_evidence": {
+        "both": {
+          "questions": 143,
+          "recall_3": 0.5664,
+          "recall_5": 0.7038
+        },
+        "table": {
+          "questions": 542,
+          "recall_3": 0.7142,
+          "recall_5": 0.8244
+        },
+        "text": {
+          "questions": 198,
+          "recall_3": 0.8687,
+          "recall_5": 0.9053
+        }
+      }
+    },
+    "reranked": {
+      "questions": 883,
+      "recall": {
+        "1": 0.4909,
+        "3": 0.7426,
+        "5": 0.8308
+      },
+      "all_found_at_5": 0.7214,
+      "mrr": 0.7869,
+      "by_evidence": {
+        "both": {
+          "questions": 143,
+          "recall_3": 0.5859,
+          "recall_5": 0.7061
+        },
+        "table": {
+          "questions": 542,
+          "recall_3": 0.7317,
+          "recall_5": 0.8273
+        },
+        "text": {
+          "questions": 198,
+          "recall_3": 0.8855,
+          "recall_5": 0.9306
+        }
+      }
+    }
+  },
+  "differences": {
+    "semantic_minus_keyword": {
+      "1": {
+        "mean": 0.0196,
+        "interval_95": [
+          -0.002,
+          0.0409
+        ],
+        "clear": false
+      },
+      "3": {
+        "mean": 0.0239,
+        "interval_95": [
+          0.0042,
+          0.0431
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.007,
+        "interval_95": [
+          -0.0107,
+          0.0247
+        ],
+        "clear": false
+      }
+    },
+    "hybrid_minus_keyword": {
+      "1": {
+        "mean": 0.0312,
+        "interval_95": [
+          0.0158,
+          0.0465
+        ],
+        "clear": true
+      },
+      "3": {
+        "mean": 0.0304,
+        "interval_95": [
+          0.0159,
+          0.0453
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0191,
+        "interval_95": [
+          0.0062,
+          0.0326
+        ],
+        "clear": true
+      }
+    },
+    "hybrid_minus_semantic": {
+      "1": {
+        "mean": 0.0116,
+        "interval_95": [
+          -0.0034,
+          0.0271
+        ],
+        "clear": false
+      },
+      "3": {
+        "mean": 0.0065,
+        "interval_95": [
+          -0.0079,
+          0.0212
+        ],
+        "clear": false
+      },
+      "5": {
+        "mean": 0.0121,
+        "interval_95": [
+          0.0006,
+          0.0242
+        ],
+        "clear": true
+      }
+    },
+    "reranked_minus_keyword": {
+      "1": {
+        "mean": 0.0389,
+        "interval_95": [
+          0.0213,
+          0.0565
+        ],
+        "clear": true
+      },
+      "3": {
+        "mean": 0.0481,
+        "interval_95": [
+          0.0322,
+          0.0641
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.027,
+        "interval_95": [
+          0.0129,
+          0.0416
+        ],
+        "clear": true
+      }
+    },
+    "reranked_minus_semantic": {
+      "1": {
+        "mean": 0.0193,
+        "interval_95": [
+          0.005,
+          0.0342
+        ],
+        "clear": true
+      },
+      "3": {
+        "mean": 0.0242,
+        "interval_95": [
+          0.0103,
+          0.0382
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0199,
+        "interval_95": [
+          0.0091,
+          0.0311
+        ],
+        "clear": true
+      }
+    },
+    "reranked_minus_hybrid": {
+      "1": {
+        "mean": 0.0077,
+        "interval_95": [
+          -0.0065,
+          0.0214
+        ],
+        "clear": false
+      },
+      "3": {
+        "mean": 0.0177,
+        "interval_95": [
+          0.0055,
+          0.0301
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0078,
+        "interval_95": [
+          -0.0008,
+          0.0164
+        ],
+        "clear": false
+      }
+    }
+  },
+  "best_possible_recall": {
+    "1": 0.7108,
+    "3": 0.9885,
+    "5": 0.998
+  },
+  "latency_ms": {
+    "keyword": {
+      "median": 8,
+      "p95": 10
+    },
+    "semantic": {
+      "median": 61,
+      "p95": 70
+    },
+    "hybrid": {
+      "median": 61,
+      "p95": 65
+    },
+    "reranked": {
+      "median": 317,
+      "p95": 640
+    }
+  },
+  "caveat": "These are our own metrics, on dev, within the page of each question."
+}

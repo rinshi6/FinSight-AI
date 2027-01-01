@@ -5,7 +5,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from app.evaluation.retrieval import Ranking, summarise
+from app.evaluation.retrieval import PageRank, Ranking, summarise, summarise_pages
+from app.retrieval.search import DEFAULT_METHOD
 
 FOLDER = Path(__file__).resolve().parents[3] / "evaluation" / "results" / "retrieval"
 RUNS = sorted(FOLDER.glob("page-*.json"))
@@ -36,3 +37,22 @@ def test_totals_follow_from_the_stored_ranks(path: Path) -> None:
             for unit, rank in each.gold_ranks.items():
                 if rank is not None and rank <= len(each.first):
                     assert each.first[rank - 1] == unit
+
+
+def test_totals_across_all_pages_follow_from_the_stored_ranks() -> None:
+    path = FOLDER / "all_pages-four-methods.json"
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    lines = path.with_suffix(".jsonl").read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines]
+
+    assert set(summary["methods"]) == {"keyword", "semantic", "hybrid", "reranked"}
+    for method, stored in summary["methods"].items():
+        ranks = [PageRank(r["key"], r["page_rank"]) for r in rows if r["method"] == method]
+        assert len({each.key for each in ranks}) == len(ranks) == 883
+        assert summarise_pages(ranks) == stored
+
+
+def test_the_default_is_the_one_that_the_rule_chose() -> None:
+    for name in ("page", "all_pages"):
+        summary = json.loads((FOLDER / f"{name}-four-methods.json").read_text(encoding="utf-8"))
+        assert summary["default_by_the_rule"] == DEFAULT_METHOD

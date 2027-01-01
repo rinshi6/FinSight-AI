@@ -1,6 +1,6 @@
 """Measure search on all 883 dev questions: uv run python scripts/evaluate_retrieval.py
 
-Four methods, within the page of each question and across all pages. It takes about ten minutes,
+Four methods, within the page of each question and across all pages. It takes about 20 minutes,
 mostly for the local reranker. The first run embeds the questions for less than $0.001, and later
 runs take them from data/cache/. The results go to evaluation/results/retrieval/, in one file for
 each scope. A stored result is never replaced, only compared.

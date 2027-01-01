@@ -16,6 +16,7 @@ from app.retrieval.keyword import KeywordIndex, Scope, fingerprint
 from app.retrieval.semantic import nearest
 
 Method = Literal["keyword", "semantic", "hybrid", "reranked"]
+DEFAULT_METHOD: Method = "reranked"  # chosen on dev, see decision 20
 DEPTH = 100  # places of each ranking that are combined, which covers every whole page
 CANDIDATES = 30  # read by the reranker
 

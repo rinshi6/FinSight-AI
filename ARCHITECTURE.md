@@ -220,14 +220,14 @@ flowchart LR
         filter --> s2["Vector search"]
         s1 --> rrf["Reciprocal Rank Fusion"]
         s2 --> rrf
-        rrf --> rer["Rerank, optional"]
-        rer --> exp["Add table title, header and footnotes"]
+        rrf --> rer["Local reranker, a third vote"]
+        rer --> exp["Units, or the whole pages for /chat"]
     end
     kw --> s1
     vec --> s2
 ```
 
-The ten strategies in the brief are settings of this one pipeline. Naive, semantic, keyword, hybrid, filtered and reranked retrieval switch stages on or off. Parent-child is the final expansion step, table-aware is the row format, multi-query repeats the search, and agentic retrieval lets the workflow search again after an abstention.
+The ten strategies in the brief are settings of this one pipeline. Naive, semantic, keyword, hybrid, filtered and reranked retrieval switch stages on or off. Parent-child is the last step, where `/chat` reads the whole pages of the best units. Table-aware is the row format. Multi-query and searching again after an abstention are not built. The default is reranked ([decision 20](docs/decisions.md)).
 
 ## 5. Numerical reasoning
 
@@ -358,7 +358,7 @@ All routes sit under `/api/v1`. Errors have the form `{"error": {"code", "messag
  "cost_usd": "0.0004"}
 ```
 
-Decimals travel as strings so that no client rounds them silently. The numbers above are illustrative, and some fields are left out. An abstention has a `reason` instead of a calculation. Until Phase 8 has chosen a search strategy, `document_ids` holds exactly one ID.
+Decimals travel as strings so that no client rounds them silently. The numbers above are illustrative, and some fields are left out. An abstention has a `reason` instead of a calculation. `document_ids` holds one ID, or none to search for the best three pages.
 
 ## 8. Security
 

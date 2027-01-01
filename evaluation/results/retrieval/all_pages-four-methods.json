@@ -1,0 +1,278 @@
+{
+  "git_commit": "ef2b5a72028869d4c1d7a43467df304dcb856ec6",
+  "dataset_checksum": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "embedding_model": "text-embedding-3-small",
+  "keyword": "BM25, corpus-wide word statistics, no stemming",
+  "hybrid": "Reciprocal Rank Fusion with 60",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2 at 233902d25c440f23af6f7d6e94d2946bac0bee0a, on the best 30, as a third vote",
+  "default_by_the_rule": "reranked",
+  "calls": {
+    "made": 0,
+    "from_cache": 5298,
+    "failed": 0,
+    "cost_usd": "0"
+  },
+  "methods": {
+    "keyword": {
+      "questions": 883,
+      "own_page_in_first": {
+        "1": 0.3998,
+        "3": 0.5764,
+        "5": 0.6467,
+        "10": 0.7407
+      }
+    },
+    "semantic": {
+      "questions": 883,
+      "own_page_in_first": {
+        "1": 0.3681,
+        "3": 0.5957,
+        "5": 0.6659,
+        "10": 0.7633
+      }
+    },
+    "hybrid": {
+      "questions": 883,
+      "own_page_in_first": {
+        "1": 0.4439,
+        "3": 0.6217,
+        "5": 0.6988,
+        "10": 0.7837
+      }
+    },
+    "reranked": {
+      "questions": 883,
+      "own_page_in_first": {
+        "1": 0.4405,
+        "3": 0.6376,
+        "5": 0.718,
+        "10": 0.7905
+      }
+    }
+  },
+  "differences": {
+    "semantic_minus_keyword": {
+      "1": {
+        "mean": -0.0317,
+        "interval_95": [
+          -0.0634,
+          0.0011
+        ],
+        "clear": false
+      },
+      "3": {
+        "mean": 0.0193,
+        "interval_95": [
+          -0.0125,
+          0.051
+        ],
+        "clear": false
+      },
+      "5": {
+        "mean": 0.0193,
+        "interval_95": [
+          -0.0102,
+          0.0487
+        ],
+        "clear": false
+      },
+      "10": {
+        "mean": 0.0227,
+        "interval_95": [
+          -0.0045,
+          0.0498
+        ],
+        "clear": false
+      }
+    },
+    "hybrid_minus_keyword": {
+      "1": {
+        "mean": 0.0442,
+        "interval_95": [
+          0.0204,
+          0.0691
+        ],
+        "clear": true
+      },
+      "3": {
+        "mean": 0.0453,
+        "interval_95": [
+          0.0204,
+          0.0702
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0521,
+        "interval_95": [
+          0.0283,
+          0.0748
+        ],
+        "clear": true
+      },
+      "10": {
+        "mean": 0.043,
+        "interval_95": [
+          0.0215,
+          0.0646
+        ],
+        "clear": true
+      }
+    },
+    "hybrid_minus_semantic": {
+      "1": {
+        "mean": 0.0759,
+        "interval_95": [
+          0.0498,
+          0.1019
+        ],
+        "clear": true
+      },
+      "3": {
+        "mean": 0.026,
+        "interval_95": [
+          0.0011,
+          0.051
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0328,
+        "interval_95": [
+          0.0091,
+          0.0566
+        ],
+        "clear": true
+      },
+      "10": {
+        "mean": 0.0204,
+        "interval_95": [
+          -0.0011,
+          0.0419
+        ],
+        "clear": false
+      }
+    },
+    "reranked_minus_keyword": {
+      "1": {
+        "mean": 0.0408,
+        "interval_95": [
+          0.0147,
+          0.0668
+        ],
+        "clear": true
+      },
+      "3": {
+        "mean": 0.0612,
+        "interval_95": [
+          0.0362,
+          0.0872
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0713,
+        "interval_95": [
+          0.0476,
+          0.0951
+        ],
+        "clear": true
+      },
+      "10": {
+        "mean": 0.0498,
+        "interval_95": [
+          0.0283,
+          0.0725
+        ],
+        "clear": true
+      }
+    },
+    "reranked_minus_semantic": {
+      "1": {
+        "mean": 0.0725,
+        "interval_95": [
+          0.0464,
+          0.0974
+        ],
+        "clear": true
+      },
+      "3": {
+        "mean": 0.0419,
+        "interval_95": [
+          0.017,
+          0.0668
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0521,
+        "interval_95": [
+          0.0294,
+          0.0747
+        ],
+        "clear": true
+      },
+      "10": {
+        "mean": 0.0272,
+        "interval_95": [
+          0.0068,
+          0.0476
+        ],
+        "clear": true
+      }
+    },
+    "reranked_minus_hybrid": {
+      "1": {
+        "mean": -0.0034,
+        "interval_95": [
+          -0.0215,
+          0.0147
+        ],
+        "clear": false
+      },
+      "3": {
+        "mean": 0.0159,
+        "interval_95": [
+          0.0023,
+          0.0306
+        ],
+        "clear": true
+      },
+      "5": {
+        "mean": 0.0193,
+        "interval_95": [
+          0.0057,
+          0.0328
+        ],
+        "clear": true
+      },
+      "10": {
+        "mean": 0.0068,
+        "interval_95": [
+          -0.0023,
+          0.0159
+        ],
+        "clear": false
+      }
+    }
+  },
+  "latency_ms": {
+    "keyword": {
+      "median": 6,
+      "p95": 7
+    },
+    "semantic": {
+      "median": 602,
+      "p95": 868
+    },
+    "hybrid": {
+      "median": 603,
+      "p95": 711
+    },
+    "reranked": {
+      "median": 849,
+      "p95": 1070
+    }
+  },
+  "caveat": "This is our own metric, on dev. FinQA names one right page for each question. Another page can hold the same fact, so this is a lower bound."
+}

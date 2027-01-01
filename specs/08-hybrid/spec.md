@@ -1,6 +1,6 @@
 # Phase 8: Hybrid retrieval and reranking
 
-**Status:** Approved in advance by the owner on 31 December 2026, not yet reviewed · **Requirements:** FR-07 (fusion), FR-10, NFR-01, NFR-04, NFR-10 · **Constitution:** 1, 2, 6 to 10, 14, 15
+**Status:** Done, 1 January 2027 (approved in advance by the owner, not yet reviewed) · **Requirements:** FR-07 (fusion), FR-10, NFR-01, NFR-04, NFR-10 · **Constitution:** 1, 2, 6 to 10, 14, 15
 
 ## Why
 

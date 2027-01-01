@@ -57,7 +57,10 @@ The engine refuses to add, subtract or compare a value "in millions" and one who
 Single-call experiments use the Flex tier. **Instead of:** the Batch API, as decision 13 said. **Because:** both cost half, and Flex answers directly, so there is no upload, no polling and no wait of up to 24 hours. **Cost:** OpenAI is winding Flex down. The tier is a setting, so the Batch API can replace it when that happens.
 
 ## 19. Exact vector search, and embeddings stored by text
-Every meaning search compares the question with all units in scope, and an embedding belongs to a text and not to an evidence unit. **Instead of:** an HNSW index, and an `evidence_unit_id` in the table, as first drawn. **Because:** an exact search over the whole corpus takes 0.25 seconds at the median, less than the embedding call before it, and an approximate one can miss the best unit without anyone noticing. Storing by text means that a reload of the dataset does not pay for embeddings again. **Cost:** the time grows with the corpus, so the choice must be measured again when SEC filings arrive.
+Every meaning search compares the question with all units in scope, and an embedding belongs to a text and not to an evidence unit. **Instead of:** an HNSW index, and an `evidence_unit_id` in the table, as first drawn. **Because:** an exact search over the whole corpus takes 0.6 seconds at the median, about as long as the embedding call before it, and an approximate one can miss the best unit without anyone noticing. Storing by text means that a reload of the dataset does not pay for embeddings again. **Cost:** the time grows with the corpus, so the choice must be measured again when SEC filings arrive.
+
+## 20. Reranked search is the default
+Keyword and semantic rankings are combined by position, and a small local model adds a third vote for the best 30. **Instead of:** hybrid search without that model. **Because:** the rule was fixed before the results, and on 883 dev questions reranking finds the right page among the first five 1.9 points more often than hybrid (95% interval 0.6 to 3.3), and is not clearly better or worse within a page. **Cost:** a 91 MB download and a quarter of a second for each search, but no paid call. The model runs in `onnxruntime`, because `sentence-transformers` needs `torch`, which is gigabytes larger on Linux.
 
 ## Technology choices
 
@@ -71,7 +74,7 @@ Versions are the latest on PyPI on 31 December 2026, and all of them support Pyt
 | Keyword search | bm25s | 0.3.18 | rank-bm25: simpler, slower |
 | Model access | openai | 3.77.0 | A wrapper library: hides cost and response detail |
 | Workflow | langgraph | 1.3.6 | Own state machine: rebuilds retries and state |
-| Reranking | sentence-transformers | 6.3.0 | Hosted reranker: another paid service |
+| Reranking | onnxruntime with `ms-marco-MiniLM-L6-v2` | 1.32.0 | Hosted reranker: another paid service. `sentence-transformers`: needs `torch` |
 | Data | JSON Lines; pandas in notebooks | 3.1.2 | Spark locally: heavy for 9,200 rows |
 | Tests | pytest, hypothesis | 9.2.0, 6.179.0 | |
 | Lint and types | ruff, mypy | 0.17.8, 2.5.0 | |

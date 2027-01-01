@@ -64,9 +64,9 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] Recall@1, @3 and @5 and MRR are reported on dev for keyword and semantic retrieval
 
 ### Phase 8: Hybrid retrieval and reranking
-- [ ] Hybrid and reranked retrieval are compared with both single methods, with confidence intervals
-- [ ] The default strategy is chosen by dev results and recorded as a decision
-- [ ] Corpus-wide results are reported separately from page-level results
+- [x] Hybrid and reranked retrieval are compared with both single methods, with confidence intervals
+- [x] The default strategy is chosen by dev results and recorded as a decision
+- [x] Corpus-wide results are reported separately from page-level results
 
 ### Phase 9: LangGraph workflow
 - [ ] A simple question uses at most two model calls
