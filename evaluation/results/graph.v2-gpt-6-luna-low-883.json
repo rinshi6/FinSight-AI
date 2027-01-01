@@ -1,0 +1,105 @@
+{
+  "run_id": "dca945d0-9def-4312-b64c-7c5410b4e6d1",
+  "git_commit": "3f9339b5f494d35f4ea16e5716a534a1dabc8941",
+  "dataset_checksum": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "config": {
+    "experiment": "as plain, and a refused plan may be corrected once",
+    "split": "dev",
+    "questions": 883,
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "service_tier": "flex",
+    "max_output_tokens": 4000,
+    "system_version": "v2",
+    "prompt_version": "plan_program.v1",
+    "usd_per_million_tokens": {
+      "input": "0.10",
+      "cached": "0.01",
+      "cache_write": "0.125",
+      "output": "0.50"
+    },
+    "tolerance": "0.005",
+    "finqa_commit": "0f16e2867befa6840783e58be38c9efb9229d742"
+  },
+  "answer_match": {
+    "correct": 588,
+    "questions": 883,
+    "share": 0.6659,
+    "interval_95": [
+      0.6341,
+      0.6962
+    ]
+  },
+  "categories": {
+    "correct": 588,
+    "wrong scale": 29,
+    "wrong sign": 17,
+    "wrong": 171,
+    "no answer": 78
+  },
+  "by_steps": {
+    "1": {
+      "correct": 373,
+      "questions": 523
+    },
+    "2": {
+      "correct": 192,
+      "questions": 287
+    },
+    "3 or more": {
+      "correct": 23,
+      "questions": 73
+    }
+  },
+  "by_evidence": {
+    "both": {
+      "correct": 72,
+      "questions": 143
+    },
+    "table": {
+      "correct": 399,
+      "questions": 542
+    },
+    "text": {
+      "correct": 117,
+      "questions": 198
+    }
+  },
+  "calls": {
+    "not_made": 0,
+    "questions_by_planning_calls": {
+      "1": 837,
+      "2": 46
+    },
+    "reported_models": [
+      "gpt-6-luna"
+    ],
+    "from_cache": 927,
+    "repeated_attempts": 0,
+    "outcomes": {
+      "ok": 929
+    },
+    "input_tokens": 1986008,
+    "cached_tokens": 0,
+    "output_tokens": 155998,
+    "reasoning_tokens": 66748,
+    "cost_usd": "0.0003940",
+    "cost_without_cache_usd": "0.13829990",
+    "latency_ms": {
+      "median": 1761,
+      "p95": 3732,
+      "longest": 7147
+    }
+  },
+  "caveat": "FinQA has been public since 2021, so the model may have seen these questions. Answer match is our own metric and not one of FinQA's official scores.",
+  "minus_plain": {
+    "newly_correct": 8,
+    "newly_wrong": 0,
+    "mean": 0.0091,
+    "interval_95": [
+      0.0034,
+      0.0159
+    ],
+    "clear": true
+  }
+}
