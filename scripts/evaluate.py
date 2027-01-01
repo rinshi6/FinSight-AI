@@ -30,6 +30,7 @@ from app.core.logging import configure_logging
 from app.core.settings import Settings, SettingsError, load_owner_settings, load_settings
 from app.evaluation.baseline import BASELINE_PROMPT, DirectReply
 from app.evaluation.experiment import (
+    PARALLEL,
     ApprovalNeeded,
     Prediction,
     System,
@@ -279,6 +280,7 @@ def evaluate(options: argparse.Namespace) -> int:
     if settings.openai_api_key is None:
         raise SettingsError("Experiments need OPENAI_API_KEY in .env.")
     changes = git("status", "--porcelain")
+    commit = git("rev-parse", "HEAD") + (" with uncommitted changes" if changes else "")
     if options.questions == ALL and changes and not options.estimate_only:
         raise SettingsError("Commit your changes first, so the run can name the code it used.")
 
@@ -307,11 +309,16 @@ def evaluate(options: argparse.Namespace) -> int:
 
     system = build(options.system, model, pages, settings)
     predictions = run_questions(
-        system, questions, Budget(limit), settings.question_budget_usd, progress
+        system,
+        questions,
+        Budget(limit),
+        settings.question_budget_usd,
+        progress,
+        # The reranker uses four processor threads for each question.
+        parallel=2 if options.system == "search" else PARALLEL,
     )
     scores, categories = summarise(predictions, dev_labels())
     config = describe(settings, options.system, len(questions))
-    commit = git("rev-parse", "HEAD") + (" with uncommitted changes" if changes else "")
     checksum = next(file.sha256 for file in FINQA_FILES if file.name == "dev.json")
     with engine.begin() as connection:
         run_id = save_run(

@@ -108,6 +108,7 @@ def run_questions(
     budget: Budget,
     question_budget: Decimal,
     progress: Callable[[], None] = lambda: None,
+    parallel: int = PARALLEL,
 ) -> list[Prediction]:
     """One prediction for each question, in the same order, whatever happens (rule 8)."""
 
@@ -131,7 +132,7 @@ def run_questions(
             found.warnings,
         )
 
-    with ThreadPoolExecutor(PARALLEL) as pool:
+    with ThreadPoolExecutor(parallel) as pool:
         return list(pool.map(predict, questions))
 
 
