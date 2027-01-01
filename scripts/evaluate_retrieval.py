@@ -153,6 +153,7 @@ def evaluate() -> int:
     changes = git("status", "--porcelain")
     if changes:
         raise SettingsError("Commit your changes first, so the run can name the code it used.")
+    commit = git("rev-parse", "HEAD")
     questions = choose(list(load_finqa(RAW).questions.values()), ALL)
     labels = load_labels(RAW, "dev")
     gateway = Gateway(settings, cache=CACHE)
@@ -193,7 +194,7 @@ def evaluate() -> int:
         {pair: result[5] for pair, result in all_gaps.items()},
     )
     shared = {
-        "git_commit": git("rev-parse", "HEAD"),
+        "git_commit": commit,
         "dataset_checksum": next(file.sha256 for file in FINQA_FILES if file.name == "dev.json"),
         "embedding_model": settings.embedding_model,
         "keyword": "BM25, corpus-wide word statistics, no stemming",
