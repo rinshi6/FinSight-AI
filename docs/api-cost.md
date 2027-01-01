@@ -30,6 +30,18 @@ Experiment 1 on all 883 dev questions, with `gpt-6-luna` at low effort ([stored 
 
 The model needs far fewer output tokens than assumed, so the plan below is probably too high by about half. It stays as it is until the other experiments are measured. Phases 5 and 6 cost $0.106 together. In Phase 7, the index cost $0.048 for 2.41 million tokens, and embedding the 883 dev questions $0.0004.
 
+## Measured in Phase 9
+
+With `gpt-6-luna` at low effort and the Flex price:
+
+| | Input tokens per question | Output tokens per question | 883 questions |
+| --- | --- | --- | --- |
+| [Plain](../evaluation/results/plain.v2-gpt-6-luna-low-883.json) | 2,120 | 159 | $0.13 |
+| [Graph](../evaluation/results/graph.v2-gpt-6-luna-low-883.json) | 2,249 | 177 | $0.14 |
+| [Search, 100 questions](../evaluation/results/search.v2-gpt-6-luna-low-100.json) | 4,961 | 144 | about $0.25 |
+
+These prices leave out our cache. With it, Phase 9 really cost $0.17, and the project $0.33 so far.
+
 ## Assumptions
 
 - A full page is 870 tokens, which is measured on dev and test.

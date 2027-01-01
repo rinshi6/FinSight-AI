@@ -159,7 +159,7 @@ flowchart TD
 | Requested agent | Implementation | Model call? |
 | --- | --- | --- |
 | Orchestrator | Graph edges and a budget guard | no |
-| Query understanding | Part of the planning call; a separate small call only for corpus-wide or follow-up questions | sometimes |
+| Query understanding | Part of the planning call. Follow-up questions may need a small call of their own (Phase 12) | no |
 | Document retrieval | Search functions | embeddings only |
 | Table understanding | Parsed at ingestion; the model sees labelled rows with IDs | no |
 | Financial reasoning | The planning call | **yes** |

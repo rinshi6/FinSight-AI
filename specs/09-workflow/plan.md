@@ -20,7 +20,7 @@ flowchart LR
 
 - `workflow/graph.py`: the graph. It reuses the functions of `answer.py`, so the first call is the same as in the plain pipeline. Its replies come from the cache, and the comparison costs only the second calls.
 - `workflow/answer.py`: stays as the plain pipeline for the comparison.
-- `prompts/replan_program.v1.md` and `plan_from_pages.v1.md`: the first adds the refused plan and its reason. The second explains IDs such as `p2.table_1_c2`.
+- `prompts/replan.v1.md` and `plan_from_pages.v1.md`: the first adds the refused plan and its reason. The second explains IDs such as `p2.table_1_c2`.
 - `api/chat.py`: uses the graph, with an optional document.
 - `scripts/evaluate.py`: `--system baseline`, `plain`, `graph` or `search`.
 

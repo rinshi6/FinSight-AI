@@ -4,7 +4,7 @@ Ask a question about a financial report and get an answer you can check. Every f
 
 A language model chooses the numbers and the operations. Python does the arithmetic, verifies the result against the source, and declines to answer when a number cannot be traced.
 
-> **Status:** early development. It answers a question from a page that you name, or searches 2,789 pages for it, and shows its calculation and sources. It does not check whether the model chose the right numbers. As a baseline, the model alone answers 69.7% of 883 FinQA dev questions correctly by our own metric, with the right page given ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)). See [progress](PROJECT_PROGRESS.md).
+> **Status:** early development. It answers a question from a page that you name, or searches 2,789 pages for it, and shows its calculation and sources. It does not check whether the model chose the right numbers. With the right page given, it answers 66.6% of 883 FinQA dev questions correctly by our own metric ([stored run](evaluation/results/graph.v2-gpt-6-luna-low-883.json)). The model alone, without our calculator, reaches 69.7% ([stored run](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json)), but shows no checkable calculation. See [progress](PROJECT_PROGRESS.md).
 
 ## Set up
 

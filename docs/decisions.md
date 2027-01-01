@@ -51,7 +51,7 @@ The API logs in as `finsight_app`, which can only read the tables it needs. The 
 SQLAlchemy describes the tables and builds the queries, and our own evidence types carry the data. **Instead of:** SQLAlchemy's ORM. **Because:** the types exist since Phase 3 and never change after loading, so tracking changes to them has no use. **Cost:** a few lines that turn rows into objects. Reconsider when a phase edits records often, which is likely in Phase 12.
 
 ## 17. An unknown scale never mixes with a known one
-The engine refuses to add, subtract or compare a value "in millions" and one whose scale the page does not state. **Instead of:** treating them as equal, with a warning. **Because:** the guess can be wrong by 1,000 times, and the result would look normal. **Cost:** all unit and scale rules together refuse 5.4% of FinQA's gold programs. Phase 8 measures what that means for answers.
+The engine refuses to add, subtract or compare a value "in millions" and one whose scale the page does not state. **Instead of:** treating them as equal, with a warning. **Because:** the guess can be wrong by 1,000 times, and the result would look normal. **Cost:** all unit and scale rules together refuse 5.4% of FinQA's gold programs. [Decision 21](#21-a-division-within-one-column-shares-its-scale) relaxes this in one case.
 
 ## 18. Flex processing for experiments
 Single-call experiments use the Flex tier. **Instead of:** the Batch API, as decision 13 said. **Because:** both cost half, and Flex answers directly, so there is no upload, no polling and no wait of up to 24 hours. **Cost:** OpenAI is winding Flex down. The tier is a setting, so the Batch API can replace it when that happens.
@@ -61,6 +61,9 @@ Every meaning search compares the question with all units in scope, and an embed
 
 ## 20. Reranked search is the default
 Keyword and semantic rankings are combined by position, and a small local model adds a third vote for the best 30. **Instead of:** hybrid search without that model. **Because:** the rule was fixed before the results, and on 883 dev questions reranking finds the right page among the first five 1.9 points more often than hybrid (95% interval 0.6 to 3.3), and is not clearly better or worse within a page. **Cost:** a 91 MB download and a quarter of a second for each search, but no paid call. The model runs in `onnxruntime`, because `sentence-transformers` needs `torch`, which is gigabytes larger on Linux.
+
+## 21. A division within one column shares its scale
+If one cell of a table column states its scale and another cell of the same column does not, a division may use the known scale for both, and the answer says so. Words such as "approximately" around a cited number are ignored. **Instead of:** refusing both, as decision 17 did. **Because:** on 883 dev questions these refusals were often our own fault. Relaxing them made 15 more answers right and none wrong in the plain pipeline. Sums, other columns and sentences stay strict. **Cost:** a column that really mixes scales would give a wrong ratio, with only the note as a warning. The rule was found by reading dev failures, so the gain on dev may be a little too high.
 
 ## Technology choices
 

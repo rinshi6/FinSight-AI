@@ -1,6 +1,6 @@
 # Phase 9: LangGraph workflow
 
-**Status:** Approved in advance by the owner on 31 December 2026, not yet reviewed · **Requirements:** FR-08 to FR-11 where they concern `/chat`, NFR-04 to NFR-06 · **Constitution:** 1 to 3, 6 to 10, 14, 15
+**Status:** Done on 1 January 2027. Approved in advance by the owner, not yet reviewed · **Requirements:** FR-08 to FR-11 where they concern `/chat`, NFR-04 to NFR-06 · **Constitution:** 1 to 3, 6 to 10, 14, 15
 
 ## Why
 

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 9 · **Updated:** 1 January 2027
+**Current phase:** 10 · **Updated:** 1 January 2027
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | 6. OpenAI integration and baseline | Done, owner's review open | [verification](specs/06-model/verification.md) |
 | 7. Embeddings and vector retrieval | Done, owner's review of the plan open | [verification](specs/07-retrieval/verification.md) |
 | 8. Hybrid retrieval and reranking | Done, owner's review open | [verification](specs/08-hybrid/verification.md) |
-| 9. LangGraph workflow | In progress | [spec](specs/09-workflow/spec.md) |
+| 9. LangGraph workflow | Done, owner's review open | [verification](specs/09-workflow/verification.md) |
 | 10. Verification and citations | Not started | |
 | 11. PDFs and SEC data | Not started | |
 | 12. Frontend | Not started | |
@@ -39,6 +39,11 @@ Answer match is our own metric: the value is within 0.5% of FinQA's result. It i
 | Experiment | Data | Answer match | 95% interval | Cost | Stored run |
 | --- | --- | --- | --- | --- | --- |
 | 1. Baseline: `gpt-6-luna` answers directly from the right page | 883 dev questions | 69.7% | 66.5% to 72.6% | $0.10 | [summary](evaluation/results/baseline_answer.v1-gpt-6-luna-low-883.json) |
+| Plain: one plan, calculated by our engine, right page given | 883 dev questions | 65.7% | 62.5% to 68.7% | $0.11 | [summary](evaluation/results/plain.v2-gpt-6-luna-low-883.json) |
+| Graph: as plain, and a refused plan may be corrected once | 883 dev questions | 66.6% | 63.4% to 69.6% | $0.01 more | [summary](evaluation/results/graph.v2-gpt-6-luna-low-883.json) |
+| Search: as graph, but the system has to find the page | 100 dev questions | 39% | 30.0% to 48.8% | $0.03 | [summary](evaluation/results/search.v2-gpt-6-luna-low-100.json) |
+
+The graph is 3.1 points below the baseline (95% interval 1.0 to 5.1). [Why, and what it means](specs/09-workflow/verification.md#results-on-dev).
 
 ### Search
 

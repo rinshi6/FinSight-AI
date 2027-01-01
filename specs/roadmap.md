@@ -69,9 +69,9 @@ Phase 13 runs before 11 and 12 for the MVP. If time runs short, cut in this orde
 - [x] Corpus-wide results are reported separately from page-level results
 
 ### Phase 9: LangGraph workflow
-- [ ] A simple question uses at most two model calls
-- [ ] Retries, timeouts and the cost cap each have a test
-- [ ] The graph matches or beats the plain pipeline on dev, or the report explains why not
+- [x] A simple question uses at most two model calls
+- [x] Retries, timeouts and the cost cap each have a test
+- [x] The graph matches or beats the plain pipeline on dev, or the report explains why not
 
 ### Phase 10: Verification and citations
 - [ ] Every cited value is re-read from its source and matches

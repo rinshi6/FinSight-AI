@@ -11,7 +11,7 @@ from app.evaluation.metrics import judge
 pytestmark = pytest.mark.dataset
 
 ROOT = Path(__file__).resolve().parents[3]
-RUN = ROOT / "evaluation" / "results" / "baseline_answer.v1-gpt-6-luna-low-883.jsonl"
+RUNS = sorted((ROOT / "evaluation" / "results").glob("*.jsonl"))
 
 
 def value(stored: str | None) -> Decimal | bool | None:
@@ -20,11 +20,13 @@ def value(stored: str | None) -> Decimal | bool | None:
     return None if stored is None else Decimal(stored)
 
 
-def test_every_stored_category_is_right() -> None:
+@pytest.mark.parametrize("path", RUNS, ids=lambda path: path.stem)
+def test_every_stored_category_is_right(path: Path) -> None:
     labels = load_labels(ROOT / "data" / "raw", "dev")
-    rows = [json.loads(line) for line in RUN.read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
-    assert {row["key"] for row in rows} == labels.keys()
+    if path.stem.endswith("-883"):
+        assert {row["key"] for row in rows} == labels.keys()
     for row in rows:
         expected = labels[row["key"]].exe_ans
         assert judge(value(row["prediction"]), expected) == row["category"], row["key"]

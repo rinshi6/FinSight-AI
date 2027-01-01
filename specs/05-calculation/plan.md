@@ -33,7 +33,7 @@ A **quantity** is a value with its currency and scale. Each operation takes quan
 | --- | --- | --- |
 | add, subtract, greater | Both known: the left one's, after exact conversion. Both unknown: unknown. One of each: refused. A constant joins only values without a scale | The one that is printed; two different ones are refused |
 | multiply | Product of the known scales | At most one operand may have one |
-| divide | Quotient of the known scales. Two unknown scales are assumed to be equal, with a limitation | Cancels when both have it, or when the scales cancel |
+| divide | Quotient of the known scales. Two unknown scales are assumed to be equal, with a limitation. Since Phase 9, one unknown scale is taken from the other cell of the same column ([decision 21](../../docs/decisions.md)) | Cancels when both have it, or when the scales cancel |
 | exp | Only for plain numbers | None |
 
 Currency is often printed only in the first row of a table. A missing symbol therefore means "not printed" and causes no error.

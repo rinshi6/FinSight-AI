@@ -30,6 +30,6 @@ Checked on 31 December 2026 at commit `db41d61`, on Windows 11 with Python 3.12.
 
 ## Known limits
 
-- The unit and scale rules refuse 5.4% of the gold programs. Phase 8 will show whether they also cost right answers.
+- The unit and scale rules refuse 5.4% of the gold programs. They did cost right answers, so Phase 9 relaxed two of them ([decision 21](../../docs/decisions.md)).
 - The engine checks that a number stands in the cited place. It cannot tell whether that place answers the question. This is Phase 10.
 - Spec and plan were approved in advance, so the owner's review is still open.
