@@ -51,7 +51,7 @@ def main() -> int:
         print(error, file=sys.stderr)
         return 1
     for row in rows:
-        print(f"{row['group']:12} {row['report']:8} page {row['page']:3}", end="  ")
+        print(f"{row['group']:13} {row['report']:8} page {row['page']:3}", end="  ")
         print(f"{row['right']:3} of {row['cells']:3} right, {row['extra']} extra")
     for group in sorted({row["group"] for row in rows}):
         part = [row for row in rows if row["group"] == group]

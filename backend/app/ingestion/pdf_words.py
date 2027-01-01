@@ -43,8 +43,16 @@ def open_pdf(content: bytes) -> Iterator[pdfium.PdfDocument]:
 
 
 def rules_of(page: pdfium.PdfPage) -> list[Rule]:
-    boxes = (o.get_bounds() for o in page.get_objects(filter=[raw.FPDF_PAGEOBJ_PATH], max_depth=3))
-    return [Rule(x0, x1, y0) for x0, y0, x1, y1 in boxes if y1 - y0 < 3 and x1 - x0 > 15]
+    """The thin lines of a page. Many programs draw one line as several pieces that touch."""
+    boxes = [o.get_bounds() for o in page.get_objects([raw.FPDF_PAGEOBJ_PATH], max_depth=3)]
+    pieces = sorted((round(y0), x0, x1) for x0, y0, x1, y1 in boxes if y1 - y0 < 4)
+    rules: list[Rule] = []
+    for y, x0, x1 in pieces:
+        if rules and rules[-1].y == y and x0 - rules[-1].x1 < 1:
+            rules[-1] = Rule(rules[-1].x0, max(rules[-1].x1, x1), y)
+        else:
+            rules.append(Rule(x0, x1, y))
+    return [rule for rule in rules if rule.x1 - rule.x0 > 15]
 
 
 def words_of(page: pdfium.PdfPage) -> list[Word]:

@@ -12,25 +12,27 @@ from itertools import groupby
 
 from app.ingestion.pdf_words import Rule, Word
 
-VALUE = re.compile(
-    r"[($€£+-]*(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?[)%]*|[—\u2013-]+%?|N/?[AM]", re.IGNORECASE
-)
+NUMBER = r"[($€£+-]*(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?[)%]*"
+DASH = r"[—\u2013-]+%?"
+VALUE = re.compile(f"(?:{NUMBER}|{DASH})(?:[\u2013-]{NUMBER})?|N/?[AM]", re.IGNORECASE)
+THOUSANDS = re.compile(r"\(?-?\d{1,3}(?: \d{3})+\)?")  # 1 234, as some Europeans write it
 YEAR = re.compile(r"(?:19|20)\d\d")
 OPENING = {"$", "€", "£", "(", "$(", "-"}
 CLOSING = {")", "%", ")%"}
 DASHES = {"-", "\u2013", "—"}
 UNITS = {"years", "year", "months", "days", "bps", "x"}
-NOTE_MARK = re.compile(r"(?:,?\([a-z0-9]{1,2}\))+|[a-z0-9*†‡]{1,2}")
+NOTE_MARK = re.compile(r"(?:,?\([a-z0-9]{1,2}\),?)+|[a-z0-9*†‡]{1,2}")
 
 GOES_ON = re.compile(r"\(?[a-z]|\d+, |$")  # how the second line of a label starts
 UNFINISHED = re.compile(r"(?:[,;—\u2013-]|\b(?:and|or|of|to|in|at|for|from|by|the))$")
 
-SCALE_NOTE = re.compile(r"\((?:\$|in |dollars|amounts|unaudited)", re.I)
 
 SEGMENT_GAP = 1.0  # a wider gap separates two cells
 HEADER_GAP = 0.5  # headers stand closer together than cells
 LABEL_LINES = 5  # lines without numbers in a row before a table is over
-HEADER_LINES = 6
+HEADER_LINES = 10
+HEADER_GAP_BELOW = 2.5  # between two lines of a header
+HEADER_DISTANCE = 4.0  # the same, when years or a drawn line show that it is one
 
 Table = tuple[tuple[str, ...], ...]  # the first row holds the headers
 
@@ -197,7 +199,11 @@ def _second_column(lines: list[Line]) -> float | None:
     width = max(w.x1 for line in lines for w in line.words) - left
     starts: dict[int, int] = defaultdict(int)
     for line in lines:
-        for part in _segments(line.words):
+        parts = _segments(line.words)
+        middle = (line.words[0].x0 + line.words[-1].x1) / 2
+        if len(parts) == 1 and abs(middle - left - width / 2) < 5:
+            continue  # a title in the middle of the page
+        for part in parts:
             words_only = [w for w in part if w.text[0].isalpha()]
             if 0.3 < (part[0].x0 - left) / width < 0.7 and len(words_only) >= 2:
                 starts[round(part[0].x0)] += 1
@@ -214,6 +220,8 @@ def _row(line: Line) -> Row:
         first -= 1
     label = [w for part in parts[:first] for w in part]
     numbers = parts[first:]
+    if label and _fits_value(label[-1]) and (k := _dense_values(line.words)):
+        label, numbers = [*line.words[:k]], [[w] for w in line.words[k:]]
     # A sign can stand closer to the end of a long label than to its own number.
     if numbers and "$" in (w.text for w in label[-2:]):
         k = len(label) - [w.text for w in reversed(label)].index("$") - 1
@@ -224,7 +232,10 @@ def _row(line: Line) -> Row:
     for part in numbers:
         for k, word in enumerate(part):
             last = row.values[-1] if row.values else None
-            if word.text in UNITS and last:
+            if last and k and THOUSANDS.fullmatch(f"{last.text} {word.text}"):
+                last.text += f" {word.text}"
+                last.edge = word.edge
+            elif word.text in UNITS and last:
                 last.text += f" {word.text}"
                 last.edge = word.edge
             elif word.text in CLOSING and last:
@@ -245,6 +256,18 @@ def _row(line: Line) -> Row:
     if not row.values:  # a sign alone
         row.label = [*line.words]
     return row
+
+
+def _dense_values(words: Sequence[Word]) -> int | None:
+    """Where the numbers start in a full row, whose gaps are hardly wider than a space."""
+    k = len(words)
+    while k and _fits_value(words[k - 1]):
+        k -= 1
+    for i in range(max(k, 1), len(words)):
+        if words[i].text in OPENING - DASHES or words[i].x0 - words[i - 1].x1 > 0.4 * words[i].size:
+            several = sum(any(c.isdigit() for c in w.text) for w in words[i:]) >= 3
+            return i if several else None
+    return None
 
 
 def _is_value(word: Word) -> bool:
@@ -268,7 +291,7 @@ def _read_region(rows: list[Row], rules: Sequence[Rule]) -> list[Line | Table]:
         while start < end and (_is_year_row(rows[start], 1) or _is_scale_note(rows[start])):
             start += 1
         columns = _columns(rows[start:end])
-        top = _header_start(rows, done, start, end, columns)
+        top = _header_start(rows[done:end], start - done, columns, rules) + done
         blocks += [row.line for row in rows[done:top]]
         while start > top and _is_section(rows[start - 1], columns):
             start -= 1
@@ -289,7 +312,8 @@ def _next_table(rows: list[Row], start: int) -> tuple[int, int] | None:
                 last = end
         counts = [len(row.values) for row in rows[start:last] if not _is_year_row(row, 1)]
         counts = [count for count in counts if count]
-        if (len(counts) >= 2 and sum(counts) >= 4) or len(counts) >= 3:
+        under_years = len(counts) == 1 and _is_year_row(rows[start]) and counts[0] >= 2
+        if (len(counts) >= 2 and sum(counts) >= 4) or len(counts) >= 3 or under_years:
             return start, last
         start = last
     return None
@@ -297,7 +321,7 @@ def _next_table(rows: list[Row], start: int) -> tuple[int, int] | None:
 
 def _continues(rows: list[Row], start: int, last: int, end: int) -> bool:
     row, above = rows[end], rows[end - 1]
-    if above.line.y - row.line.y > 3.5 * row.line.size:
+    if above.line.y - row.line.y > (5 if row.values else 3.5) * row.line.size:
         return False
     if row.values:
         # Years in the middle are the headers of the next table.
@@ -344,36 +368,62 @@ def _nearest(value: Value, columns: list[Column]) -> int:
     return min(range(len(columns)), key=lambda k: abs(columns[k].edge - value.edge))
 
 
-def _header_start(rows: list[Row], first: int, start: int, end: int, columns: list[Column]) -> int:
+def _header_start(rows: list[Row], start: int, columns: list[Column], rules: Sequence[Rule]) -> int:
+    """Go up from the first row with numbers, and stop at a title, a sentence or a wide gap."""
     top = start
     numbers = columns[0].x0
-    labels = min((row.label[0].x0 for row in rows[start:end] if row.label), default=numbers)
-    for i in range(start - 1, max(first, start - HEADER_LINES) - 1, -1):
-        row, below = rows[i], rows[i + 1]
-        if row.line.y - below.line.y > 2.5 * row.line.size:
+    for i in range(start - 1, max(0, start - HEADER_LINES) - 1, -1):
+        line = rows[i].line
+        parts = _segments(line.words)
+        above = [part for part in parts if _is_over_numbers(part, columns)]
+        gap = (line.y - rows[i + 1].line.y) / line.size
+        clear = bool(above) and all(
+            YEAR.search(part[-1].text) or _rules_under(part, columns, rules) for part in above
+        )
+        if gap > (HEADER_DISTANCE if clear else HEADER_GAP_BELOW):
             break
-        parts = _segments(row.line.words)
-        if any(
-            (p[0].x0 < numbers - 20 and p[-1].x1 > columns[0].edge + 15)
-            or (p[0].x0 < labels + 20 and p[-1].x1 > numbers)
-            for p in parts
-        ):
-            break  # a sentence or a title
-        if _is_over_numbers(parts[-1], columns) or SCALE_NOTE.match(row.line.text):
+        if any(p[0].x0 < numbers - 20 and p[-1].x1 > columns[0].edge + 15 for p in parts):
+            break
+        narrow = _segments(line.words, HEADER_GAP)
+        if not _is_scale_note(rows[i]) and any(_is_title(p, columns, rules) for p in narrow):
+            break
+        if above or _is_scale_note(rows[i]):
             top = i
     return top
 
 
+def _is_title(part: list[Word], columns: list[Column], rules: Sequence[Rule]) -> bool:
+    """It stands over several columns, but no line under it says that it belongs to them."""
+    middles = [(c.x0 + c.edge) / 2 for c in columns]
+    over = sum(part[0].x0 < middle < part[-1].x1 for middle in middles)
+    return bool(rules) and over > 1 and not _rules_under(part, columns, rules)
+
+
+def _rules_under(part: list[Word], columns: list[Column], rules: Sequence[Rule]) -> list[Rule]:
+    """The lines right under a header. The one under the whole header says nothing."""
+    size, y = part[0].size, part[0].y
+    return [
+        rule
+        for rule in rules
+        if -0.3 * size < y - rule.y < 0.9 * size
+        and rule.x0 < part[-1].x1
+        and rule.x1 > part[0].x0
+        and rule.x0 > columns[0].x0 - 40
+    ]
+
+
 def _is_over_numbers(words: Sequence[Word], columns: list[Column]) -> bool:
-    return words[-1].x1 > min(columns[0].x0, columns[0].edge - 20)
+    return (words[0].x0 + words[-1].x1) / 2 > columns[0].x0 - 30
 
 
 def _is_scale_note(row: Row) -> bool:
-    return bool(SCALE_NOTE.match(row.line.text)) and len(_segments(row.line.words)) == 1
+    text = row.line.text
+    return text[0] == "(" and text[-1] == ")" and len(_segments(row.line.words)) == 1
 
 
 def _is_section(row: Row, columns: list[Column]) -> bool:
-    return not _is_over_numbers(row.line.words, columns) and not SCALE_NOTE.match(row.line.text)
+    over = any(_is_over_numbers(part, columns) for part in _segments(row.line.words))
+    return not over and not _is_scale_note(row)
 
 
 def _table(
@@ -381,15 +431,22 @@ def _table(
 ) -> Table:
     title: list[str] = []
     names: list[list[str]] = [[] for _ in columns]
-    for row in headers:
+    below: list[tuple[list[Word], Sequence[int]]] = []
+    for row in reversed(headers):
         parts = _segments(row.line.words, HEADER_GAP)
         if row.values:
             parts = [*_segments(row.label), *([w] for w in row.line.words if w not in row.label)]
         above = [p for p in parts if _is_over_numbers(p, columns) and not _is_scale_note(row)]
-        title += [w.text for part in parts if part not in above for w in part]
-        for part, span in zip(above, _spans(above, columns, rules), strict=True):
+        title = [w.text for part in parts if part not in above for w in part] + title
+        spans = _spans(above, columns, rules)
+        for i, part in enumerate(above):
+            if not _rules_under(part, columns, rules):
+                wide = (s for lower, s in below if len(s) > 1 and _is_stacked(part, lower))
+                spans[i] = next(wide, spans[i])
+        for part, span in zip(above, spans, strict=True):
             for k in span:
-                names[k].append(join(w.text for w in part))
+                names[k].insert(0, join(w.text for w in part))
+        below = [*zip(above, spans, strict=True)]
     rows = [(join(title), *(join(name) for name in names))]
     waiting: list[str] = []
     for row in body:
@@ -414,36 +471,47 @@ def _table(
     return tuple(rows)
 
 
+def _is_stacked(part: list[Word], lower: list[Word]) -> bool:
+    """Two lines of the same header stand close together and have the same middle."""
+    middles = [(p[0].x0 + p[-1].x1) / 2 for p in (part, lower)]
+    return abs(middles[0] - middles[1]) < 3 and part[0].y - lower[0].y < 1.4 * part[0].size
+
+
 def _spans(
     parts: list[list[Word]], columns: list[Column], rules: Sequence[Rule]
 ) -> list[Sequence[int]]:
     """Which columns each header stands over.
 
-    Reports draw a line under a header that counts for several columns. Some draw it in pieces,
-    and then, as without any lines, the header stands in the middle of its columns.
+    Reports draw a line under a header that counts for several columns. Some draw a piece under
+    each column, and then, as without any lines, the header stands in the middle of its columns.
     """
     spans: list[Sequence[int]] = []
     middles = [(part[0].x0 + part[-1].x1) / 2 for part in parts]
     for part, middle in zip(parts, middles, strict=True):
-        x0, x1, y = part[0].x0, part[-1].x1, part[0].y
-        under = [
-            r
-            for r in rules
-            if 0 <= y - r.y < 0.8 * part[0].size
-            and r.x0 < x1
-            and r.x1 > x0
-            and r.x0 > columns[0].x0 - 40  # not the line under the whole header
-        ]
-        if line := next((r for r in under if r.x0 <= x0 + 1 and r.x1 >= x1 - 1), None):
-            covered = [k for k, c in enumerate(columns) if line.x0 < (c.x0 + c.edge) / 2 < line.x1]
-            if covered:
-                spans.append(covered)
-                continue
         near = [
             k
             for k, column in enumerate(columns)
             if min(middles, key=lambda m: abs(m - (column.x0 + column.edge) / 2)) == middle
         ]
+        under = _rules_under(part, columns, rules)
+        whole = [r for r in under if r.x0 <= part[0].x0 + 1 and r.x1 >= part[-1].x1 - 1]
+        if covered := [
+            k
+            for k in range(len(columns))
+            if any(r.x0 < (columns[k].x0 + columns[k].edge) / 2 < r.x1 for r in whole)
+            # One line can also go on under the next header.
+            and (
+                k in near
+                or sum(p[0].x0 < whole[0].x1 and p[-1].x1 > whole[0].x0 for p in parts) < 2
+            )
+        ]:
+            spans.append(covered)
+            continue
+        # Years over pairs of columns, such as an amount and its share.
+        each = len(columns) // len(parts)
+        if each > 1 and len(near) == each and all(YEAR.fullmatch(p[-1].text) for p in parts):
+            spans.append(near)
+            continue
         several = bool(under) or not rules
         options = [range(a, b + 1) for a in near for b in near if a == b or (a < b and several)]
         distances = {span: _distance(part, middle, span, columns) for span in options}

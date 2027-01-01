@@ -74,6 +74,77 @@ def test_a_header_wider_than_its_numbers_is_found() -> None:
     assert layout(*names, *rows).tables[0][0] == ("", "(In millions)", "Price paid")
 
 
+def test_a_header_further_up_still_belongs_to_the_table() -> None:
+    rows = [p for i in range(3) for p in row(670 - 15 * i, f"Plan {i}", "3", "8")]
+    years = [Put(50, 698, "NOK million"), Put(380, 698, "2024"), Put(460, 698, "2023")]
+    assert layout(*years, *rows).tables[0][0] == ("NOK million", "2024", "2023")
+
+
+def test_a_range_is_one_value() -> None:
+    table = layout(*STATEMENT, *row(610, "Rate", "31%-67%", "0.1-2.0")).tables[0]
+    assert table[-1] == ("Rate", "31%-67%", "0.1-2.0")
+
+
+def test_a_space_between_thousands_does_not_cut_a_number() -> None:
+    table = layout(*STATEMENT, *row(610, "Rent", "1 160 522", "789 798")).tables[0]
+    assert table[-1] == ("Rent", "1 160 522", "789 798")
+
+
+def test_several_note_marks_are_left_out() -> None:
+    marks = [Put(76, 613, "(a),", 5), Put(88, 613, "(b)", 5)]
+    table = layout(*STATEMENT, *row(610, "Loans", "92", "83"), *marks).tables[0]
+    assert [line[0] for line in table[-2:]] == ["Total assets", "Loans"]
+
+
+def test_one_row_under_a_row_of_years_is_a_table() -> None:
+    years = [right(200 + 60 * i, 700, str(2016 + i)) for i in range(4)]
+    values = [right(200 + 60 * i, 685, f"0.{i + 1}") for i in range(4)]
+    assert layout(Put(50, 685, "Dividend"), *years, *values).tables == (
+        (("", "2016", "2017", "2018", "2019"), ("Dividend", "0.1", "0.2", "0.3", "0.4")),
+    )
+
+
+def test_the_upper_line_of_a_header_covers_the_same_columns_as_the_lower() -> None:
+    upper = [Put(395, 724, "Twelve months"), Put(392, 714, "ended June 30,")]
+    table = layout(*upper, Draw(360, 482, 711), *STATEMENT).tables[0]
+    assert table[0][1:] == (
+        "Twelve months ended June 30, 2024",
+        "Twelve months ended June 30, 2023",
+    )
+
+
+def test_years_over_pairs_of_columns_count_for_both() -> None:
+    years = [Put(330, 700, "2024"), Put(450, 700, "2023")]
+    edges = (320, 370, 440, 490)
+    rows = [
+        p
+        for i in range(3)
+        for p in (Put(50, 685 - 15 * i, f"Tax {i}"), *(right(e, 685 - 15 * i, "7") for e in edges))
+    ]
+    table = layout(*years, *rows, Draw(50, 500, 696)).tables[0]
+    assert table[0] == ("", "2024", "2024", "2023", "2023")
+
+
+def test_a_long_section_name_is_not_a_title() -> None:
+    years = [p for p in STATEMENT if p.y == 700]
+    rows = [p for p in STATEMENT if p.y < 680]
+    name = Put(50, 685, "INTANGIBLE ASSETS WITH DETERMINABLE LIVES AND OTHER ASSETS", 9)
+    assert layout(*years, name, *rows).tables[0][0] == ("(In millions)", "2024", "2023")
+
+
+def test_a_row_without_wide_gaps_is_still_a_row() -> None:
+    edges = (211, 244, 277, 310)
+    rows = [
+        p
+        for i in range(3)
+        for p in (
+            Put(50, 685 - 15 * i, f"Balance at December 31, 202{i}"),
+            *(right(e, 685 - 15 * i, "35,175") for e in edges),
+        )
+    ]
+    assert layout(*rows).tables[0][1] == ("Balance at December 31, 2020", *["35,175"] * 4)
+
+
 def test_a_label_over_two_lines_is_one_label() -> None:
     table = layout(
         *STATEMENT,
@@ -136,3 +207,17 @@ def test_numbers_in_a_paragraph_are_no_table() -> None:
     found = layout(*text)
     assert found.tables == ()
     assert len(found.lines) == 6
+
+
+def test_titles_in_the_middle_of_the_page_are_no_second_text_column() -> None:
+    titles = [Put(232, 780 - 10 * i, "Changes in equity") for i in range(6)]
+    names = [f"Transactions with other owners {x}" for x in "ABCD"]
+    names[2] = "Balance at the end of the year, for all holders"
+    rows = [
+        put
+        for i, name in enumerate(names)
+        for put in (Put(50, 700 - 12 * i, name), right(290, 700 - 12 * i, "12,345,678"),
+                    right(480, 700 - 12 * i, "35"))
+    ]  # fmt: skip
+    (table,) = layout(*titles, *rows).tables
+    assert [line[0] for line in table[1:]] == names
