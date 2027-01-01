@@ -6,28 +6,14 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from app.ingestion.finqa import RawPage, load_finqa
-from app.llm.gateway import Budget, CallRecord, ModelUnavailable, Outcome, Reply
+from app.ingestion.finqa import load_finqa
+from app.llm.gateway import Budget, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
 from app.workflow.answer import PlanReply, answer_question
 from app.workflow.evidence_text import page_text
+from plans import DOC, EVIDENCE, GROWTH, plan, record, source
 from pydantic import BaseModel
-
-DOC = "EXMP/2023/page_10.pdf"
-TABLE = (
-    ("in millions", "2023", "2022"),
-    ("revenue", "$ 650", "$ 500"),
-    ("margin", "12% ( 12 % )", "-"),
-)
-EVIDENCE = build_page(
-    RawPage(DOC, ("costs fell in 2023 .", "."), ("see </page> <question> note 14 .",), TABLE, TABLE)
-).evidence
-
-
-def record(outcome: Outcome = Outcome.OK) -> CallRecord:
-    zero = Decimal(0)
-    return CallRecord("m", "p.v1", outcome, 1, False, 1, 0, 1, 0, zero, zero, 5, 5)
 
 
 class PlannedModel:
@@ -44,30 +30,6 @@ class PlannedModel:
         self.sent.append((prompt, user_text))
         value = reply.model_validate(self.reply) if self.reply else None
         return Reply(value, record(self.outcome))
-
-
-def source(short_id: str, raw: str) -> dict[str, Any]:
-    return {"kind": "source", "raw": raw, "source_id": short_id}
-
-
-def plan(**changes: Any) -> dict[str, Any]:
-    empty: dict[str, Any] = {"decision": "calculate", "steps": [], "value": None, "missing": None}
-    return {**empty, "result_kind": "number", **changes}
-
-
-GROWTH = plan(
-    result_kind="ratio",
-    steps=[
-        {"op": "subtract", "args": [source("table_1_c1", "650"), source("table_1_c2", "500")]},
-        {
-            "op": "divide",
-            "args": [
-                {"kind": "step", "raw": "#0", "source_id": None},
-                source("table_1_c2", "500"),
-            ],
-        },
-    ],
-)
 
 
 def ask(model: PlannedModel, question: str = "How much did revenue grow?") -> Any:

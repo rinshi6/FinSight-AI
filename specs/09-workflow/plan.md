@@ -30,7 +30,7 @@ The time limit counts from the start of the question. A call that already runs i
 
 | Package | Version | Licence | Why |
 | --- | --- | --- | --- |
-| langgraph | 1.3.6 | MIT | Chosen in `docs/decisions.md`. Its price is about ten more packages, `langchain-core` among them. The graph is one file, so it can be replaced |
+| langgraph | 1.3.6 | MIT | Chosen in `docs/decisions.md`. Its price is 24 more packages, `langchain-core` among them. The graph is one file, so it can be replaced |
 
 LangGraph can send traces to LangSmith, a paid service. That is off unless `LANGSMITH_TRACING` is set, and a test makes sure we never turn it on.
 

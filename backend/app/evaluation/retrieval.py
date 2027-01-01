@@ -91,15 +91,18 @@ def summarise_pages(ranks: Sequence[PageRank]) -> dict[str, Any]:
 def difference(
     first: Sequence[Ranking | PageRank], second: Sequence[Ranking | PageRank], cutoff: int
 ) -> dict[str, Any]:
-    """The first method's recall minus the second's, question by question.
-
-    A paired bootstrap: draw the questions again 10,000 times and see how much the mean moves.
-    """
+    """The first method's recall minus the second's, question by question."""
     if [each.key for each in first] != [each.key for each in second]:
         raise ValueError("both methods must have the same questions in the same order")
-    gaps = np.array(
+    return paired_interval(
         [a.recall(cutoff) - b.recall(cutoff) for a, b in zip(first, second, strict=True)]
     )
+
+
+def paired_interval(differences: Sequence[float]) -> dict[str, Any]:
+    """The mean and how much it moves in a paired bootstrap, where questions are drawn again
+    10,000 times."""
+    gaps = np.array(differences)
     random = np.random.default_rng(0)  # fixed, so a repeated run gives the same interval
     means = np.array(
         [gaps[random.integers(0, len(gaps), len(gaps))].mean() for _ in range(RESAMPLES)]

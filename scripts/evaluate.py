@@ -1,6 +1,11 @@
-"""Run Experiment 1 on dev questions: uv run python scripts/evaluate.py --questions 10
+"""Measure a system on dev: uv run python scripts/evaluate.py --system graph --questions 10
 
-The model answers directly from the page, without our calculation engine. The command prints the
+baseline: the model answers directly from the page, without our calculation engine
+plain:    the model plans once, and the engine calculates
+graph:    the same, and a refused plan may be corrected once
+search:   the graph, but it has to find the page among all 2,789
+
+The command prints the
 expected price first and stops if that is above $0.25. It stores the run in the database, and the
 summary and predictions in evaluation/results/. A stored result is never replaced: running the
 same experiment again takes the replies from data/cache/ and compares the scores.
@@ -18,18 +23,22 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
-from app.core.database import create_owner_engine
+from app.core.database import create_db_engine, create_owner_engine
 from app.core.logging import configure_logging
 from app.core.settings import Settings, SettingsError, load_owner_settings, load_settings
 from app.evaluation.baseline import BASELINE_PROMPT, DirectReply
 from app.evaluation.experiment import (
     ApprovalNeeded,
     Prediction,
+    System,
+    against,
+    baseline,
     check_price,
     plain,
-    run_baseline,
+    run_questions,
     save_run,
     summarise,
+    workflow,
 )
 from app.evaluation.labels import load_labels
 from app.evaluation.metrics import TOLERANCE, Category
@@ -39,7 +48,13 @@ from app.llm.gateway import Budget, Gateway
 from app.llm.prices import UnknownModel, price_of
 from app.llm.prompts import load_prompt
 from app.normalization.pages import Page, build_page
+from app.retrieval.keyword import IndexNotReady, Scope
+from app.retrieval.rerank import Reranker, RerankerNotReady
+from app.retrieval.search import DEFAULT_METHOD, Searcher
+from app.workflow.answer import PLAN_PROMPT, Answer, PlanReply, answer_question
 from app.workflow.evidence_text import user_message
+from app.workflow.find import PAGES, find_pages
+from app.workflow.graph import PAGES_PROMPT, Found, Tools, run_graph
 from sqlalchemy.exc import SQLAlchemyError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,6 +62,13 @@ RAW = ROOT / "data" / "raw"
 CACHE = ROOT / "data" / "cache"
 SAMPLE = ROOT / "evaluation" / "dev_sample_100.json"
 RESULTS = ROOT / "evaluation" / "results"
+SYSTEMS = {
+    "baseline": "1, baseline: the model answers directly from the gold page",
+    "plain": "the model plans once on the gold page, and the engine calculates",
+    "graph": "as plain, and a refused plan may be corrected once",
+    "search": f"as graph, with the best {PAGES} pages from {DEFAULT_METHOD} search",
+}
+COMPARED_WITH = {"graph": "plain", "search": "graph"}
 ALL = 883
 OUTPUT_TOKENS = 150  # for the estimate, reasoning included; 106 measured on 100 questions
 FLEX_TIMEOUT = 600  # seconds, because cheap requests can wait in a queue
@@ -72,15 +94,21 @@ def git(*arguments: str) -> str:
 
 
 def estimate(
-    model: Gateway, questions: list[Question], pages: dict[str, Page]
+    model: Gateway, system: str, questions: list[Question], pages: dict[str, Page]
 ) -> tuple[Decimal, int]:
-    """The expected price, and how many questions still have to be asked."""
-    prompt = load_prompt(BASELINE_PROMPT)
+    """The expected price, and how many questions still have to be asked.
+
+    A second plan is not included, and a search is priced as three times the gold page. The run
+    stops at its limit in any case.
+    """
+    copies = PAGES if system == "search" else 1
+    prompt = load_prompt(BASELINE_PROMPT if system == "baseline" else PLAN_PROMPT)
+    reply = DirectReply if system == "baseline" else PlanReply
     prices = [
         model.expected_cost(
             prompt,
-            user_message(question.question, pages[question.document_id].evidence),
-            DirectReply,
+            user_message(question.question, pages[question.document_id].evidence * copies),
+            reply,
             OUTPUT_TOKENS,
         )
         for question in questions
@@ -88,17 +116,19 @@ def estimate(
     return sum(prices, Decimal(0)), sum(price > 0 for price in prices)
 
 
-def describe(settings: Settings, count: int) -> dict[str, Any]:
+def describe(settings: Settings, system: str, count: int) -> dict[str, Any]:
     price = price_of(settings.llm_model)
     return {
-        "experiment": "1, baseline: the model answers directly from the gold page",
+        "experiment": SYSTEMS[system],
         "split": "dev",
         "questions": count,
         "model": settings.llm_model,
         "effort": settings.llm_effort,
         "service_tier": settings.llm_service_tier,
         "max_output_tokens": settings.llm_max_output_tokens,
-        "prompt_version": BASELINE_PROMPT,
+        "prompt_version": {"baseline": BASELINE_PROMPT, "search": PAGES_PROMPT}.get(
+            system, PLAN_PROMPT
+        ),
         "usd_per_million_tokens": {name: str(value) for name, value in vars(price).items()},
         "tolerance": str(TOLERANCE),
         "finqa_commit": COMMIT,
@@ -116,14 +146,43 @@ def write(
                 "prediction": plain(each.value),
                 "category": categories[each.question.key].value,
                 "sources": each.sources,
-                "outcome": each.call.outcome.value if each.call else "not made",
-            },
+                "outcome": each.calls[-1].outcome.value if each.calls else "not made",
+            }
+            | ({"reason": each.reason} if each.reason else {}),
             ensure_ascii=False,
         )
         for each in predictions
     ]
     path.with_suffix(".jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def build(name: str, model: Gateway, pages: dict[str, Page], settings: Settings) -> System:
+    if name == "baseline":
+        return baseline(model, pages)
+    if name == "plain":
+        return workflow(
+            lambda asked, budget: answer_question(
+                model, asked.question, asked.document_id, pages[asked.document_id].evidence, budget
+            )
+        )
+    engine = create_db_engine(settings)
+    searcher = Searcher(engine, model, settings.question_budget_usd, Reranker())
+
+    def graph(asked: Question, budget: Budget) -> Answer:
+        def find() -> Found:
+            if name == "graph":
+                return Found({asked.document_id: pages[asked.document_id].evidence})
+            return find_pages(engine, searcher, asked.question, Scope(), budget)
+
+        return run_graph(asked.question, Tools(model, find, budget))
+
+    return workflow(graph)
+
+
+def stored_categories(path: Path) -> dict[str, str]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {row["key"]: row["category"] for row in map(json.loads, lines)}
 
 
 def without_reply(summary: dict[str, Any]) -> int:
@@ -152,8 +211,7 @@ def compare(
     path: Path, stored: dict[str, Any], summary: dict[str, Any], categories: dict[str, Category]
 ) -> str:
     """Whether this run gave the same result as the stored one, question by question."""
-    lines = path.with_suffix(".jsonl").read_text(encoding="utf-8").splitlines()
-    before = {row["key"]: row["category"] for row in map(json.loads, lines)}
+    before = stored_categories(path.with_suffix(".jsonl"))
     now = {key: category.value for key, category in categories.items()}
     changed = [key for key in before if before[key] != now.get(key)]
     same = not changed and stored["answer_match"] == summary["answer_match"]
@@ -174,7 +232,8 @@ def show(summary: dict[str, Any]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run Experiment 1 on dev questions.")
+    parser = argparse.ArgumentParser(description="Measure a system on dev questions.")
+    parser.add_argument("--system", choices=tuple(SYSTEMS), default="baseline")
     parser.add_argument("--questions", type=int, choices=(10, 100, ALL), required=True)
     parser.add_argument("--tier", choices=("default", "flex"), default="default")
     parser.add_argument("--approve-usd", type=Decimal, help="the price that the owner agreed to")
@@ -184,6 +243,8 @@ def main() -> int:
         return evaluate(options)
     except (SettingsError, DatasetError, ApprovalNeeded, UnknownModel) as error:
         print(error, file=sys.stderr)
+    except (IndexNotReady, RerankerNotReady):
+        print("Search is not ready. Run embed.py and download_reranker.py.", file=sys.stderr)
     except SQLAlchemyError as error:
         print(f"The run was not stored: {getattr(error, 'orig', None) or error}", file=sys.stderr)
         print("The replies are in data/cache/, so running it again is free.", file=sys.stderr)
@@ -206,7 +267,7 @@ def evaluate(options: argparse.Namespace) -> int:
     needed = {question.document_id for question in questions}
     pages = {each: build_page(finqa.pages[each]) for each in needed}
     model = Gateway(settings, cache=CACHE)
-    price, new = estimate(model, questions, pages)
+    price, new = estimate(model, options.system, questions, pages)
     print(
         f"{len(questions)} questions, {new} of them not in the cache. "
         f"{settings.llm_model}, effort {settings.llm_effort}, tier {settings.llm_service_tier}. "
@@ -224,11 +285,12 @@ def evaluate(options: argparse.Namespace) -> int:
         if (number := next(done)) % 50 == 0:
             print(f"  {number} done", flush=True)
 
-    predictions = run_baseline(
-        model, questions, pages, Budget(limit), settings.question_budget_usd, progress
+    system = build(options.system, model, pages, settings)
+    predictions = run_questions(
+        system, questions, Budget(limit), settings.question_budget_usd, progress
     )
     scores, categories = summarise(predictions, load_labels(RAW, "dev"))
-    config = describe(settings, len(questions))
+    config = describe(settings, options.system, len(questions))
     commit = git("rev-parse", "HEAD") + (" with uncommitted changes" if changes else "")
     checksum = next(file.sha256 for file in FINQA_FILES if file.name == "dev.json")
     with engine.begin() as connection:
@@ -240,6 +302,8 @@ def evaluate(options: argparse.Namespace) -> int:
             predictions=predictions,
             categories=categories,
         )
+    prefix = BASELINE_PROMPT if options.system == "baseline" else options.system
+    tail = f"{settings.llm_model}-{settings.llm_effort}-{len(questions)}"
     summary = {
         "run_id": str(run_id),
         "git_commit": commit,
@@ -248,9 +312,12 @@ def evaluate(options: argparse.Namespace) -> int:
         **scores,
         "caveat": CAVEAT,
     }
+    other = COMPARED_WITH.get(options.system)
+    if other and (stored := RESULTS / f"{other}-{tail}.jsonl").exists():
+        summary[f"minus_{other}"] = against(stored_categories(stored), categories)
+        print(f"minus {other}: {summary[f'minus_{other}']}")
     show(summary)
-    name = f"{BASELINE_PROMPT}-{settings.llm_model}-{settings.llm_effort}-{len(questions)}.json"
-    print(f"\n{store(RESULTS / name, summary, predictions, categories)}")
+    print(f"\n{store(RESULTS / f'{prefix}-{tail}.json', summary, predictions, categories)}")
     if failed := without_reply(summary):
         print(f"{failed} questions got no reply. Run the command again to repeat only those.")
     return 0

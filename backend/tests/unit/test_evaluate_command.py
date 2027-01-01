@@ -38,7 +38,7 @@ def test_there_is_no_way_to_ask_for_test_questions(monkeypatch: pytest.MonkeyPat
 
 
 def result(run_id: str, category: Category, errors: int = 0) -> tuple[Any, ...]:
-    prediction = Prediction(QUESTIONS[0], Decimal("0.3"), ("table_1",), None, 1)
+    prediction = Prediction(QUESTIONS[0], Decimal("0.3"), ("table_1",), (), 1)
     match = {"correct": int(category is Category.CORRECT), "questions": 1}
     calls = {"outcomes": {"error": errors} if errors else {"ok": 1}, "not_made": 0}
     summary = {"run_id": run_id, "answer_match": match, "calls": calls}

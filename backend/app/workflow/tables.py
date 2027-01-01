@@ -42,7 +42,7 @@ query = Table(
     Column("run_id", Uuid, ForeignKey("run.id", ondelete="CASCADE")),  # empty for a person
     Column("question", Text, nullable=False),
     # Not a foreign key, because loading the dataset replaces the documents.
-    Column("document_id", ID, nullable=False),
+    Column("document_id", ID),  # empty if the system searched for the pages
     Column("status", Text, nullable=False),
     # JSON and not JSONB, which refuses characters that a model can send.
     Column("answer", JSON(none_as_null=True)),

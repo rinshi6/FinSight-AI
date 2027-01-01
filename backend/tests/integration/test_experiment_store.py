@@ -26,7 +26,9 @@ def test_a_run_with_every_kind_of_prediction(database: Engine) -> None:
         "dev:not_paid": (None, None, Category.NO_ANSWER),
     }
     predictions = [
-        Prediction(Question(key, "dev", "D", "?"), value, ("text_1",), record, 7)
+        Prediction(
+            Question(key, "dev", "D", "?"), value, ("text_1",), (record,) if record else (), 7
+        )
         for key, (value, record, _) in given.items()
     ]
     with database.begin() as connection:

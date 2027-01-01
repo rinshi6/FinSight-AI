@@ -9,17 +9,21 @@ from app.evaluation.baseline import DirectReply, value_of
 from app.evaluation.experiment import (
     ApprovalNeeded,
     Prediction,
+    against,
+    baseline,
     check_price,
     percentile,
-    run_baseline,
+    run_questions,
     summarise,
+    workflow,
 )
 from app.evaluation.labels import Label
 from app.evaluation.metrics import Category
 from app.ingestion.finqa import Question, RawPage
-from app.llm.gateway import Budget, CallRecord, Outcome, Reply
+from app.llm.gateway import Budget, CallRecord, ModelUnavailable, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.normalization.pages import build_page
+from app.workflow.answer import Answer
 from pydantic import BaseModel, ValidationError
 
 DOC = "EXMP/2023/page_10.pdf"
@@ -110,7 +114,7 @@ LABELS = {
 def run(limit: str = "1", question_limit: str = "1") -> list[Prediction]:
     budget = Budget(Decimal(limit))
     model = ScriptedModel(REPLIES)
-    return run_baseline(model, QUESTIONS, PAGES, budget, Decimal(question_limit))
+    return run_questions(baseline(model, PAGES), QUESTIONS, budget, Decimal(question_limit))
 
 
 def test_every_question_gets_one_prediction_in_order_also_a_failed_one() -> None:
@@ -130,14 +134,14 @@ def test_a_question_that_cannot_be_paid_still_counts() -> None:
     predictions = run(question_limit="0")
 
     assert len(predictions) == len(QUESTIONS)
-    assert {(each.value, each.call) for each in predictions} == {(None, None)}
+    assert {(each.value, each.calls) for each in predictions} == {(None, ())}
 
 
 def test_all_questions_together_stay_within_the_limit_of_the_run() -> None:
     predictions = run(limit="0.002")
 
     assert len(predictions) == len(QUESTIONS)
-    assert sum(each.call is not None for each in predictions) == 2
+    assert sum(bool(each.calls) for each in predictions) == 2
 
 
 def test_the_summary_divides_by_all_questions() -> None:
@@ -191,3 +195,35 @@ def test_a_run_within_the_limit_may_start(estimate: str, approved: str | None, l
 def test_an_expensive_run_needs_approval(estimate: str, approved: str | None) -> None:
     with pytest.raises(ApprovalNeeded, match=r"\$0\."):
         check_price(Decimal(estimate), Decimal(approved) if approved else None)
+
+
+def test_a_workflow_keeps_its_reason_and_a_failed_call_counts() -> None:
+    call = run()[0].calls[0]
+
+    def answer(question: Question, budget: Budget) -> Answer:
+        if "first" in question.question:
+            raise ModelUnavailable(call)
+        return Answer("abstained", "no", None, "calculation_refused", (), (call, call))
+
+    first, second = run_questions(workflow(answer), QUESTIONS[:2], Budget(Decimal(1)), Decimal(1))
+    assert (first.value, first.calls) == (None, (call,))
+    assert (second.value, second.calls, second.reason) == (
+        None,
+        (call, call),
+        "calculation_refused",
+    )
+
+
+def test_two_systems_are_compared_question_by_question() -> None:
+    before = {"a": "correct", "b": "wrong", "c": "no answer", "d": "correct", "e": "sign"}
+    now = {
+        "a": Category.CORRECT,
+        "b": Category.CORRECT,
+        "c": Category.CORRECT,
+        "d": Category.SIGN,
+        "e": Category.WRONG,
+    }
+    result = against(before, now)
+    assert (result["newly_correct"], result["newly_wrong"], result["mean"]) == (2, 1, 0.2)
+    with pytest.raises(ValueError, match="same questions"):
+        against({"a": "correct"}, now)

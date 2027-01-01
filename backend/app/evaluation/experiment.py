@@ -10,19 +10,20 @@ from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Any
+from typing import Any, NamedTuple
 
 from sqlalchemy import Connection, insert
 
 from app.evaluation.baseline import ask_directly, value_of
 from app.evaluation.labels import Label
 from app.evaluation.metrics import Category, interval, judge
+from app.evaluation.retrieval import paired_interval
 from app.evaluation.tables import result
 from app.evaluation.tuning_sample import stratum
 from app.ingestion.finqa import Question
-from app.llm.gateway import Budget, BudgetExceeded, CallRecord, Outcome
+from app.llm.gateway import EMBEDDING, Budget, BudgetExceeded, CallRecord, ModelUnavailable, Outcome
 from app.normalization.pages import Page
-from app.workflow.answer import Model
+from app.workflow.answer import Answer, Model
 from app.workflow.store import save_query
 from app.workflow.tables import run as run_table
 
@@ -39,8 +40,21 @@ class Prediction:
     question: Question
     value: Decimal | bool | None  # None for an abstention or a failure
     sources: tuple[str, ...]
-    call: CallRecord | None  # None if the budget did not allow the call
+    calls: tuple[CallRecord, ...]  # empty if the budget did not allow any
     latency_ms: int
+    reason: str | None = None  # why there is no answer
+
+
+class Outcomes(NamedTuple):
+    """What a system said about one question."""
+
+    value: Decimal | bool | None
+    sources: tuple[str, ...]
+    calls: tuple[CallRecord, ...]
+    reason: str | None = None
+
+
+type System = Callable[[Question, Budget], Outcomes]
 
 
 def check_price(estimate: Decimal, approved: Decimal | None) -> Decimal:
@@ -54,10 +68,32 @@ def check_price(estimate: Decimal, approved: Decimal | None) -> Decimal:
     return limit
 
 
-def run_baseline(
-    model: Model,
+def baseline(model: Model, pages: Mapping[str, Page]) -> System:
+    def ask(question: Question, budget: Budget) -> Outcomes:
+        evidence = pages[question.document_id].evidence
+        reply = ask_directly(model, question.question, evidence, budget)
+        sources = tuple(reply.value.sources) if reply.value else ()
+        return Outcomes(value_of(reply.value), sources, (reply.record,))
+
+    return ask
+
+
+def workflow(answer: Callable[[Question, Budget], Answer]) -> System:
+    """The plain pipeline or the graph, which both give an Answer."""
+
+    def ask(question: Question, budget: Budget) -> Outcomes:
+        found = answer(question, budget)
+        if found.calculation is None:
+            return Outcomes(None, (), found.calls, found.reason)
+        sources = tuple(each.source_id for each in found.calculation.citations)
+        return Outcomes(found.calculation.value, sources, found.calls)
+
+    return ask
+
+
+def run_questions(
+    system: System,
     questions: Sequence[Question],
-    pages: Mapping[str, Page],
     budget: Budget,
     question_budget: Decimal,
     progress: Callable[[], None] = lambda: None,
@@ -66,25 +102,32 @@ def run_baseline(
 
     def predict(question: Question) -> Prediction:
         started = time.perf_counter()
-        evidence = pages[question.document_id].evidence
-        value: Decimal | bool | None = None
-        sources: tuple[str, ...] = ()
-        call = None
         try:
-            reply = ask_directly(
-                model, question.question, evidence, Budget(question_budget, parent=budget)
-            )
+            found = system(question, Budget(question_budget, parent=budget))
         except BudgetExceeded:
-            pass  # counts as a question without an answer
-        else:
-            value, call = value_of(reply.value), reply.record
-            sources = tuple(reply.value.sources) if reply.value else ()
+            found = Outcomes(None, (), ())  # counts as a question without an answer
+        except ModelUnavailable as error:
+            found = Outcomes(None, (), (error.call,))
         progress()
         latency_ms = round((time.perf_counter() - started) * 1000)
-        return Prediction(question, value, sources, call, latency_ms)
+        return Prediction(
+            question, found.value, found.sources, found.calls, latency_ms, found.reason
+        )
 
     with ThreadPoolExecutor(PARALLEL) as pool:
         return list(pool.map(predict, questions))
+
+
+def against(before: Mapping[str, str], now: Mapping[str, Category]) -> dict[str, Any]:
+    """This system minus another one on the same questions, with a paired 95% interval."""
+    if before.keys() != now.keys():
+        raise ValueError("both systems must have answered the same questions")
+    gaps = [(now[key] == "correct") - (before[key] == "correct") for key in sorted(now)]
+    return {
+        "newly_correct": gaps.count(1),
+        "newly_wrong": gaps.count(-1),
+        **paired_interval(gaps),
+    }
 
 
 def summarise(
@@ -117,7 +160,7 @@ def summarise(
         "categories": {category.value: counted[category] for category in Category},
         "by_steps": _shares(groups["steps"]),
         "by_evidence": _shares(groups["evidence"]),
-        "calls": _calls([each.call for each in predictions]),
+        "calls": _calls([each.calls for each in predictions]),
     }
     return summary, categories
 
@@ -129,13 +172,15 @@ def _shares(groups: Mapping[str, list[bool]]) -> dict[str, dict[str, int]]:
     }
 
 
-def _calls(records: Sequence[CallRecord | None]) -> dict[str, Any]:
-    calls = [record for record in records if record]
+def _calls(records: Sequence[tuple[CallRecord, ...]]) -> dict[str, Any]:
+    calls = [record for group in records for record in group]
+    planning = Counter(sum(each.prompt_version != EMBEDDING for each in group) for group in records)
     # A failed call says little about how long an answer takes, so it is left out here. It is
     # counted under "outcomes".
     latencies = [call.original_latency_ms for call in calls if call.outcome is not Outcome.ERROR]
     return {
-        "not_made": len(records) - len(calls),
+        "not_made": sum(not group for group in records),
+        "questions_by_planning_calls": {str(n): planning[n] for n in sorted(planning)},
         "reported_models": sorted({str(call.response["model"]) for call in calls if call.response}),
         "from_cache": sum(call.from_cache for call in calls),
         "repeated_attempts": sum(max(call.attempts - 1, 0) for call in calls),
@@ -179,7 +224,7 @@ def save_run(
         )
     )
     for each in predictions:
-        failed = each.call is None or each.call.outcome is Outcome.ERROR
+        failed = not each.calls or (len(each.calls) == 1 and each.calls[0].outcome is Outcome.ERROR)
         prediction = plain(each.value)
         query_id = save_query(
             connection,
@@ -188,7 +233,7 @@ def save_run(
             document_id=each.question.document_id,
             status="failed" if failed else "abstained" if each.value is None else "answered",
             answer={"value": prediction, "sources": list(each.sources)},
-            calls=[each.call] if each.call else [],
+            calls=each.calls,
             latency_ms=each.latency_ms,
         )
         connection.execute(

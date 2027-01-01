@@ -17,7 +17,7 @@ def save_query(
     connection: Connection,
     *,
     question: str,
-    document_id: str,
+    document_id: str | None,
     status: Literal["answered", "abstained", "failed"],
     answer: dict[str, Any] | None,
     calls: Sequence[CallRecord],

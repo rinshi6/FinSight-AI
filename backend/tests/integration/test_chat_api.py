@@ -12,8 +12,11 @@ from app.llm.gateway import Budget, BudgetExceeded, CallRecord, Outcome, Reply
 from app.llm.prompts import Prompt
 from app.main import create_app
 from app.normalization.pages import build_page
+from app.retrieval.keyword import IndexNotReady, Scope
+from app.retrieval.search import Hit, SearchResult
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from plans import GROWTH, plan, source
 from pydantic import BaseModel, SecretStr
 from sqlalchemy import Engine, text
 
@@ -23,30 +26,6 @@ URL = "/api/v1/chat"
 ID = "EXMP/2023/page_10.pdf"
 KEY = "sk-this-key-is-invented"
 QUESTION = {"question": "How much did revenue grow?", "document_ids": [ID]}
-
-
-def source(short_id: str, raw: str) -> dict[str, Any]:
-    return {"kind": "source", "raw": raw, "source_id": short_id}
-
-
-def plan(**changes: Any) -> dict[str, Any]:
-    empty: dict[str, Any] = {"decision": "calculate", "steps": [], "value": None, "missing": None}
-    return {**empty, "result_kind": "number", **changes}
-
-
-GROWTH = plan(
-    result_kind="ratio",
-    steps=[
-        {"op": "subtract", "args": [source("table_1_c1", "650"), source("table_1_c2", "500")]},
-        {
-            "op": "divide",
-            "args": [
-                {"kind": "step", "raw": "#0", "source_id": None},
-                source("table_1_c2", "500"),
-            ],
-        },
-    ],
-)
 
 
 class PlannedModel:
@@ -192,9 +171,10 @@ def test_an_abstention_has_a_reason_and_no_value(
 
     assert response.status_code == 200, response.text
     assert (body["status"], body["reason"], body["calculation"]) == ("abstained", reason, None)
-    assert body["cost_usd"] == "0.0004321"
+    assert body["cost_usd"] == ("0.0008642" if reason == "calculation_refused" else "0.0004321")
     assert [row["status"] for row in rows(database, "query")] == ["abstained"]
-    assert [row["outcome"] for row in rows(database, "llm_call")] == [outcome.value]
+    calls = 2 if reason == "calculation_refused" else 1  # a refused plan is planned again
+    assert [row["outcome"] for row in rows(database, "llm_call")] == [outcome.value] * calls
 
 
 def test_a_model_that_cannot_be_reached(app: FastAPI, database: Engine) -> None:
@@ -249,9 +229,11 @@ def test_an_unknown_document_costs_nothing(app: FastAPI) -> None:
         {"question": "   "},
         {"question": "x" * 1001},
         {"question": "zero \x00"},
-        {"document_ids": []},
         {"document_ids": [ID, ID]},
         {"document_ids": ["zero \x00"]},
+        {"ticker": "EXMP"},  # limits a search, but the document is named
+        {"fiscal_year": 2023},
+        {"document_ids": [], "ticker": "zero \x00"},
         {"model": "a-more-expensive-one"},
     ],
 )
@@ -267,3 +249,104 @@ def test_a_bad_request_never_reaches_the_model(app: FastAPI, change: dict[str, A
 def test_the_key_is_nowhere_in_the_records(app: FastAPI, database: Engine) -> None:
     assert KEY not in send(app, PlannedModel(GROWTH)).text
     assert KEY not in str(rows(database, "query") + rows(database, "llm_call"))
+
+
+OLDER, OTHER = "EXMP/2021/page_4.pdf", "OTHR/2023/page_5.pdf"
+
+
+class PlannedSearcher:
+    """Finds the planned units in the scope, or fails."""
+
+    def __init__(self, *found: str) -> None:
+        self.found = found
+        self.problem: Exception | None = None
+        self.scopes: list[Scope] = []
+
+    def search(
+        self, question: str, method: str, scope: Scope, limit: int, budget: Budget
+    ) -> SearchResult:
+        self.scopes.append(scope)
+        if self.problem:
+            raise self.problem
+        hits = tuple(Hit(f"{each}#table_1", each, "table_row", "", 1.0) for each in self.found)
+        price = Decimal("0.0000004")
+        call = CallRecord("e", "embedding", Outcome.OK, 1, False, 20, 0, 0, 0, price, price, 9, 9)
+        return SearchResult(hits, call)
+
+
+@pytest.fixture
+def searcher(app: FastAPI, database: Engine) -> Iterator[PlannedSearcher]:
+    table = (("in millions", "2023", "2022"), ("revenue", "$ 650", "$ 500"))
+    with database.begin() as connection:
+        save_documents(
+            connection,
+            [build_page(RawPage(each, (), (), table, table)) for each in (ID, OLDER, OTHER)],
+        )
+    before, app.state.searcher = app.state.searcher, PlannedSearcher(OTHER, ID, OTHER, OLDER)
+    yield app.state.searcher
+    app.state.searcher = before
+
+
+def test_without_a_document_the_best_pages_are_read(
+    app: FastAPI, searcher: PlannedSearcher, database: Engine
+) -> None:
+    model = PlannedModel(plan(decision="look_up", value=source("p2.table_1_c1", "650")))
+    body = {"question": "What was revenue?", "ticker": "EXMP", "fiscal_year": 2023}
+    response = send(app, model, body)
+
+    assert response.status_code == 200, response.text
+    answer = response.json()
+    assert answer["documents_read"] == [OTHER, ID, OLDER]  # the best first, each of them once
+    assert [each["source_id"] for each in answer["calculation"]["citations"]] == [
+        f"{ID}#table_1_c1"
+    ]
+    assert searcher.scopes == [Scope(None, "EXMP", 2023)]
+    [query] = rows(database, "query")
+    assert query["document_id"] is None
+    assert query["cost_usd"] == Decimal("0.0004325")  # the search and the plan
+    assert {row["prompt_version"] for row in rows(database, "llm_call")} == {
+        "embedding",
+        "plan_from_pages.v1",
+    }
+
+
+def test_nothing_found_is_an_abstention(app: FastAPI, searcher: PlannedSearcher) -> None:
+    searcher.found = ()
+    response = send(app, PlannedModel(GROWTH), {"question": "What was revenue?"})
+
+    assert response.status_code == 200
+    assert (response.json()["status"], response.json()["reason"]) == (
+        "abstained",
+        "evidence_missing",
+    )
+
+
+def test_a_search_that_is_not_ready(
+    app: FastAPI, searcher: PlannedSearcher, database: Engine
+) -> None:
+    searcher.problem = IndexNotReady()
+    response = send(app, PlannedModel(GROWTH), {"question": "What was revenue?"})
+
+    assert (response.status_code, response.json()["error"]["code"]) == (503, "index_not_ready")
+    assert [row["status"] for row in rows(database, "query")] == ["failed"]
+
+
+def test_a_search_is_recorded_when_the_model_fails(
+    app: FastAPI, searcher: PlannedSearcher, database: Engine
+) -> None:
+    response = send(app, PlannedModel(None, Outcome.ERROR), {"question": "What was revenue?"})
+
+    assert (response.status_code, response.json()["error"]["code"]) == (503, "model_unavailable")
+    assert len(rows(database, "llm_call")) == 2
+
+
+def test_two_plans_are_both_recorded(app: FastAPI, database: Engine) -> None:
+    refused = plan(decision="look_up", value=source("table_1_c1", "999"))
+    response = send(app, PlannedModel(refused))
+
+    assert response.json()["reason"] == "calculation_refused"
+    assert [row["prompt_version"] for row in rows(database, "llm_call")] == [
+        "plan_program.v1",
+        "plan_program.v1+replan.v1",
+    ]
+    assert response.json()["cost_usd"] == "0.0008642"

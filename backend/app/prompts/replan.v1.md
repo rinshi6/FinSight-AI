@@ -1,0 +1,1 @@
+The user message ends with an earlier plan of yours and the reason why the program refused it. Correct that mistake and give a complete new plan. If the needed number is not there, decide "insufficient_evidence" instead of forcing a plan.
