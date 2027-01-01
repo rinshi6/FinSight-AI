@@ -1,0 +1,93 @@
+{
+  "run_id": "240bd158-2b32-45b4-99c3-e0a046abc0e2",
+  "git_commit": "2000351099af04d98a51c21e3b4f195a1fb2d55b",
+  "dataset_checksum": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "config": {
+    "experiment": "the model plans once on the gold page, and the engine calculates",
+    "split": "dev",
+    "questions": 883,
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "service_tier": "flex",
+    "max_output_tokens": 4000,
+    "prompt_version": "plan_program.v1",
+    "usd_per_million_tokens": {
+      "input": "0.10",
+      "cached": "0.01",
+      "cache_write": "0.125",
+      "output": "0.50"
+    },
+    "tolerance": "0.005",
+    "finqa_commit": "0f16e2867befa6840783e58be38c9efb9229d742"
+  },
+  "answer_match": {
+    "correct": 565,
+    "questions": 883,
+    "share": 0.6399,
+    "interval_95": [
+      0.6077,
+      0.6709
+    ]
+  },
+  "categories": {
+    "correct": 565,
+    "wrong scale": 27,
+    "wrong sign": 13,
+    "wrong": 159,
+    "no answer": 119
+  },
+  "by_steps": {
+    "1": {
+      "correct": 356,
+      "questions": 523
+    },
+    "2": {
+      "correct": 187,
+      "questions": 287
+    },
+    "3 or more": {
+      "correct": 22,
+      "questions": 73
+    }
+  },
+  "by_evidence": {
+    "both": {
+      "correct": 66,
+      "questions": 143
+    },
+    "table": {
+      "correct": 391,
+      "questions": 542
+    },
+    "text": {
+      "correct": 108,
+      "questions": 198
+    }
+  },
+  "calls": {
+    "not_made": 0,
+    "questions_by_planning_calls": {
+      "1": 883
+    },
+    "reported_models": [
+      "gpt-6-luna"
+    ],
+    "from_cache": 107,
+    "repeated_attempts": 0,
+    "outcomes": {
+      "ok": 883
+    },
+    "input_tokens": 1871826,
+    "cached_tokens": 0,
+    "output_tokens": 140250,
+    "reasoning_tokens": 56165,
+    "cost_usd": "0.11301535",
+    "cost_without_cache_usd": "0.12865380",
+    "latency_ms": {
+      "median": 1741,
+      "p95": 3432,
+      "longest": 7147
+    }
+  },
+  "caveat": "FinQA has been public since 2021, so the model may have seen these questions. Answer match is our own metric and not one of FinQA's official scores."
+}
