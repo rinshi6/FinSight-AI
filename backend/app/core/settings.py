@@ -6,10 +6,10 @@ holds the owner's password, because that login can read the labels.
 
 from decimal import Decimal
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from dotenv import dotenv_values
-from pydantic import Field, SecretStr, ValidationError
+from pydantic import BeforeValidator, Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
@@ -44,8 +44,10 @@ class Settings(DatabaseSettings):
     llm_max_output_tokens: int = Field(default=4000, ge=16, le=128_000)  # reasoning included
     llm_timeout_seconds: int = Field(default=60, ge=1, le=900)
     embedding_model: str = "text-embedding-3-small"  # another model needs its own index
-    question_budget_usd: Decimal = Field(default=Decimal("0.005"), ge=0, le=1)
-    log_level: str = "INFO"
+    question_budget_usd: Decimal = Field(default=Decimal("0.01"), ge=0, le=1)
+    log_level: Annotated[
+        Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"], BeforeValidator(str.upper)
+    ] = "INFO"
 
 
 class OwnerSettings(DatabaseSettings):

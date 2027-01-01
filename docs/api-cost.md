@@ -95,5 +95,5 @@ Nothing was spent before Phase 6. Phases 2 to 5 need no API key.
 4. Embeddings are cached by content hash, so unchanged text is never embedded twice.
 5. Reasoning effort starts low, and every call has an output limit.
 6. Fixed instructions come first in each prompt, so the provider can cache that prefix.
-7. The budget guard stops a question at $0.005 and a run at its approved limit.
+7. The budget guard stops a question at $0.01 and a run at its approved limit.
 8. Every run prints its estimate first and needs approval above $0.25.

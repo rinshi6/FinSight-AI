@@ -89,6 +89,16 @@ def test_impossible_port_is_rejected(monkeypatch: pytest.MonkeyPatch, port: str)
         load_settings(env_file=None)
 
 
+def test_log_level_may_be_written_in_lower_case(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DB_APP_PASSWORD", FAKE_SECRET)
+    monkeypatch.setenv("LOG_LEVEL", "debug")
+    assert load_settings(env_file=None).log_level == "DEBUG"
+
+    monkeypatch.setenv("LOG_LEVEL", "loud")
+    with pytest.raises(SettingsError, match="LOG_LEVEL"):
+        load_settings(env_file=None)
+
+
 def test_misspelled_name_in_env_file_is_reported(tmp_path: Path) -> None:
     env_file = tmp_path / ".env"
     env_file.write_text(f"DB_APP_PASSWORD=x\nDB_PROT={FAKE_SECRET}\n", encoding="utf-8")

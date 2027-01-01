@@ -68,7 +68,7 @@ Targets are goals to measure against, not results.
 | NFR-03 | The calculator reproduces every gold result under official semantics | All 8,281 labelled programs |
 | NFR-04 | The same config and cached responses give identical metrics | Run twice and compare |
 | NFR-05 | P95 latency of 15 s or less for a single-page question | Evaluation report |
-| NFR-06 | Hard cost cap per question, default $0.005 | Budget guard test |
+| NFR-06 | Hard cost cap per question, default $0.01 | Budget guard test |
 | NFR-07 | Runs locally with one command after setup | Fresh-clone check on Windows and WSL2 |
 | NFR-08 | No secrets in the repository or logs | Secret scan in CI and a redaction test |
 | NFR-09 | At least 90% line coverage on calculation and verification code | Pytest coverage |

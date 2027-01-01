@@ -141,7 +141,7 @@ uv run python scripts/download_reranker.py
 
 ### Ask a question
 
-This needs an [OpenAI API key](https://platform.openai.com/api-keys) and costs a small fraction of a cent for each question. A question that could cost more than `QUESTION_BUDGET_USD`, half a cent, is not asked.
+This needs an [OpenAI API key](https://platform.openai.com/api-keys) and costs a small fraction of a cent for each question. A question that could cost more than `QUESTION_BUDGET_USD`, one cent, is not asked.
 
 1. Set `OPENAI_API_KEY` in `.env`, then stop the service and start it again.
 2. On <http://127.0.0.1:8000/docs>, open `POST /api/v1/chat`, choose "Try it out" and send:

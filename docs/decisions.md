@@ -68,6 +68,9 @@ If one cell of a table column states its scale and another cell of the same colu
 ## 22. Checks explain themselves, and no answer is called verified
 Cited numbers are read again and the result is calculated twice. If that fails, there is no answer. Checks on the question, such as the year, only add a warning. **Instead of:** the status `verified`, rejecting every flagged answer, and separate tables for answers, steps and citations. **Because:** a quarter of the answers that pass every check are still wrong, 8 of 23 flagged ones are right, and the whole answer is already stored as JSON in `query`. **Cost:** the user has to read the warning, and a query over all citations has to look into the JSON.
 
+## 23. One cent is the limit for a question
+Before each call, the highest possible price must fit into what is left of $0.01. **Instead of:** $0.005, the limit until Phase 10. **Because:** at the normal price, that limit refused 6 of 883 dev questions with three pages, and left no room for a second plan on 89. At the half price of our experiments both numbers were 0, so the product was stricter than what we measured. The pages for this count came from keyword search. **Cost:** a question can cost twice as much in the worst case. A typical one still costs less than a tenth of a cent.
+
 ## Technology choices
 
 Versions are the latest on PyPI on 31 December 2026, and all of them support Python 3.12. They are pinned when first installed.
