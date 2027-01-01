@@ -196,6 +196,8 @@ Your database and settings are kept. The commands work in PowerShell and WSL2.
 | `No usable database at 127.0.0.1:5434` | If it does not mention the password, start the database with step 4 |
 | `FinQA is not in data/raw`, or `pages.jsonl is missing` | Download it with `uv run python scripts/dataset.py` |
 | `index_not_ready` | Run `uv run python scripts/database.py load`, and for meaning search `uv run python scripts/embed.py` |
+| The database stops by itself in WSL2 | Ubuntu shuts down when nothing uses it. Keep an Ubuntu window open, and run `docker compose up -d --wait` again |
+| `reranker_not_ready` | Run `uv run python scripts/download_reranker.py` |
 | `model_not_configured` | Set `OPENAI_API_KEY` in `.env` and start the service again |
 | `model_unavailable` | OpenAI did not answer. The log line `model_call` shows the reason, such as `insufficient_quota` for an account without credit |
 | `budget_exceeded` | The page is long, or `LLM_MAX_OUTPUT_TOKENS` is high. Raise `QUESTION_BUDGET_USD` if you accept the price |
