@@ -374,6 +374,18 @@ def test_errors_are_not_cached_but_cut_off_replies_are(openai: FakeOpenAI, build
     assert len(openai.requests) == 2
 
 
+def test_a_failure_inside_a_reply_is_an_error_and_not_cached(
+    openai: FakeOpenAI, build: Build
+) -> None:
+    problem = {"code": "server_error", "message": f"Bad key {KEY}"}
+    openai.replies = [(200, body(status="failed", error=problem, output=[], usage=None), {})]
+    gateway = build(cache=True)
+    first, second = (gateway.ask(PROMPT, "x", Word, budget()) for _ in range(2))
+
+    assert (first.record.outcome, first.record.error) == (Outcome.ERROR, "server_error")
+    assert second.value == Word(word="blue")
+
+
 def test_a_damaged_cache_file_is_ignored(openai: FakeOpenAI, build: Build, tmp_path: Path) -> None:
     build(cache=True).ask(PROMPT, "x", Word, budget())
     [file] = (tmp_path / "cache").rglob("*.json")

@@ -189,6 +189,10 @@ class Gateway:
         attempts, error, paid = 0, None, Decimal(0)
         if stored is None:
             response, attempts, error, paid = self._create(request, budget)
+            if response and response.get("status") not in ("completed", "incomplete"):
+                # OpenAI can also report its own failure inside a reply.
+                error = (response.get("error") or {}).get("code") or "no_result"
+                response = None
         else:
             response = stored["response"]
         latency_ms = round((time.perf_counter() - started) * 1000)
