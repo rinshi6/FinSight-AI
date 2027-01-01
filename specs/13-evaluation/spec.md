@@ -1,6 +1,6 @@
 # Phase 13: Evaluation and error analysis
 
-**Status:** Draft. It needs the owner's answers on cost and on the test run · **Requirements:** the six experiments of the MVP · **Constitution:** 2, 7 to 10, 15
+**Status:** Approved, 1 January 2027 · **Requirements:** the six experiments of the MVP · **Constitution:** 2, 7 to 10, 15
 
 Phase 13 comes before 11 and 12, because it completes the MVP, and because its results decide what the later phases build on.
 
@@ -47,7 +47,9 @@ Experiment 1 is stored, and experiment 6 is the full search run.
 | AC-6 | The chosen system runs once on test, after everything else is fixed | Stored run |
 | AC-7 | The report names the contamination caveat and the reference scores | Report |
 
-## Open questions for the owner
+## Owner decisions
+
+Approved on 1 January 2027: both costs below.
 
 1. **Cost on dev.** Experiments 2 to 5 cost about $0.65 together. Each one alone is below $0.25, but together they are one decision.
 2. **Cost on test.** About $0.33 for the chosen system with its own search, and about $0.12 for the baseline next to it. This run happens once and cannot be repeated after changes.

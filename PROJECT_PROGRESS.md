@@ -16,7 +16,7 @@
 | 10. Verification and citations | Done, owner's review open | [verification](specs/10-verification/verification.md) |
 | 11. PDFs and SEC data | Not started | |
 | 12. Frontend | Not started | |
-| 13. Evaluation and error analysis | Spec waits for approval | [spec](specs/13-evaluation/spec.md) |
+| 13. Evaluation and error analysis | In progress | [spec](specs/13-evaluation/spec.md) |
 | 14. Databricks (optional) | Not started | |
 | 15. Observability and performance | Not started | |
 | 16. Deployment | Not started | |
