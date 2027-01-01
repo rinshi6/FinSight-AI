@@ -1,0 +1,605 @@
+{
+  "git_commit": "8883e483fe455e91362be4580dd45cafcd9a4564",
+  "tables": [
+    {
+      "group": "development",
+      "report": "aapl",
+      "company": "Apple",
+      "page": 34,
+      "cells": 54,
+      "right": 54,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "aapl",
+      "company": "Apple",
+      "page": 40,
+      "cells": 98,
+      "right": 98,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "ally",
+      "company": "Ally Financial",
+      "page": 20,
+      "cells": 72,
+      "right": 72,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "brk",
+      "company": "Berkshire Hathaway",
+      "page": 110,
+      "cells": 48,
+      "right": 48,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "efx",
+      "company": "Equifax",
+      "page": 90,
+      "cells": 56,
+      "right": 56,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "jpm",
+      "company": "JPMorgan Chase",
+      "page": 247,
+      "cells": 48,
+      "right": 48,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "jpm",
+      "company": "JPMorgan Chase",
+      "page": 263,
+      "cells": 60,
+      "right": 60,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "jpm",
+      "company": "JPMorgan Chase",
+      "page": 323,
+      "cells": 140,
+      "right": 140,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "ko",
+      "company": "Coca-Cola",
+      "page": 66,
+      "cells": 102,
+      "right": 102,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "ko",
+      "company": "Coca-Cola",
+      "page": 95,
+      "cells": 15,
+      "right": 15,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development",
+      "report": "ko",
+      "company": "Coca-Cola",
+      "page": 95,
+      "cells": 18,
+      "right": 18,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "entra",
+      "company": "Entra",
+      "page": 199,
+      "cells": 12,
+      "right": 12,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "entra",
+      "company": "Entra",
+      "page": 201,
+      "cells": 14,
+      "right": 14,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "entra",
+      "company": "Entra",
+      "page": 201,
+      "cells": 10,
+      "right": 10,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "nvda",
+      "company": "Nvidia",
+      "page": 139,
+      "cells": 56,
+      "right": 56,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "nvda",
+      "company": "Nvidia",
+      "page": 149,
+      "cells": 12,
+      "right": 12,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "nvda",
+      "company": "Nvidia",
+      "page": 153,
+      "cells": 24,
+      "right": 24,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "nvda",
+      "company": "Nvidia",
+      "page": 153,
+      "cells": 24,
+      "right": 24,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "nvda",
+      "company": "Nvidia",
+      "page": 153,
+      "cells": 12,
+      "right": 12,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pfe",
+      "company": "Pfizer",
+      "page": 80,
+      "cells": 27,
+      "right": 27,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pfe",
+      "company": "Pfizer",
+      "page": 107,
+      "cells": 30,
+      "right": 30,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pfe",
+      "company": "Pfizer",
+      "page": 107,
+      "cells": 12,
+      "right": 12,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 17,
+      "cells": 12,
+      "right": 12,
+      "values_only": 0,
+      "extra": 3
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 17,
+      "cells": 8,
+      "right": 8,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 49,
+      "cells": 36,
+      "right": 36,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 49,
+      "cells": 12,
+      "right": 12,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 49,
+      "cells": 56,
+      "right": 56,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 55,
+      "cells": 12,
+      "right": 12,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 55,
+      "cells": 66,
+      "right": 66,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "pg",
+      "company": "Procter & Gamble",
+      "page": 55,
+      "cells": 24,
+      "right": 24,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "wmt",
+      "company": "Walmart",
+      "page": 45,
+      "cells": 9,
+      "right": 9,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-2",
+      "report": "wmt",
+      "company": "Walmart",
+      "page": 78,
+      "cells": 90,
+      "right": 90,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "hd",
+      "company": "Home Depot",
+      "page": 62,
+      "cells": 209,
+      "right": 209,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "hd",
+      "company": "Home Depot",
+      "page": 65,
+      "cells": 9,
+      "right": 9,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "jnj",
+      "company": "Johnson & Johnson",
+      "page": 78,
+      "cells": 73,
+      "right": 73,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "jnj",
+      "company": "Johnson & Johnson",
+      "page": 78,
+      "cells": 32,
+      "right": 32,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "novo",
+      "company": "Novo Nordisk",
+      "page": 62,
+      "cells": 16,
+      "right": 16,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "novo",
+      "company": "Novo Nordisk",
+      "page": 62,
+      "cells": 48,
+      "right": 48,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "novo",
+      "company": "Novo Nordisk",
+      "page": 62,
+      "cells": 3,
+      "right": 0,
+      "values_only": 2,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "novo",
+      "company": "Novo Nordisk",
+      "page": 113,
+      "cells": 18,
+      "right": 18,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "novo",
+      "company": "Novo Nordisk",
+      "page": 113,
+      "cells": 9,
+      "right": 9,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "novo",
+      "company": "Novo Nordisk",
+      "page": 113,
+      "cells": 104,
+      "right": 104,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "unp",
+      "company": "Union Pacific",
+      "page": 66,
+      "cells": 9,
+      "right": 9,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "unp",
+      "company": "Union Pacific",
+      "page": 71,
+      "cells": 21,
+      "right": 21,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "xom",
+      "company": "ExxonMobil",
+      "page": 52,
+      "cells": 45,
+      "right": 45,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "xom",
+      "company": "ExxonMobil",
+      "page": 52,
+      "cells": 14,
+      "right": 14,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "xom",
+      "company": "ExxonMobil",
+      "page": 96,
+      "cells": 21,
+      "right": 21,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "xom",
+      "company": "ExxonMobil",
+      "page": 96,
+      "cells": 18,
+      "right": 18,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "development-3",
+      "report": "xom",
+      "company": "ExxonMobil",
+      "page": 96,
+      "cells": 9,
+      "right": 9,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "held-out",
+      "report": "eqnr",
+      "company": "Equinor",
+      "page": 224,
+      "cells": 47,
+      "right": 33,
+      "values_only": 10,
+      "extra": 5
+    },
+    {
+      "group": "held-out",
+      "report": "eqnr",
+      "company": "Equinor",
+      "page": 276,
+      "cells": 6,
+      "right": 6,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "held-out",
+      "report": "eqnr",
+      "company": "Equinor",
+      "page": 276,
+      "cells": 10,
+      "right": 10,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "held-out",
+      "report": "eqnr",
+      "company": "Equinor",
+      "page": 276,
+      "cells": 10,
+      "right": 0,
+      "values_only": 10,
+      "extra": 1
+    },
+    {
+      "group": "held-out",
+      "report": "eqnr",
+      "company": "Equinor",
+      "page": 328,
+      "cells": 147,
+      "right": 0,
+      "values_only": 88,
+      "extra": 61
+    },
+    {
+      "group": "held-out",
+      "report": "eqnr",
+      "company": "Equinor",
+      "page": 328,
+      "cells": 91,
+      "right": 0,
+      "values_only": 71,
+      "extra": 24
+    },
+    {
+      "group": "held-out",
+      "report": "ford",
+      "company": "Ford",
+      "page": 44,
+      "cells": 15,
+      "right": 15,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "held-out",
+      "report": "ford",
+      "company": "Ford",
+      "page": 44,
+      "cells": 8,
+      "right": 0,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "held-out",
+      "report": "ford",
+      "company": "Ford",
+      "page": 131,
+      "cells": 34,
+      "right": 34,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "held-out",
+      "report": "mrk",
+      "company": "Merck",
+      "page": 102,
+      "cells": 144,
+      "right": 144,
+      "values_only": 0,
+      "extra": 0
+    },
+    {
+      "group": "held-out",
+      "report": "mrk",
+      "company": "Merck",
+      "page": 102,
+      "cells": 8,
+      "right": 8,
+      "values_only": 0,
+      "extra": 0
+    }
+  ]
+}
