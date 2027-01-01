@@ -19,6 +19,7 @@ HARD = ("sources", "recalculation")
 CLOSE = Fraction(1, 10**9)  # relative; the engine keeps 50 digits, so real differences are larger
 
 YEAR = re.compile(r"(?<![\d.,$])(?:19|20)\d\d(?![\d,]|\.\d)")
+SPAN = re.compile(r"\b(?:from|between)\D{0,40}((?:19|20)\d\d)\D{1,40}((?:19|20)\d\d)\b")
 # "Due after 2014" or "the five years ended 2017" rightly uses other years than the one it names.
 OTHER_TIME = re.compile(
     r"\b(?:after|before|thereafter|next|beyond|future|last|since|prior|previous|cumulative|"
@@ -235,6 +236,10 @@ def _years_problem(
     if len(used) != len(result.citations):
         return ""  # a sentence can name its year in another way
     covered = set(chain.from_iterable(years_of(cell) for cell in used))
+    if (span := SPAN.search(question)) and all(years_of(cell) for cell in used):
+        ends = {int(span[1]), int(span[2])}
+        if missing := ends - covered:
+            return f"The question names {_listed(missing)}, but no cited number is for that year."
     places = {_row(cell.id) for cell in used} | {_column(cell.id) for cell in used}
     available = {
         year

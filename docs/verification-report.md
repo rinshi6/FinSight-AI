@@ -13,18 +13,18 @@ These errors are invented. The report does not say how often a model makes them.
 
 | Split | Error | Programs | Refused by the engine | Warning | Missed | Noticed |
 | --- | --- | --- | --- | --- | --- | --- |
-| train | wrong year | 1752 | 13 | 1031 | 708 | 59.6% |
-| train | wrong sign | 2050 | 0 | 944 | 1106 | 46.0% |
-| train | wrong scale | 5024 | 3692 | 0 | 1332 | 73.5% |
-| train | wrong unit | 235 | 197 | 2 | 36 | 84.7% |
-| train | wrong citation | 3647 | 3647 | 0 | 0 | 100.0% |
-| train | wrong row | 3467 | 67 | 575 | 2825 | 18.5% |
-| dev | wrong year | 264 | 2 | 146 | 116 | 56.1% |
-| dev | wrong sign | 311 | 0 | 144 | 167 | 46.3% |
-| dev | wrong scale | 724 | 531 | 0 | 193 | 73.3% |
+| train | wrong year | 1742 | 13 | 1024 | 705 | 59.5% |
+| train | wrong sign | 2035 | 0 | 937 | 1098 | 46.0% |
+| train | wrong scale | 5005 | 3677 | 0 | 1328 | 73.5% |
+| train | wrong unit | 234 | 196 | 2 | 36 | 84.6% |
+| train | wrong citation | 3630 | 3630 | 0 | 0 | 100.0% |
+| train | wrong row | 3451 | 67 | 575 | 2809 | 18.6% |
+| dev | wrong year | 261 | 2 | 144 | 115 | 55.9% |
+| dev | wrong sign | 307 | 0 | 143 | 164 | 46.6% |
+| dev | wrong scale | 720 | 529 | 0 | 191 | 73.5% |
 | dev | wrong unit | 30 | 23 | 0 | 7 | 76.7% |
-| dev | wrong citation | 525 | 525 | 0 | 0 | 100.0% |
-| dev | wrong row | 508 | 17 | 79 | 412 | 18.9% |
+| dev | wrong citation | 521 | 521 | 0 | 0 | 100.0% |
+| dev | wrong row | 504 | 16 | 79 | 409 | 18.8% |
 
 ## False alarms
 
@@ -32,7 +32,7 @@ Correct programs that get a warning. Some of them are mistakes in FinQA.
 
 | Split | Correct programs | With a warning | Years | Direction | Share | Result kind |
 | --- | --- | --- | --- | --- | --- | --- |
-| train | 5504 | 374 (6.8%) | 154 | 57 | 67 | 142 |
-| dev | 782 | 50 (6.4%) | 20 | 6 | 10 | 22 |
+| train | 5504 | 393 (7.1%) | 174 | 57 | 67 | 142 |
+| dev | 782 | 54 (6.9%) | 25 | 6 | 10 | 22 |
 
 The two hard checks, sources and second calculation, failed 0 times on them.

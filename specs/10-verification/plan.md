@@ -23,7 +23,7 @@
 
 | Name | Fails when |
 | --- | --- |
-| `years` | A cited cell has a year far from the question's, or the cited rows have a year that the question names and the program does not use. Questions about a time after or before a date are left out |
+| `years` | A cited cell has a year far from the question's, the question says "from 2019 to 2023" and one of the two is not cited, or the cited rows have a year that the question names and the program does not use. Questions about a time after or before a date are left out |
 | `direction` | A change is calculated as earlier minus later, or divided by the later value |
 | `share` | "What percentage of" gives less than 0% or more than 100% |
 | `result_kind` | The question asks for a percentage and the result is not one |

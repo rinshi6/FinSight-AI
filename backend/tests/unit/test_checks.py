@@ -174,6 +174,9 @@ def test_a_looked_up_number_is_its_own_calculation() -> None:
         # A year that is not the question's.
         ("what was the growth of revenue from 2016 to 2017?", GROWTH, ["years"]),
         ("what was the growth of revenue from 2025 to 2026?", GROWTH, ["years"]),
+        # 2019 is not on the page at all.
+        ("how much did revenue grow from 2019 to 2023?", GROWTH, ["years"]),
+        ("how much did revenue grow in 2023 , as planned in 2019?", GROWTH, []),
         # 2021 is in the row, but was not used.
         ("what was the growth of revenue from 2021 to 2023?", GROWTH, ["years"]),
         ("what was the growth of revenue in 2023?", GROWTH, []),
